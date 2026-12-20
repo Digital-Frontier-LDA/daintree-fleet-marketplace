@@ -1,0 +1,176 @@
+{
+  "entries": [
+    {
+      "id": "digitalfrontier.auggie",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.1.0/digitalfrontier.auggie-0.1.0.dntr",
+      "sha256": "c2c9ff4f520057da918d319c67ceba47e93ef6c17a2d1895ae62982be52c96bf",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.cline",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-cline",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-cline/releases/download/v0.1.0/digitalfrontier.cline-0.1.0.dntr",
+      "sha256": "08d111131e28f3eb72877f51c1829171b200b8f9f6dc49b3de1e54434185dd44",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.continue",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-continue",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-continue/releases/download/v0.1.0/digitalfrontier.continue-0.1.0.dntr",
+      "sha256": "b5fa9bc97ca5d74beb57a5e289edc312987d1fb0ac63c4d08316f10f27258934",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.droid",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.1.0/digitalfrontier.droid-0.1.0.dntr",
+      "sha256": "904c186100633d8275d59157d8fa224a1fc6c5bd05ca668593bb228589dd0516",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.hermes",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes/releases/download/v0.1.0/digitalfrontier.hermes-0.1.0.dntr",
+      "sha256": "52c3d0ac59472100b2e965fdf1585fe9353167aaef402209ceee00dcea0f3efc",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.kilo",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.1.0/digitalfrontier.kilo-0.1.0.dntr",
+      "sha256": "d7978446ae9eb92123c2952da446d196cb5974200b74cb08307f608ccdb813a0",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.letta",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-letta",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-letta/releases/download/v0.1.0/digitalfrontier.letta-0.1.0.dntr",
+      "sha256": "8ef50bc90e02dedfc696cd95ce45714053c1c9b83e3ca4d8b52b176b0e0694ff",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.mastracode",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode/releases/download/v0.1.0/digitalfrontier.mastracode-0.1.0.dntr",
+      "sha256": "0edfec4c95bf257393d766309c02e129386d7de96dd0487043ed9481af5743a8",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.mimo-code",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code/releases/download/v0.1.0/digitalfrontier.mimo-code-0.1.0.dntr",
+      "sha256": "aecb286135b8287747785c7fa7f265b0db5a89d9b2814674501432cf84e651e7",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.minimax-code",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code/releases/download/v0.1.0/digitalfrontier.minimax-code-0.1.0.dntr",
+      "sha256": "adc65c1140d78a70019891ce836bcaa04ea4ea1799645ab4456526901a092559",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.musepi",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-musepi",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-musepi/releases/download/v0.1.0/digitalfrontier.musepi-0.1.0.dntr",
+      "sha256": "f6660c5c7ea7957e6c0c50056a5494aaab0a7bea805815786037c4bac521ebca",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.omp",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.1.0/digitalfrontier.omp-0.1.0.dntr",
+      "sha256": "086f960f2bb758274ffe08795b8addd756dcda9d7ab7ee9e67ad7792dffcb722",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.openclaw",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-openclaw",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-openclaw/releases/download/v0.1.0/digitalfrontier.openclaw-0.1.0.dntr",
+      "sha256": "1f5340a3781f1964b0e276f52db394af5111bb7afc9ef330234f4e9ef757beee",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.oyp",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.1.0/digitalfrontier.oyp-0.1.0.dntr",
+      "sha256": "04f6239aa4c70dd788f96d483e132ae0bbca4f5e989122ca8e40eb45bc570635",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.pi",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.1.0/digitalfrontier.pi-0.1.0.dntr",
+      "sha256": "4d5d3997017bd25199cc910010c6f2f8f3a0049d1ed371eccac7e10452c175fe",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.qoder",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder/releases/download/v0.1.0/digitalfrontier.qoder-0.1.0.dntr",
+      "sha256": "7417d55fa1379d2d7871944238f2b1e7bbd66d78fd33c111031875d4f55b6c26",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
+      "id": "digitalfrontier.rovo-dev",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev",
+      "version": "0.1.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev/releases/download/v0.1.0/digitalfrontier.rovo-dev-0.1.0.dntr",
+      "sha256": "275a96ed861ee7011e6a9a209b655e2faafcbed4439ad5f76eb35c49ab33bc21",
+      "capabilities": [
+        "agent:register"
+      ]
+    }
+  ],
+  "count": 17,
+  "baseUrl": "https://digital-frontier-lda.github.io/daintree-fleet-marketplace"
+}
