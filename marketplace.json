@@ -6,7 +6,7 @@
   "metadata": {
     "description": "Digital Frontier Daintree plugin marketplace \u2014 the supported agent CLIs, each wrapped as an installable Daintree plugin",
     "version": "0.1.0",
-    "homepage": "https://plugins.digitalfrontier.so"
+    "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog"
   },
   "plugins": [
     {
@@ -14,119 +14,119 @@
       "version": "0.1.0",
       "description": "Launches the Auggie CLI (npm package @augmentcode/auggie 1.2.3) from Daintree as the Auggie agent, in its interactive TUI or as a one-shot headless run.",
       "source": "digitalfrontier.auggie-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.auggie-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.auggie-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.cline",
       "version": "0.1.0",
       "description": "Registers the Cline CLI (public npm package cline, published 3.0.76) as a named, launchable agent. An independent Digital Frontier integration for the upstream ",
       "source": "digitalfrontier.cline-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.cline-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.cline-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.continue",
       "version": "0.1.0",
       "description": "Registers the Continue CLI (cn, @continuedev/cli) as a named Daintree agent. Declarative and user scope; no code, no dist, no package.json.",
       "source": "digitalfrontier.continue-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.continue-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.continue-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.droid",
       "version": "0.1.0",
       "description": "Registers the Factory Droid CLI as a named, launchable agent in Daintree. Maintained by Digital Frontier. Declarative user-scope candidate: manifest and one ico",
       "source": "digitalfrontier.droid-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.droid-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.droid-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.hermes",
       "version": "0.1.0",
       "description": "Run the Nous Research Hermes Agent as a first-class Daintree agent.",
       "source": "digitalfrontier.hermes-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.hermes-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.hermes-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.kilo",
       "version": "0.1.0",
       "description": "Registers the Kilo Code CLI (kilo) as a named, launchable agent in Daintree. The CLI is the standalone terminal agent published by Kilo-Org as @kilocode/cli; it",
       "source": "digitalfrontier.kilo-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.kilo-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.kilo-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.letta",
       "version": "0.1.0",
       "description": "Registers the Letta Code CLI (@letta-ai/letta-code) as a named Daintree agent: launch bare for the interactive TUI, or with a prompt for a one-shot headless ans",
       "source": "digitalfrontier.letta-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.letta-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.letta-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.mastracode",
       "version": "0.1.0",
       "description": "Registers the Mastra Code CLI (mastracode) as a named, launchable agent.",
       "source": "digitalfrontier.mastracode-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.mastracode-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.mastracode-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.mimo-code",
       "version": "0.1.0",
       "description": "Registers the MiMo Code CLI (mimo) as a launchable Daintree agent: interactive TUI via --prompt, headless one-shot via the native run subcommand. PATH-only, dec",
       "source": "digitalfrontier.mimo-code-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.mimo-code-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.mimo-code-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.minimax-code",
       "version": "0.1.0",
       "description": "Registers the MiniMax Code CLI (mcode) as a launchable agent: the interactive TUI and the headless exec form, each taking its prompt in the CLI's native positio",
       "source": "digitalfrontier.minimax-code-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.minimax-code-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.minimax-code-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.musepi",
       "version": "0.1.0",
       "description": "Run the MusePi coding agent as a first-class Daintree agent.",
       "source": "digitalfrontier.musepi-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.musepi-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.musepi-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.omp",
       "version": "0.1.0",
       "description": "Run the Oh My Pi coding agent as a first-class Daintree agent.",
       "source": "digitalfrontier.omp-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.omp-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.omp-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.openclaw",
       "version": "0.1.0",
       "description": "Registers the OpenClaw CLI as a named Daintree agent: the local terminal UI (openclaw tui --local), with a launch prompt projected as a single --message argumen",
       "source": "digitalfrontier.openclaw-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.openclaw-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.openclaw-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.oyp",
       "version": "0.1.0",
       "description": "Run the Oh Your Pi coding agent as a first-class Daintree agent.",
       "source": "digitalfrontier.oyp-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.oyp-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.oyp-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.pi",
       "version": "0.1.0",
       "description": "Run the Pi coding agent as a first-class Daintree agent.",
       "source": "digitalfrontier.pi-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.pi-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.pi-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.qoder",
       "version": "0.1.0",
       "description": "Launches the Qoder CLI (npm @qoder-ai/qodercli, launcher qoder) as a named Daintree agent.",
       "source": "digitalfrontier.qoder-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.qoder-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.qoder-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.rovo-dev",
       "version": "0.1.0",
       "description": "Rovo Dev CLI, registered as a Daintree agent.",
       "source": "digitalfrontier.rovo-dev-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.rovo-dev-0.1.0.dntr"
+      "homepage": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.rovo-dev-0.1.0.dntr"
     }
   ]
 }

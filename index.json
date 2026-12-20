@@ -2,7 +2,7 @@
   "publisher": "digitalfrontier",
   "generated": "2026-12-20",
   "schemaPin": "daintreehq/daintree@65dbea3a (v0.54.0) \u2014 schemas/plugin.schema.json",
-  "baseUrl": "https://plugins.digitalfrontier.so",
+  "baseUrl": "https://digital-frontier-lda.github.io/daintree-harness-catalog",
   "install": {
     "url": "Settings \u2192 Plugins \u2192 Plugin manager \u2192 Install plugin \u2192 Install from URL (public https only; Daintree refuses private/loopback hosts)",
     "file": "Install from file (any .dntr, e.g. from dist/)",
@@ -24,9 +24,9 @@
       "skills": [],
       "repo": "daintree-plugin-auggie",
       "archive": "digitalfrontier.auggie-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.auggie-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.auggie-0.1.0.dntr",
       "sha256": "c2c9ff4f520057da918d319c67ceba47e93ef6c17a2d1895ae62982be52c96bf",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.auggie-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.auggie-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -45,9 +45,9 @@
       "skills": [],
       "repo": "daintree-plugin-cline",
       "archive": "digitalfrontier.cline-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.cline-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.cline-0.1.0.dntr",
       "sha256": "08d111131e28f3eb72877f51c1829171b200b8f9f6dc49b3de1e54434185dd44",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.cline-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.cline-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -66,9 +66,9 @@
       "skills": [],
       "repo": "daintree-plugin-continue",
       "archive": "digitalfrontier.continue-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.continue-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.continue-0.1.0.dntr",
       "sha256": "b5fa9bc97ca5d74beb57a5e289edc312987d1fb0ac63c4d08316f10f27258934",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.continue-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.continue-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -87,9 +87,9 @@
       "skills": [],
       "repo": "daintree-plugin-droid-harness-20261212",
       "archive": "digitalfrontier.droid-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.droid-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.droid-0.1.0.dntr",
       "sha256": "904c186100633d8275d59157d8fa224a1fc6c5bd05ca668593bb228589dd0516",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.droid-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.droid-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.50.0"
       }
@@ -110,9 +110,9 @@
       ],
       "repo": "daintree-plugin-hermes",
       "archive": "digitalfrontier.hermes-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.hermes-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.hermes-0.1.0.dntr",
       "sha256": "52c3d0ac59472100b2e965fdf1585fe9353167aaef402209ceee00dcea0f3efc",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.hermes-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.hermes-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.50.0"
       }
@@ -131,9 +131,9 @@
       "skills": [],
       "repo": "daintree-plugin-kilo-harness-20261212",
       "archive": "digitalfrontier.kilo-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.kilo-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.kilo-0.1.0.dntr",
       "sha256": "d7978446ae9eb92123c2952da446d196cb5974200b74cb08307f608ccdb813a0",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.kilo-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.kilo-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -152,9 +152,9 @@
       "skills": [],
       "repo": "daintree-plugin-letta",
       "archive": "digitalfrontier.letta-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.letta-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.letta-0.1.0.dntr",
       "sha256": "8ef50bc90e02dedfc696cd95ce45714053c1c9b83e3ca4d8b52b176b0e0694ff",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.letta-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.letta-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -171,9 +171,9 @@
       "skills": [],
       "repo": "daintree-plugin-mastracode",
       "archive": "digitalfrontier.mastracode-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.mastracode-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.mastracode-0.1.0.dntr",
       "sha256": "0edfec4c95bf257393d766309c02e129386d7de96dd0487043ed9481af5743a8",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.mastracode-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.mastracode-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -190,9 +190,9 @@
       "skills": [],
       "repo": "daintree-plugin-mimo-code",
       "archive": "digitalfrontier.mimo-code-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.mimo-code-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.mimo-code-0.1.0.dntr",
       "sha256": "aecb286135b8287747785c7fa7f265b0db5a89d9b2814674501432cf84e651e7",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.mimo-code-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.mimo-code-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -211,9 +211,9 @@
       "skills": [],
       "repo": "daintree-plugin-minimax-code",
       "archive": "digitalfrontier.minimax-code-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.minimax-code-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.minimax-code-0.1.0.dntr",
       "sha256": "adc65c1140d78a70019891ce836bcaa04ea4ea1799645ab4456526901a092559",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.minimax-code-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.minimax-code-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -232,9 +232,9 @@
       ],
       "repo": "daintree-plugin-musepi",
       "archive": "digitalfrontier.musepi-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.musepi-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.musepi-0.1.0.dntr",
       "sha256": "f6660c5c7ea7957e6c0c50056a5494aaab0a7bea805815786037c4bac521ebca",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.musepi-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.musepi-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -255,9 +255,9 @@
       ],
       "repo": "daintree-plugin-omp",
       "archive": "digitalfrontier.omp-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.omp-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.omp-0.1.0.dntr",
       "sha256": "086f960f2bb758274ffe08795b8addd756dcda9d7ab7ee9e67ad7792dffcb722",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.omp-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.omp-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -274,9 +274,9 @@
       "skills": [],
       "repo": "daintree-plugin-openclaw",
       "archive": "digitalfrontier.openclaw-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.openclaw-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.openclaw-0.1.0.dntr",
       "sha256": "1f5340a3781f1964b0e276f52db394af5111bb7afc9ef330234f4e9ef757beee",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.openclaw-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.openclaw-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -295,9 +295,9 @@
       ],
       "repo": "daintree-plugin-oyp",
       "archive": "digitalfrontier.oyp-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.oyp-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.oyp-0.1.0.dntr",
       "sha256": "04f6239aa4c70dd788f96d483e132ae0bbca4f5e989122ca8e40eb45bc570635",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.oyp-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.oyp-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -318,9 +318,9 @@
       ],
       "repo": "daintree-plugin-pi",
       "archive": "digitalfrontier.pi-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.pi-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.pi-0.1.0.dntr",
       "sha256": "4d5d3997017bd25199cc910010c6f2f8f3a0049d1ed371eccac7e10452c175fe",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.pi-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.pi-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.50.0"
       }
@@ -339,9 +339,9 @@
       "skills": [],
       "repo": "daintree-plugin-qoder",
       "archive": "digitalfrontier.qoder-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.qoder-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.qoder-0.1.0.dntr",
       "sha256": "7417d55fa1379d2d7871944238f2b1e7bbd66d78fd33c111031875d4f55b6c26",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.qoder-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.qoder-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
@@ -358,9 +358,9 @@
       "skills": [],
       "repo": "daintree-plugin-rovo-dev",
       "archive": "digitalfrontier.rovo-dev-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.rovo-dev-0.1.0.dntr",
+      "url": "https://digital-frontier-lda.github.io/daintree-harness-catalog/dist/digitalfrontier.rovo-dev-0.1.0.dntr",
       "sha256": "275a96ed861ee7011e6a9a209b655e2faafcbed4439ad5f76eb35c49ab33bc21",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.rovo-dev-0.1.0.dntr",
+      "deepLink": "daintree://plugin/install?url=https://digital-frontier-lda.github.io/daintree-harness-catalog%2Fdist%2Fdigitalfrontier.rovo-dev-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }
