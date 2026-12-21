@@ -133,9 +133,9 @@
     {
       "id": "digitalfrontier.oyp",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.3.0/digitalfrontier.oyp-0.3.0.dntr",
-      "sha256": "d10350cfd73031d43ebe5dd16be651968d8f744ddafacf6c56836f32f86e4df2",
+      "version": "0.4.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.4.0/digitalfrontier.oyp-0.4.0.dntr",
+      "sha256": "8c57409dc4084441c98fa31ffb03921995343411b8aae4bd20d4486ec8d26608",
       "capabilities": [
         "agent:register"
       ]
