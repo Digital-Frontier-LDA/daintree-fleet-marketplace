@@ -1,8 +1,8 @@
-![18 agent CLIs as Daintree agents: Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, MusePi, Oh My Pi, Oh Your Pi, OpenClaw, Pi, Qoder, Rovo Dev, Flynn Code](./art/hero.png)
+![16 agent CLIs as Daintree agents: Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev, Flynn Code](./art/hero.png)
 
-![agents: 17 live · 1 soon](https://img.shields.io/badge/agents-17%20live%20%C2%B7%201%20soon-1240e0?style=flat-square) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-0b0f1a?style=flat-square) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-0b0f1a?style=flat-square)
+![agents: 15 live · 1 soon](https://img.shields.io/badge/agents-15%20live%20%C2%B7%201%20soon-1240e0?style=flat-square) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-0b0f1a?style=flat-square) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-0b0f1a?style=flat-square)
 
-**17 agent CLIs you already use, one click away in Daintree** (Flynn Code next). Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
+**15 agent CLIs you already use, one click away in Daintree** (Flynn Code next). Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
 
 ## Add the catalog
 
@@ -16,9 +16,9 @@ https://digital-frontier-lda.github.io/daintree-harness-catalog/catalog.json
 
 Every install shows its preview first. Nothing runs until you pick an agent.
 
-## The 18 agents
+## The 16 agents
 
-**Full** (5): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. **Soon** (1): packaged and validated, published after review.
+**Full** (3): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. **Soon** (1): packaged and validated, published after review.
 
 | | Agent | Command | Install the CLI | Integration |
 |:-:|---|---|---|---|
@@ -30,11 +30,9 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 | ![](./agents/small/kilo.png) | [**Kilo**](https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo) | `kilo` | `npm i -g @kilocode/cli` | Core · [v0.6.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.6.0/digitalfrontier.kilo-0.6.0.dntr) |
 | ![](./agents/small/letta.png) | [**Letta Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-letta) | `letta` | `npm i -g @letta-ai/letta-code` | Core · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-letta/releases/download/v0.5.0/digitalfrontier.letta-0.5.0.dntr) |
 | ![](./agents/small/mastracode.png) | [**Mastra Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode) | `mastracode` | `npm i -g mastracode` | Core · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode/releases/download/v0.5.0/digitalfrontier.mastracode-0.5.0.dntr) |
-| ![](./agents/small/mimo-code.png) | [**MiMo Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code) | `mimo` | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | Core · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code/releases/download/v0.4.0/digitalfrontier.mimo-code-0.4.0.dntr) |
-| ![](./agents/small/minimax-code.png) | [**MiniMax Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code) | `mcode` | `npm i -g @minimax-ai/code` | Core · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code/releases/download/v0.4.0/digitalfrontier.minimax-code-0.4.0.dntr) |
-| ![](./agents/small/musepi.png) | [**MusePi**](https://github.com/Digital-Frontier-LDA/daintree-plugin-musepi) | `musepi` | [MuseLinn/MusePi](https://github.com/MuseLinn/MusePi) | **Full** · [v0.3.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-musepi/releases/download/v0.3.0/digitalfrontier.musepi-0.3.0.dntr) |
-| ![](./agents/small/omp.png) | [**Oh My Pi**](https://github.com/Digital-Frontier-LDA/daintree-plugin-omp) | `omp` | `npm i -g @oh-my-pi/pi-coding-agent` | **Full** · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.4.0/digitalfrontier.omp-0.4.0.dntr) |
-| ![](./agents/small/oyp.png) | [**Oh Your Pi**](https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp) | `oyp` | [Alex1990/oh-your-pi](https://github.com/Alex1990/oh-your-pi) | **Full** · [v0.6.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.6.0/digitalfrontier.oyp-0.6.0.dntr) |
+| ![](./agents/small/mimo-code.png) | [**MiMo Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code) | `mimo` | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | Core · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code/releases/download/v0.5.0/digitalfrontier.mimo-code-0.5.0.dntr) |
+| ![](./agents/small/minimax-code.png) | [**MiniMax Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code) | `mcode` | `npm i -g @minimax-ai/code` | Core · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code/releases/download/v0.5.0/digitalfrontier.minimax-code-0.5.0.dntr) |
+| ![](./agents/small/omp.png) | [**Oh My Pi**](https://github.com/Digital-Frontier-LDA/daintree-plugin-omp) | `omp` | `npm i -g @oh-my-pi/pi-coding-agent` | **Full** · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.5.0/digitalfrontier.omp-0.5.0.dntr) |
 | ![](./agents/small/openclaw.png) | [**OpenClaw**](https://github.com/Digital-Frontier-LDA/daintree-plugin-openclaw) | `openclaw` | `npm i -g openclaw` | Core · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-openclaw/releases/download/v0.4.0/digitalfrontier.openclaw-0.4.0.dntr) |
 | ![](./agents/small/pi.png) | [**Pi**](https://github.com/Digital-Frontier-LDA/daintree-plugin-pi) | `pi` | `npm i -g @earendil-works/pi-coding-agent` | **Full** · [v0.3.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.0/digitalfrontier.pi-0.3.0.dntr) |
 | ![](./agents/small/qoder.png) | [**Qoder**](https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder) | `qoder` | `npm i -g @qoder-ai/qodercli` | Core · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder/releases/download/v0.4.0/digitalfrontier.qoder-0.4.0.dntr) |

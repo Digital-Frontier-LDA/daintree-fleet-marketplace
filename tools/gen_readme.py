@@ -22,6 +22,8 @@ session resume AND both launch forms; otherwise **Core** (both launch forms + CL
 registration, Daintree's generic terminal heuristic). Regenerate with:
     python3 tools/gen_readme.py            # README + tiles + hero grid
     python3 tools/gen_readme.py --readme   # README only (skip re-render)
+    python3 tools/gen_readme.py --catalog PATH   # versions/urls from another catalog.json
+                                                 # (e.g. one not merged yet)
 """
 import json
 import pathlib
@@ -31,7 +33,9 @@ import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 AGENTS_DIR = REPO_ROOT / "agents"
-CATALOG = json.loads((REPO_ROOT / "catalog.json").read_text())
+CATALOG_PATH = (pathlib.Path(sys.argv[sys.argv.index("--catalog") + 1])
+                if "--catalog" in sys.argv else REPO_ROOT / "catalog.json")
+CATALOG = json.loads(CATALOG_PATH.read_text())
 
 # canonical fleet order (also the hero-grid order); domain -> local plugin repo
 REPOS = {
@@ -40,8 +44,7 @@ REPOS = {
     "hermes": "daintree-plugin-hermes", "kilo": "daintree-plugin-kilo-harness-20261212",
     "letta": "daintree-plugin-letta", "mastracode": "daintree-plugin-mastracode",
     "mimo-code": "daintree-plugin-mimo-code", "minimax-code": "daintree-plugin-minimax-code",
-    "musepi": "daintree-plugin-musepi", "omp": "daintree-plugin-omp",
-    "openclaw": "daintree-plugin-openclaw", "oyp": "daintree-plugin-oyp",
+    "omp": "daintree-plugin-omp", "openclaw": "daintree-plugin-openclaw",
     "pi": "daintree-plugin-pi", "qoder": "daintree-plugin-qoder",
     "rovo-dev": "daintree-plugin-rovo-dev", "flynn": "daintree-plugin-flynn-code",
 }
@@ -62,10 +65,8 @@ INSTALL = {
     "mastracode": "`npm i -g mastracode`",
     "mimo-code": "[XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code)",
     "minimax-code": "`npm i -g @minimax-ai/code`",
-    "musepi": "[MuseLinn/MusePi](https://github.com/MuseLinn/MusePi)",
     "omp": "`npm i -g @oh-my-pi/pi-coding-agent`",
     "openclaw": "`npm i -g openclaw`",
-    "oyp": "[Alex1990/oh-your-pi](https://github.com/Alex1990/oh-your-pi)",
     "pi": "`npm i -g @earendil-works/pi-coding-agent`",
     "qoder": "`npm i -g @qoder-ai/qodercli`",
     "rovo-dev": "Atlassian CLI, then `acli rovodev`",
@@ -314,6 +315,9 @@ def render_art(agents, n_pub):
     import tempfile
     ART_DIR.mkdir(parents=True, exist_ok=True)
     SMALL_DIR.mkdir(parents=True, exist_ok=True)
+    for p in [*AGENTS_DIR.glob("*.png"), *SMALL_DIR.glob("*.png")]:
+        if p.stem not in agents:   # tile of an agent that left the fleet
+            p.unlink()
     (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents), HERO_THEME, n_pub))
     (ART_DIR / "flow.svg").write_text(flow_svg(FLOW_THEME))
     jobs = [(ART_DIR / "hero.svg", ART_DIR / "hero.png", 144), (ART_DIR / "flow.svg", ART_DIR / "flow.png", 144)]
