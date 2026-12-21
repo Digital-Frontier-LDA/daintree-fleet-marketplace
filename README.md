@@ -1,8 +1,8 @@
-![16 agent CLIs as Daintree agents: Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev, Flynn Code](./art/hero.png)
+![16 agent CLIs as Daintree agents: Flynn Code, Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev](./art/hero.png)
 
-![agents: 15 live · 1 soon](https://img.shields.io/badge/agents-15%20live%20%C2%B7%201%20soon-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
+![agents: 16](https://img.shields.io/badge/agents-16-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
 
-**15 agent CLIs you already use, one click away in Daintree** (Flynn Code next). Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
+**16 agent CLIs as Daintree agents.** Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
 
 ## Add the catalog
 
@@ -18,10 +18,11 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 
 ## The 16 agents
 
-**Full** (3): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. **Soon** (1): packaged and validated, published after review.
+**Full** (4): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. A version link is the plugin archive this catalog installs.
 
 | | Agent | Command | Install the CLI | Integration |
 |:-:|---|---|---|---|
+| ![](./agents/small/flynn.png) | [**Flynn Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code) ![Featured](./art/featured.svg) | `flynn` | `npm install -g @digitalfrontier/flynn-code` | [**Full**](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code) |
 | ![](./agents/small/auggie.png) | [**Auggie**](https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie) | `auggie` | `npm i -g @augmentcode/auggie` | Core · [v0.6.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.0/digitalfrontier.auggie-0.6.0.dntr) |
 | ![](./agents/small/cline.png) | [**Cline**](https://github.com/Digital-Frontier-LDA/daintree-plugin-cline) | `cline` | `npm i -g cline` | Core · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-cline/releases/download/v0.5.0/digitalfrontier.cline-0.5.0.dntr) |
 | ![](./agents/small/continue.png) | [**Continue CLI**](https://github.com/Digital-Frontier-LDA/daintree-plugin-continue) | `cn` | `npm i -g @continuedev/cli` | Core · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-continue/releases/download/v0.4.0/digitalfrontier.continue-0.4.0.dntr) |
@@ -37,20 +38,19 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 | ![](./agents/small/pi.png) | [**Pi**](https://github.com/Digital-Frontier-LDA/daintree-plugin-pi) | `pi` | `npm i -g @earendil-works/pi-coding-agent` | **Full** · [v0.3.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.0/digitalfrontier.pi-0.3.0.dntr) |
 | ![](./agents/small/qoder.png) | [**Qoder**](https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder) | `qoder` | `npm i -g @qoder-ai/qodercli` | Core · [v0.4.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder/releases/download/v0.4.0/digitalfrontier.qoder-0.4.0.dntr) |
 | ![](./agents/small/rovo-dev.png) | [**Rovo Dev**](https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev) | `acli` | Atlassian CLI, then `acli rovodev` | Core · [v0.5.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev/releases/download/v0.5.0/digitalfrontier.rovo-dev-0.5.0.dntr) |
-| ![](./agents/small/flynn.png) | [**Flynn Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code) | `flynn` | Digital Frontier's own harness | Soon |
 
 ## What you get
 
-- **One catalog, every agent.** Add one URL and each harness shows up in the agent picker. No per-repo installs, no sideloading `.dntr` files by hand.
+- **One catalog.** Add one URL and install any plugin it lists. No per-repo installs, no sideloading `.dntr` files by hand.
 - **A pane, not a wrapper.** The plugin registers the binary, declares interactive and headless launch forms, and hands the terminal straight to the agent.
 - **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt patterns) plus session resume.
-- **Verifiable installs.** Every archive is a versioned release asset in the plugin's own repo, sha256-pinned in [`catalog.json`](./catalog.json).
+- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo, sha256-pinned in [`catalog.json`](./catalog.json).
 
 ## For maintainers
 
 All plugin repos live under [`Digital-Frontier-LDA`](https://github.com/Digital-Frontier-LDA). Archives follow Daintree's spec: PKZIP, `plugin.json` as entry 0, lexicographic order, DOS-epoch timestamps.
 
-**Flynn Code** is the reference integration: Digital Frontier's own branded Pi fork, whose default inference backend is the Flynn gateway (`api.flynn.digitalfrontier.so`). It is the template for routing any agent here through Flynn, and joins the public catalog once its review merges.
+**Flynn Code** is the reference integration: Digital Frontier's own branded Pi fork, whose default inference backend is the Flynn gateway (`api.flynn.digitalfrontier.so`). It is the template for routing any agent here through Flynn. Its plugin has no release yet, so it is not in `catalog.json`.
 
 This page, `art/` and `agents/` are generated from each plugin's `plugin.json` and brand icon by `harness2-factory` via `tools/gen_readme.py` (with `tools/build_fleet.py` and `tools/dntr_pack.py`). Edit the source, then regenerate:
 

@@ -11,6 +11,7 @@ Output:
   - agents/*.png            one 160px dark rounded tile per agent
   - art/hero.svg + hero.png    designed hero: Daintree's launch picker holding every agent
   - art/flow.svg + flow.png    the four-step install flow
+  - art/featured.svg        the green tag on the featured agent's table row
   - agents/small/*.png      64px version of the same tiles, for the agent table
   - README.md               plain markdown (renders the same on GitHub and in Daintree's
                             markdown preview: no <picture>, no HTML tables)
@@ -71,9 +72,9 @@ INSTALL = {
     "pi": "`npm i -g @earendil-works/pi-coding-agent`",
     "qoder": "`npm i -g @qoder-ai/qodercli`",
     "rovo-dev": "Atlassian CLI, then `acli rovodev`",
-    "flynn": "Digital Frontier's own harness",
+    "flynn": "`npm install -g @digitalfrontier/flynn-code`",
 }
-HOLD = {"flynn"}  # owner-held: public surface not cut yet
+FEATURED = "flynn"  # our own agent: first everywhere, with the only green tag
 
 
 def load_agent(domain):
@@ -280,8 +281,19 @@ def rasterize(jobs):
 
 
 def fleet_order(agents):
-    """Alphabetical by display name; held (not yet published) agents go last."""
-    return sorted(agents.values(), key=lambda a: (a["domain"] in HOLD, a["display"].lower()))
+    """The featured agent, then alphabetical by display name."""
+    return sorted(agents.values(), key=lambda a: (a["domain"] != FEATURED, a["display"].lower()))
+
+
+def featured_tag(x, y, w=74, h=22):
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{h / 2}" fill="{ACCENT}"/>'
+            f'<text x="{x + w / 2:.1f}" y="{y + h / 2 + 4.5:.1f}" text-anchor="middle" font-family="{SANS}" '
+            f'font-size="13" font-weight="600" fill="{GRID}">Featured</text>')
+
+
+def featured_svg():
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="74" height="22" viewBox="0 0 74 22" role="img" '
+            f'aria-label="Featured">{featured_tag(0, 0)}</svg>\n')
 
 
 def silhouette(a, x, y, size):
@@ -293,7 +305,7 @@ def silhouette(a, x, y, size):
             f'href="{icon_data_uri(a["domain"])}" preserveAspectRatio="xMidYMid meet"/>')
 
 
-def hero_svg(agents, n_pub):
+def hero_svg(agents):
     W, COLS = 1280, 2
     px, py, pw = 56, 204, 1168          # the picker panel
     inset, gap, rh = 16, 24, 50
@@ -302,9 +314,7 @@ def hero_svg(agents, n_pub):
     top = py + 166                      # first row
     ph = top - py + rows * rh + inset
     H = py + ph + 56
-    n_held = len(agents) - n_pub
-    sub = (f"{n_pub} coding agents ready to install{', Flynn Code next' if n_held else ''}"
-           " — on your own binary, login and subscription.")
+    sub = f"{len(agents)} coding agents, on your own binary, login and subscription."
 
     def text(x, y, s, size, fill, font=SANS, extra=""):
         return f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" fill="{fill}"{extra}>{esc(s)}</text>'
@@ -314,13 +324,13 @@ def hero_svg(agents, n_pub):
          f'aria-label="{esc(", ".join(a["display"] for a in agents))}">',
          f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="20" fill="{GRID}" stroke="{BORDER}" '
          'stroke-width="1.5"/>',
-         text(px, 92, "Every agent CLI, one Daintree catalog", 48, TEXT, extra=' font-weight="700" letter-spacing="-1"'),
+         text(px, 92, "Your agent CLIs, in Daintree", 48, TEXT, extra=' font-weight="700" letter-spacing="-1"'),
          text(px, 134, sub, 22, TEXT2),
          f'<circle cx="{px + 5}" cy="166" r="5" fill="{ACCENT}"/>',
          text(px + 22, 172, "Settings → Plugins → Add a catalog", 17, ACCENT, MONO),
          f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{SIDEBAR}" stroke="{BORDER}" stroke-width="1.5"/>',
          text(px + 20, py + 33, "Launch in grid", 17, TEXT2),
-         text(px + pw - 20, py + 33, f"{n_pub} published · sha256-pinned", 16, MUTED, extra=end),
+         text(px + pw - 20, py + 33, f"{len(agents)} agents", 16, MUTED, extra=end),
          f'<rect x="{px + 20}" y="{py + 50}" width="{pw - 40}" height="50" rx="7" fill="{CANVAS}" stroke="{MUTED}" '
          'stroke-opacity="0.6" stroke-width="1.5"/>',
          f'<g fill="none" stroke="{TEXT2}" stroke-width="2" stroke-linecap="round"><circle cx="{px + 47}" cy="{py + 74}" r="8"/>'
@@ -333,21 +343,22 @@ def hero_svg(agents, n_pub):
         c, r = divmod(i, rows)          # reads down each column, like the picker
         x, y = px + inset + c * (cw + gap), top + r * rh
         base = y + rh / 2 + 7
-        held = a["domain"] in HOLD
         if i == 0:                      # the picker's selected row
             o.append(f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{rh}" rx="6" fill="{CARD}"/>')
         o.append(silhouette(a, x + 16, y + (rh - 26) / 2, 26))
-        o.append(text(x + 58, base, a["display"], 21, MUTED if held else TEXT))
+        o.append(text(x + 58, base, a["display"], 21, TEXT))
         o.append(text(x + 250, base, a["cmd"], 16, MUTED, MONO))
-        label = "Soon" if held else ("Full" if a["full"] else "Core")
+        label = "Full" if a["full"] else "Core"
         o.append(text(x + cw - 18, base, label, 17, TEXT if label == "Full" else MUTED, extra=end))
+        if a["domain"] == FEATURED:
+            o.append(featured_tag(x + cw - 144, y + (rh - 22) / 2))
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
 
 FLOW = [
     ("Add the catalog", "Paste one URL in", "Settings → Plugins"),
-    ("Pick an agent", "Every CLI appears in", "your agent picker"),
+    ("Pick an agent", "Choose its plugin", "from the catalog"),
     ("Verified install", "Versioned .dntr, checked", "against its sha256"),
     ("Your CLI, in a pane", "The real binary, with", "your own config"),
 ]
@@ -387,15 +398,16 @@ def tile_svg(a):
             f'{silhouette(a, 13, 13, 38)}</svg>')
 
 
-def render_art(agents, n_pub, big_tiles):
+def render_art(agents, big_tiles):
     import tempfile
     ART_DIR.mkdir(parents=True, exist_ok=True)
     SMALL_DIR.mkdir(parents=True, exist_ok=True)
     for p in [*AGENTS_DIR.glob("*.png"), *SMALL_DIR.glob("*.png")]:
         if p.stem not in agents:   # tile of an agent that left the fleet
             p.unlink()
-    (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents), n_pub))
+    (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents)))
     (ART_DIR / "flow.svg").write_text(flow_svg())
+    (ART_DIR / "featured.svg").write_text(featured_svg())
     jobs = [(ART_DIR / "hero.svg", ART_DIR / "hero.png", 144), (ART_DIR / "flow.svg", ART_DIR / "flow.png", 144)]
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gen_readme_"))
     for d, a in agents.items():
@@ -405,7 +417,7 @@ def render_art(agents, n_pub, big_tiles):
             jobs.append((tmp / f"{d}.svg", AGENTS_DIR / f"{d}.png", 180))
     rasterize(jobs)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, agents/small/*.png{', agents/*.png' if big_tiles else ''} "
+    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, art/featured.svg, agents/small/*.png{', agents/*.png' if big_tiles else ''} "
           f"({len(agents)} agents)")
 
 
@@ -422,30 +434,25 @@ def plugin_repo(d):
 def build_readme(big_tiles=True):
     agents = {d: load_agent(d) for d in REPOS}
     n_all = len(REPOS)
-    n_pub = len(CATALOG["entries"])
-    n_held = n_all - n_pub
-    n_full = sum(1 for d, a in agents.items() if a["full"] and d not in HOLD)
-    n_core = n_all - len(HOLD) - n_full
-    held_names = " and ".join(agents[d]["display"] for d in REPOS if d in HOLD)
+    n_full = sum(1 for a in agents.values() if a["full"])
+    n_core = n_all - n_full
     base = CATALOG.get("baseUrl", "https://digital-frontier-lda.github.io/daintree-harness-catalog")
     url = f"{base}/catalog.json"
-    render_art(agents, n_pub, big_tiles)
+    render_art(agents, big_tiles)
     order = fleet_order(agents)
 
     def badge(label, msg):
         q = lambda s: s.replace("-", "--").replace(" ", "%20").replace("≥", "%E2%89%A5").replace("·", "%C2%B7")
         return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT_DIM[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
-    live = f"{n_pub} live" + (f" · {n_held} soon" if n_held else "")
     L = [
         f"![{n_all} agent CLIs as Daintree agents: " + ", ".join(a["display"] for a in order) + "](./art/hero.png)",
         "",
-        " ".join([badge("agents", live), badge("Daintree", "≥ 0.54"),
+        " ".join([badge("agents", str(n_all)), badge("Daintree", "≥ 0.54"),
                   badge("archives", "sha256 pinned")]),
         "",
-        f"**{n_pub} agent CLIs you already use, one click away in Daintree**"
-        + (f" ({held_names} next)." if n_held else ".")
-        + " Each plugin launches the real CLI with your own config, login and subscription:"
+        f"**{n_all} agent CLIs as Daintree agents.**"
+        " Each plugin launches the real CLI with your own config, login and subscription:"
         " no proxy, no re-auth, no bundled model.",
         "",
         "## Add the catalog",
@@ -463,8 +470,8 @@ def build_readme(big_tiles=True):
         f"## The {n_all} agents",
         "",
         f"**Full** ({n_full}): Daintree knows when the agent is ready and resumes your last session. "
-        f"**Core** ({n_core}): launch and register, with Daintree's generic readiness check."
-        + (f" **Soon** ({n_held}): packaged and validated, published after review." if n_held else ""),
+        f"**Core** ({n_core}): launch and register, with Daintree's generic readiness check. "
+        "A version link is the plugin archive this catalog installs.",
         "",
         "| | Agent | Command | Install the CLI | Integration |",
         "|:-:|---|---|---|---|",
@@ -472,23 +479,22 @@ def build_readme(big_tiles=True):
     for a in order:
         d = a["domain"]
         e = catalog_entry(d)
-        if d in HOLD:
-            depth = "Soon"
-        else:
-            depth = ("**Full**" if a["full"] else "Core") + (f" · [v{e['version']}]({e['url']})" if e else "")
-        L.append(f"| ![](./agents/small/{d}.png) | [**{a['display']}**]({plugin_repo(d)}) | "
+        depth = "**Full**" if a["full"] else "Core"
+        depth = depth + f" · [v{e['version']}]({e['url']})" if e else f"[{depth}]({plugin_repo(d)})"
+        tag = " ![Featured](./art/featured.svg)" if d == FEATURED else ""
+        L.append(f"| ![](./agents/small/{d}.png) | [**{a['display']}**]({plugin_repo(d)}){tag} | "
                  f"{BT}{a['cmd']}{BT} | {INSTALL[d]} | {depth} |")
     L += [
         "",
         "## What you get",
         "",
-        "- **One catalog, every agent.** Add one URL and each harness shows up in the agent picker."
+        "- **One catalog.** Add one URL and install any plugin it lists."
         f" No per-repo installs, no sideloading {BT}.dntr{BT} files by hand.",
         "- **A pane, not a wrapper.** The plugin registers the binary, declares interactive and headless"
         " launch forms, and hands the terminal straight to the agent.",
         "- **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt"
         " patterns) plus session resume.",
-        "- **Verifiable installs.** Every archive is a versioned release asset in the plugin's own repo,"
+        "- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo,"
         f" sha256-pinned in [{BT}catalog.json{BT}](./catalog.json).",
         "",
         "## For maintainers",
@@ -498,7 +504,8 @@ def build_readme(big_tiles=True):
         "",
         f"**Flynn Code** is the reference integration: Digital Frontier's own branded Pi fork, whose default"
         f" inference backend is the Flynn gateway ({BT}api.flynn.digitalfrontier.so{BT}). It is the template for"
-        " routing any agent here through Flynn, and joins the public catalog once its review merges.",
+        " routing any agent here through Flynn."
+        + ("" if catalog_entry(FEATURED) else f" Its plugin has no release yet, so it is not in {BT}catalog.json{BT}."),
         "",
         f"This page, {BT}art/{BT} and {BT}agents/{BT} are generated from each plugin's {BT}plugin.json{BT} and"
         f" brand icon by {BT}harness2-factory{BT} via {BT}tools/gen_readme.py{BT} (with {BT}tools/build_fleet.py{BT}"
