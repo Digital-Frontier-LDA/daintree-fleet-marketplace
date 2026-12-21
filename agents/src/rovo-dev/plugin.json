@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.rovo-dev",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "Rovo Dev",
-  "description": "Registers Atlassian's Rovo Dev CLI as a named, launchable agent in Daintree. Rovo Dev is an extension of the Atlassian CLI (ACLI): the executable is acli, launched as acli rovodev run, with an optional single instruction appended as one quoted operand. This plugin declares the launch shape only; it ships no code, views, or settings, and provisioning acli, an authorized Atlassian environment, and an eligible entitlement remain the user's responsibility.",
-  "tagline": "Registers Atlassian's Rovo Dev CLI (acli rovodev run) as a launchable agent in Daintree.",
-  "category": "ai",
+  "description": "Launch Atlassian Rovo Dev through ACLI as a named Daintree agent.",
+  "tagline": "Rovo Dev CLI, registered as a Daintree agent.",
   "authors": [
     {
-      "name": "Digital Frontier"
+      "name": "Digital Frontier",
+      "role": "Maintainer"
     }
   ],
   "engines": {
@@ -45,6 +45,7 @@
           }
         }
       }
-    ]
+    ],
+    "recipes": []
   }
 }

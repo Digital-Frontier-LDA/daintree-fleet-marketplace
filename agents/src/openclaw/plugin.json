@@ -1,14 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.openclaw",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "displayName": "OpenClaw",
-  "description": "Registers the OpenClaw CLI as a named Daintree agent that launches the local embedded terminal UI (`openclaw tui --local`). Data-only: manifest plus icon, no build, no worker, no panels, no commands of its own. Pinned to OpenClaw 2026.12.10 (npm package `openclaw`, tag v2026.12.10, commit 0f68edcaed4adacaf1ce2df4d887bf603949b664); local mode runs the embedded agent runtime directly against the user's OpenClaw configuration, requires an interactive TTY, and Gateway-only features are unavailable.",
-  "tagline": "Run the OpenClaw local embedded terminal UI as a named Daintree agent.",
-  "category": "ai",
+  "description": "Registers the OpenClaw CLI as a named Daintree agent: the local terminal UI (openclaw tui --local), with a launch prompt projected as a single --message argument.",
   "authors": [
     {
-      "name": "Digital Frontier"
+      "name": "Digital Frontier",
+      "role": "Maintainer"
     }
   ],
   "engines": {
@@ -45,6 +44,7 @@
           }
         }
       }
-    ]
+    ],
+    "recipes": []
   }
 }

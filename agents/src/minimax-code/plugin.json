@@ -1,8 +1,15 @@
 {
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.minimax-code",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "MiniMax Code",
-  "description": "Registers the MiniMax Code CLI (mcode) as one launchable agent in Daintree. The plugin is static: a single agent:register contribution, no activation, no main entry, no build output. Install discovery is passive - after a PATH miss Daintree asks npm for its global prefix and checks <prefix>/bin/mcode (published package @minimax-ai/code); it never installs or updates anything. A launch prompt lands as the TUI's bare positional (mcode [prompt]); a prompted headless launch runs mcode exec [prompt], which answers and exits.",
+  "description": "Registers the MiniMax Code CLI (mcode) as a launchable agent: the interactive TUI and the headless exec form, each taking its prompt in the CLI's native positional place.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
   "engines": {
     "daintree": ">=0.54.0"
   },
@@ -28,13 +35,17 @@
           },
           "headless": {
             "args": [
-              "exec",
               "{prompt}"
             ],
-            "caveat": "exits-after-reply"
+            "caveat": "exits-after-reply",
+            "subcommand": {
+              "name": "exec",
+              "replaces": "exec"
+            }
           }
         }
       }
-    ]
+    ],
+    "recipes": []
   }
 }

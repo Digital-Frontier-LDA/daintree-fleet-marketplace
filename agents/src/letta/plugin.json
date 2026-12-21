@@ -1,14 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.letta",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "Letta Code",
-  "description": "Registers Letta Code, Letta's agent CLI, in Daintree as the launchable agent Letta Code. Static, user-scope plugin: one agent:register contribution, a monochrome SVG icon, no compiled entry point. The agent launches the letta binary discovered from PATH or the npm prefix of @letta-ai/letta-code (passive discovery only; nothing is installed). Bare launch opens the interactive TUI; with a prompt it runs the one-shot headless letta -p form, which answers and exits. No resume, detection, permissionBypassArgs, or MCP declarations.",
-  "tagline": "Letta Code's letta CLI: interactive TUI, or one-shot headless -p prompts that answer and exit.",
-  "category": "ai",
+  "description": "Registers the Letta Code CLI (@letta-ai/letta-code) as a named Daintree agent: launch bare for the interactive TUI, or with a prompt for a one-shot headless answer.",
   "authors": [
     {
-      "name": "Digital Frontier"
+      "name": "Digital Frontier",
+      "role": "Maintainer"
     }
   ],
   "engines": {
@@ -23,14 +22,12 @@
         "id": "letta",
         "name": "Letta Code",
         "command": "letta",
-        "color": "#4f46e5",
+        "args": [],
+        "color": "#7C5CFF",
         "iconId": "./icons/letta.svg",
         "packages": {
           "npm": "@letta-ai/letta-code"
         },
-        "executableNames": [
-          "letta"
-        ],
         "initialPromptForm": {
           "interactive": {
             "args": [
@@ -48,6 +45,7 @@
           }
         }
       }
-    ]
+    ],
+    "recipes": []
   }
 }

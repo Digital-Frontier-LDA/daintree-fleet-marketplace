@@ -1,29 +1,22 @@
-"""Build the Digital Frontier Daintree plugin marketplace.
+"""Pack every Daintree plugin of the fleet from its local repo.
 
 For each supported harness repo under ~/code:
   1. validate its plugin.json against the PINNED daintree schema
      (daintree@65dbea3a / v0.54.0 — NOT daintree-parity, whose 2026-10-21 schema
      is stale and rejects packages/nativePaths/executableNames/initialPromptForm)
   2. pack a spec .dntr (plugin.json first, lexicographic, DEFLATE-9, 1980 epoch)
-  3. record it in the marketplace index
 
-Writes:
-  dist/{publisher}.{name}-{version}.dntr
-  index.json        — the catalog: every plugin, its archive, install URL, deep link
-  marketplace.json  — Claude-Code-style machine index (precedent shape)
-  (index.html is static: it renders catalog.json in the browser; not generated here)
+Writes dist/{publisher}.{name}-{version}.dntr (git-ignored). The only catalog is
+catalog.json, which this does not write.
 
 Usage: build_fleet.py [--skip-existing]
 """
 
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
-from datetime import date
 from pathlib import Path
-from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -32,10 +25,6 @@ import dntr_pack  # noqa: E402
 CODE = Path.home() / "code"
 OUT = HERE.parent / "dist"
 PINNED_SCHEMA = Path("/tmp/pinned-schema.json")
-# public base URL of the served catalog (GitHub Pages). dist/ archives are not
-# published there: each one is a release asset of its plugin's own repo.
-BASE_URL = "https://digital-frontier-lda.github.io/daintree-harness-catalog"
-RELEASE_URL = "https://github.com/Digital-Frontier-LDA/daintree-plugin-{harness}/releases/download/v{version}/{archive}"
 
 # harness -> source repo (canonical: dated *-harness-20261212 variants are
 # README-only shells; the grounded repos are the base ones, except droid/kilo).
@@ -81,7 +70,6 @@ def validate_manifest(manifest: dict, label: str) -> None:
 def main() -> None:
     skip_existing = "--skip-existing" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
-    plugins = []
     for harness, repo in FLEET:
         src = CODE / repo
         manifest = json.loads((src / "plugin.json").read_text())
@@ -97,7 +85,6 @@ def main() -> None:
         archive = OUT / archive_name
         extras = [src / e for e in EXTRAS if (src / e).is_file()]
         if archive.is_file() and skip_existing:
-            blob = archive.read_bytes()
             print(f"  [skip] {archive.name} exists")
         else:
             blob = dntr_pack.build(src, archive, extras)
@@ -113,67 +100,7 @@ def main() -> None:
         if missing:
             raise SystemExit(f"{name}: manifest references missing archive paths: {missing}")
 
-        url = RELEASE_URL.format(harness=harness, version=version, archive=archive_name)
-        plugins.append({
-            "harness": harness,
-            "name": name,
-            "version": version,
-            "displayName": manifest.get("displayName", agent.get("name", harness)),
-            "tagline": manifest.get("tagline") or manifest.get("description", "")[:160],
-            "category": manifest.get("category", "ai"),
-            "command": agent.get("command"),
-            "packages": agent.get("packages"),
-            "skills": [s.get("id") for s in skills],
-            "repo": repo,
-            "archive": archive_name,
-            "url": url,
-            "sha256": hashlib.sha256(blob).hexdigest(),
-            "deepLink": f"daintree://plugin/install?url={quote(url, safe='')}",
-            "engines": manifest.get("engines"),
-        })
-
-    index = {
-        "publisher": "digitalfrontier",
-        "generated": date.today().isoformat(),
-        "schemaPin": "daintreehq/daintree@65dbea3a (v0.54.0) — schemas/plugin.schema.json",
-        "baseUrl": BASE_URL,
-        "install": {
-            "url": "Settings → Plugins → Plugin manager → Install plugin → Install from URL (public https only; Daintree refuses private/loopback hosts)",
-            "file": "Install from file (any downloaded .dntr)",
-            "sideload": "~/.daintree/plugins/{publisher}.{name}/",
-            "cli": "daintree-plugin install <path-or-url>",
-            "deepLink": "daintree://plugin/install?url=<url> (opens the Install-from-URL dialog pre-filled)",
-        },
-        "count": len(plugins),
-        "plugins": plugins,
-    }
-    (HERE.parent / "index.json").write_text(json.dumps(index, indent=2) + "\n")
-
-    # Claude-Code-style machine index (precedent shape, minimal fields)
-    mc = {
-        "name": "digitalfrontier-marketplace",
-        "owner": {"name": "Digital Frontier"},
-        "metadata": {
-            "description": "Digital Frontier Daintree plugin marketplace — the supported agent CLIs, each wrapped as an installable Daintree plugin",
-            "version": "0.1.0",
-            "homepage": BASE_URL,
-        },
-        "plugins": [
-            {
-                "name": p["name"],
-                "version": p["version"],
-                "description": p["tagline"],
-                "source": p["archive"],
-                "homepage": p["url"],
-            }
-            for p in plugins
-        ],
-    }
-    (HERE.parent / "marketplace.json").write_text(json.dumps(mc, indent=2) + "\n")
-
-    # index.html is no longer generated here: it is a static page that renders the served
-    # catalog.json (the file Daintree reads) in the browser, so it cannot drift from it.
-    print(f"\nmarketplace: {len(plugins)} plugins → index.json, marketplace.json")
+    print(f"\npacked {len(FLEET)} plugins into {OUT}")
 
 
 if __name__ == "__main__":

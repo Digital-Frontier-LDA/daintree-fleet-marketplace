@@ -1,14 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.qoder",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "displayName": "Qoder",
-  "description": "Registers the Qoder CLI as a named, launchable agent in Daintree. Qoder is an interactive agent CLI (TUI) shipped as the npm package @qoder-ai/qodercli with the canonical launcher name qoder. A prompt-bearing launch is one-shot plain text (qoder -p <prompt>) that exits after the reply; a no-prompt launch opens the CLI's bare TUI. Maintained by Digital Frontier; the vendor is named only as CLI provenance. This plugin ships no Qoder code, logos or configuration, and declares no detection, resume, MCP or permission-bypass behavior.",
-  "tagline": "Run the Qoder CLI as a Daintree agent.",
-  "category": "ai",
+  "description": "Launches the Qoder CLI (npm @qoder-ai/qodercli, launcher qoder) as a named Daintree agent.",
   "authors": [
     {
-      "name": "Digital Frontier"
+      "name": "Digital Frontier",
+      "role": "Maintainer"
     }
   ],
   "engines": {
@@ -23,7 +22,7 @@
         "id": "qoder",
         "name": "Qoder",
         "command": "qoder",
-        "color": "#4f46e5",
+        "color": "#4F46E5",
         "iconId": "./icons/qoder.svg",
         "packages": {
           "npm": "@qoder-ai/qodercli"
@@ -45,6 +44,7 @@
           }
         }
       }
-    ]
+    ],
+    "recipes": []
   }
 }

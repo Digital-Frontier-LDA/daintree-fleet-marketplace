@@ -1,13 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.mimo-code",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "MiMo Code",
-  "description": "Registers the Xiaomi MiMo Code CLI (mimo) as a named, launchable Daintree agent, resolved from PATH. The bare TUI is the base form; the interactive first-prompt form stages the prompt as the --prompt string option, and the headless form runs the native run subcommand behind a literal -- terminator.",
-  "tagline": "Launch the MiMo Code CLI (mimo) as a Daintree agent: native TUI and headless run, PATH only.",
+  "description": "Registers the MiMo Code CLI (mimo) as a launchable Daintree agent: interactive TUI via --prompt, headless one-shot via the native run subcommand. PATH-only, declarative only.",
   "authors": [
     {
-      "name": "Digital Frontier"
+      "name": "Digital Frontier",
+      "role": "Maintainer"
     }
   ],
   "engines": {
@@ -26,7 +26,6 @@
         "executableNames": [],
         "color": "#ff6900",
         "iconId": "./icons/mimo-code.svg",
-        "supportsContextInjection": false,
         "initialPromptForm": {
           "interactive": {
             "args": [
@@ -47,6 +46,7 @@
           }
         }
       }
-    ]
+    ],
+    "recipes": []
   }
 }
