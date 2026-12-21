@@ -15,17 +15,24 @@
     var b = ev.target.closest("button[data-copy]");
     if (!b) return;
     var text = b.getAttribute("data-copy-text") || document.getElementById(b.getAttribute("data-copy")).textContent;
-    navigator.clipboard.writeText(text).then(function () {
-      var old = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = old; }, 1200);
-    });
+    var old = b.textContent;
+    function flash(msg) { b.textContent = msg; setTimeout(function () { b.textContent = old; }, 1200); }
+    if (old === "Copied" || old === "Copy failed") return;
+    if (!navigator.clipboard) { flash("Copy failed"); return; }
+    navigator.clipboard.writeText(text).then(function () { flash("Copied"); }, function () { flash("Copy failed"); });
   });
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function link(href, text, cls) { var a = el("a", cls, text); a.href = href; a.rel = "noopener"; return a; }
+  // The download must be a .dntr release asset of the entry's own repo, at the entry's version.
+  function validUrl(e) {
+    var base = e.repo + "/releases/download/v" + e.version + "/";
+    return typeof e.url === "string" && e.url.indexOf(base) === 0 && /^[A-Za-z0-9._-]+\.dntr$/.test(e.url.slice(base.length));
+  }
   function valid(e) {
-    return e && /^digitalfrontier\.[a-z0-9-]+$/.test(e.id) && /^[0-9a-f]{64}$/.test(e.sha256) &&
-      /^[0-9]+\.[0-9]+\.[0-9]+$/.test(e.version) && typeof e.url === "string" && e.url.indexOf(ORG) === 0 &&
-      typeof e.repo === "string" && /^https:\/\/github\.com\/Digital-Frontier-LDA\/[A-Za-z0-9._-]+$/.test(e.repo);
+    return !!e && /^digitalfrontier\.[a-z0-9-]+$/.test(e.id) && /^[0-9a-f]{64}$/.test(e.sha256) &&
+      /^[0-9]+\.[0-9]+\.[0-9]+$/.test(e.version) &&
+      typeof e.repo === "string" && /^https:\/\/github\.com\/Digital-Frontier-LDA\/[A-Za-z0-9._-]+$/.test(e.repo) && validUrl(e);
   }
   function safePath(p) { p = String(p || "").replace(/^\.\//, ""); return /^[A-Za-z0-9._\/-]+$/.test(p) && p.indexOf("..") < 0 ? p : null; }
 
@@ -142,17 +149,17 @@
       });
   }
 
+  var loaded = false, skipped = 0; // skipped: catalog entries that failed valid()
   function filter() {
+    if (!loaded) return; // keep the "Loading" or error message
     var term = q.value.trim().toLowerCase(), shown = 0, total = grid.children.length;
     Array.prototype.forEach.call(grid.children, function (li) {
       var hit = !term || (li.dataset.search || "").toLowerCase().indexOf(term) >= 0;
       li.hidden = !hit; if (hit) shown++;
     });
-    countEl.textContent = term ? shown + " of " + total : String(total);
-    if (total) {
-      statusEl.hidden = shown > 0;
-      statusEl.textContent = shown ? "" : "No agent matches. Try another search.";
-    }
+    countEl.textContent = (term ? shown + " of " + total : String(total)) + (skipped ? " (" + skipped + " invalid skipped)" : "");
+    statusEl.hidden = shown > 0;
+    statusEl.textContent = shown ? "" : total ? "No agent matches. Try another search." : "catalog.json has no valid entries to show.";
   }
   document.addEventListener("keydown", function (ev) {
     if (ev.key !== "/" || ev.metaKey || ev.ctrlKey || ev.altKey || ev.target === q) return;
@@ -163,10 +170,13 @@
   fetch("catalog.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (cat) {
-      var entries = (cat && Array.isArray(cat.entries) ? cat.entries : []).filter(valid);
-      entries.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+      var all = cat && Array.isArray(cat.entries) ? cat.entries : [];
+      var entries = all.filter(valid);
+      skipped = all.length - entries.length;
+      if (skipped) console.warn("catalog.json: skipped invalid entries", all.filter(function (e) { return !valid(e); }));
+      entries.sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
       entries.forEach(function (e) { grid.appendChild(card(e)); });
-      statusEl.hidden = true;
+      loaded = true;
       filter();
     })
     .catch(function (err) { statusEl.textContent = "Could not load catalog.json (" + err.message + ")."; });
