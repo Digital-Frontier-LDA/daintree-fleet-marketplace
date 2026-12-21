@@ -10,7 +10,7 @@
     "cli": "daintree-plugin install <path-or-url>",
     "deepLink": "daintree://plugin/install?url=<url> (opens the Install-from-URL dialog pre-filled)"
   },
-  "count": 17,
+  "count": 15,
   "plugins": [
     {
       "harness": "auggie",
@@ -219,27 +219,6 @@
       }
     },
     {
-      "harness": "musepi",
-      "name": "digitalfrontier.musepi",
-      "version": "0.1.0",
-      "displayName": "MusePi",
-      "tagline": "Run the MusePi coding agent as a first-class Daintree agent.",
-      "category": "ai",
-      "command": "musepi",
-      "packages": null,
-      "skills": [
-        "operating-musepi"
-      ],
-      "repo": "daintree-plugin-musepi",
-      "archive": "digitalfrontier.musepi-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.musepi-0.1.0.dntr",
-      "sha256": "f6660c5c7ea7957e6c0c50056a5494aaab0a7bea805815786037c4bac521ebca",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.musepi-0.1.0.dntr",
-      "engines": {
-        "daintree": ">=0.54.0"
-      }
-    },
-    {
       "harness": "omp",
       "name": "digitalfrontier.omp",
       "version": "0.1.0",
@@ -277,27 +256,6 @@
       "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.openclaw-0.1.0.dntr",
       "sha256": "1f5340a3781f1964b0e276f52db394af5111bb7afc9ef330234f4e9ef757beee",
       "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.openclaw-0.1.0.dntr",
-      "engines": {
-        "daintree": ">=0.54.0"
-      }
-    },
-    {
-      "harness": "oyp",
-      "name": "digitalfrontier.oyp",
-      "version": "0.1.0",
-      "displayName": "Oh Your Pi",
-      "tagline": "Run the Oh Your Pi coding agent as a first-class Daintree agent.",
-      "category": "ai",
-      "command": "oyp",
-      "packages": null,
-      "skills": [
-        "operating-oyp"
-      ],
-      "repo": "daintree-plugin-oyp",
-      "archive": "digitalfrontier.oyp-0.1.0.dntr",
-      "url": "https://plugins.digitalfrontier.so/dist/digitalfrontier.oyp-0.1.0.dntr",
-      "sha256": "04f6239aa4c70dd788f96d483e132ae0bbca4f5e989122ca8e40eb45bc570635",
-      "deepLink": "daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.oyp-0.1.0.dntr",
       "engines": {
         "daintree": ">=0.54.0"
       }

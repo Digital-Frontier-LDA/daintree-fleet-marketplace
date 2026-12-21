@@ -1,8 +1,8 @@
 # Daintree fleet marketplace
 
-Catalog of 17 Daintree plugins — one per supported agent harness (auggie, cline,
-continue, droid, hermes, kilo, letta, mastracode, mimo-code, minimax-code, musepi,
-omp, openclaw, oyp, pi, qoder, rovo-dev).
+Catalog of 15 Daintree plugins — one per supported agent harness (auggie, cline,
+continue, droid, hermes, kilo, letta, mastracode, mimo-code, minimax-code,
+omp, openclaw, pi, qoder, rovo-dev).
 
 **Add in Daintree:** Settings → Plugins → *Add a catalog* →
 `$PAGES_URL/catalog.json`

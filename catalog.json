@@ -101,16 +101,6 @@
       ]
     },
     {
-      "id": "digitalfrontier.musepi",
-      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-musepi",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-musepi/releases/download/v0.3.0/digitalfrontier.musepi-0.3.0.dntr",
-      "sha256": "99f445e7486bb7c0cde76ef73ae4611a46ffd0588f265404759fe3db3cff50a5",
-      "capabilities": [
-        "agent:register"
-      ]
-    },
-    {
       "id": "digitalfrontier.omp",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp",
       "version": "0.3.0",
@@ -126,16 +116,6 @@
       "version": "0.3.0",
       "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-openclaw/releases/download/v0.3.0/digitalfrontier.openclaw-0.3.0.dntr",
       "sha256": "b5da9c92fa1ea872d62a32e6f809d063b054f8b6f7aa1dc6ccb62041bac4b6b1",
-      "capabilities": [
-        "agent:register"
-      ]
-    },
-    {
-      "id": "digitalfrontier.oyp",
-      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp",
-      "version": "0.5.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.5.0/digitalfrontier.oyp-0.5.0.dntr",
-      "sha256": "2815fc6d5b74d2718aa7eff914b2397434afa9cae90e9397492a3075fd6bd937",
       "capabilities": [
         "agent:register"
       ]
@@ -171,6 +151,6 @@
       ]
     }
   ],
-  "count": 17,
+  "count": 15,
   "baseUrl": "https://digital-frontier-lda.github.io/daintree-harness-catalog"
 }

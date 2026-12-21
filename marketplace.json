@@ -80,13 +80,6 @@
       "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.minimax-code-0.1.0.dntr"
     },
     {
-      "name": "digitalfrontier.musepi",
-      "version": "0.1.0",
-      "description": "Run the MusePi coding agent as a first-class Daintree agent.",
-      "source": "digitalfrontier.musepi-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.musepi-0.1.0.dntr"
-    },
-    {
       "name": "digitalfrontier.omp",
       "version": "0.1.0",
       "description": "Run the Oh My Pi coding agent as a first-class Daintree agent.",
@@ -99,13 +92,6 @@
       "description": "Registers the OpenClaw CLI as a named Daintree agent: the local terminal UI (openclaw tui --local), with a launch prompt projected as a single --message argumen",
       "source": "digitalfrontier.openclaw-0.1.0.dntr",
       "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.openclaw-0.1.0.dntr"
-    },
-    {
-      "name": "digitalfrontier.oyp",
-      "version": "0.1.0",
-      "description": "Run the Oh Your Pi coding agent as a first-class Daintree agent.",
-      "source": "digitalfrontier.oyp-0.1.0.dntr",
-      "homepage": "https://plugins.digitalfrontier.so/dist/digitalfrontier.oyp-0.1.0.dntr"
     },
     {
       "name": "digitalfrontier.pi",
