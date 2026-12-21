@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img" aria-label="Add the catalog, pick an agent, verified install, your CLI in a pane">
+<rect x="4.0" y="4" width="276.0" height="192" rx="14" fill="#ffffff" stroke="#e3e8f7" stroke-width="1.5"/>
+<circle cx="44.0" cy="50" r="18" fill="#1240e0"/>
+<text x="44.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">1</text>
+<text x="28.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0b0f1a">Add the catalog</text>
+<text x="28.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Paste one URL in</text>
+<text x="28.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Settings → Plugins</text>
+<path d="M292.0 100.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#1240e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="336.0" y="4" width="276.0" height="192" rx="14" fill="#ffffff" stroke="#e3e8f7" stroke-width="1.5"/>
+<circle cx="376.0" cy="50" r="18" fill="#1240e0"/>
+<text x="376.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">2</text>
+<text x="360.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0b0f1a">Pick an agent</text>
+<text x="360.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Every CLI appears in</text>
+<text x="360.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">your agent picker</text>
+<path d="M624.0 100.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#1240e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="668.0" y="4" width="276.0" height="192" rx="14" fill="#ffffff" stroke="#e3e8f7" stroke-width="1.5"/>
+<circle cx="708.0" cy="50" r="18" fill="#1240e0"/>
+<text x="708.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">3</text>
+<text x="692.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0b0f1a">Verified install</text>
+<text x="692.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Versioned .dntr, checked</text>
+<text x="692.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">against its sha256</text>
+<path d="M956.0 100.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#1240e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1000.0" y="4" width="276.0" height="192" rx="14" fill="#1240e0" stroke="#1240e0" stroke-width="1.5"/>
+<circle cx="1040.0" cy="50" r="18" fill="#ffffff"/>
+<text x="1040.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1240e0">4</text>
+<text x="1024.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Your CLI, in a pane</text>
+<text x="1024.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#c8d3ff">The real binary, with</text>
+<text x="1024.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#c8d3ff">your own config</text>
+</svg>
