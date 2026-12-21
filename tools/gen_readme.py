@@ -11,7 +11,6 @@ Output:
   - agents/*.png            one 160px dark rounded tile per agent
   - art/hero.svg + hero.png    designed hero: Daintree's launch picker holding every agent
   - art/flow.svg + flow.png    the four-step install flow
-  - art/featured.svg        the green tag on the featured agent's table row
   - agents/small/*.png      64px version of the same tiles, for the agent table
   - README.md               plain markdown (renders the same on GitHub and in Daintree's
                             markdown preview: no <picture>, no HTML tables)
@@ -24,6 +23,8 @@ registration, Daintree's generic terminal heuristic). Regenerate with:
     python3 tools/gen_readme.py --readme   # README + art (skip the 160px tiles)
     python3 tools/gen_readme.py --catalog PATH   # versions/urls from another catalog.json
                                                  # (e.g. one not merged yet)
+The README is the public page: maintainer notes live in MAINTAINERS.md, which it does not
+link. tools/test_gen_readme.py checks that.
 """
 import json
 import math
@@ -74,7 +75,7 @@ INSTALL = {
     "rovo-dev": "Atlassian CLI, then `acli rovodev`",
     "flynn": "`npm install -g @digitalfrontier/flynn-code`",
 }
-FEATURED = "flynn"  # our own agent: first everywhere, with the only green tag
+PINNED_FIRST = ["flynn"]  # these lead the hero and the table, in this order; no label
 
 
 def load_agent(domain):
@@ -281,19 +282,9 @@ def rasterize(jobs):
 
 
 def fleet_order(agents):
-    """The featured agent, then alphabetical by display name."""
-    return sorted(agents.values(), key=lambda a: (a["domain"] != FEATURED, a["display"].lower()))
-
-
-def featured_tag(x, y, w=74, h=22):
-    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{h / 2}" fill="{ACCENT}"/>'
-            f'<text x="{x + w / 2:.1f}" y="{y + h / 2 + 4.5:.1f}" text-anchor="middle" font-family="{SANS}" '
-            f'font-size="13" font-weight="600" fill="{GRID}">Featured</text>')
-
-
-def featured_svg():
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="74" height="22" viewBox="0 0 74 22" role="img" '
-            f'aria-label="Featured">{featured_tag(0, 0)}</svg>\n')
+    """The pinned agents, then alphabetical by display name."""
+    pin = {d: i for i, d in enumerate(PINNED_FIRST)}
+    return sorted(agents.values(), key=lambda a: (pin.get(a["domain"], len(pin)), a["display"].lower()))
 
 
 def silhouette(a, x, y, size):
@@ -350,8 +341,6 @@ def hero_svg(agents):
         o.append(text(x + 250, base, a["cmd"], 16, MUTED, MONO))
         label = "Full" if a["full"] else "Core"
         o.append(text(x + cw - 18, base, label, 17, TEXT if label == "Full" else MUTED, extra=end))
-        if a["domain"] == FEATURED:
-            o.append(featured_tag(x + cw - 144, y + (rh - 22) / 2))
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
@@ -407,7 +396,6 @@ def render_art(agents, big_tiles):
             p.unlink()
     (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents)))
     (ART_DIR / "flow.svg").write_text(flow_svg())
-    (ART_DIR / "featured.svg").write_text(featured_svg())
     jobs = [(ART_DIR / "hero.svg", ART_DIR / "hero.png", 144), (ART_DIR / "flow.svg", ART_DIR / "flow.png", 144)]
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gen_readme_"))
     for d, a in agents.items():
@@ -417,7 +405,7 @@ def render_art(agents, big_tiles):
             jobs.append((tmp / f"{d}.svg", AGENTS_DIR / f"{d}.png", 180))
     rasterize(jobs)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, art/featured.svg, agents/small/*.png{', agents/*.png' if big_tiles else ''} "
+    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, agents/small/*.png{', agents/*.png' if big_tiles else ''} "
           f"({len(agents)} agents)")
 
 
@@ -481,8 +469,7 @@ def build_readme(big_tiles=True):
         e = catalog_entry(d)
         depth = "**Full**" if a["full"] else "Core"
         depth = depth + f" · [v{e['version']}]({e['url']})" if e else f"[{depth}]({plugin_repo(d)})"
-        tag = " ![Featured](./art/featured.svg)" if d == FEATURED else ""
-        L.append(f"| ![](./agents/small/{d}.png) | [**{a['display']}**]({plugin_repo(d)}){tag} | "
+        L.append(f"| ![](./agents/small/{d}.png) | [**{a['display']}**]({plugin_repo(d)}) | "
                  f"{BT}{a['cmd']}{BT} | {INSTALL[d]} | {depth} |")
     L += [
         "",
@@ -496,26 +483,6 @@ def build_readme(big_tiles=True):
         " patterns) plus session resume.",
         "- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo,"
         f" sha256-pinned in [{BT}catalog.json{BT}](./catalog.json).",
-        "",
-        "## For maintainers",
-        "",
-        f"All plugin repos live under [{BT}Digital-Frontier-LDA{BT}]({GH}). Archives follow Daintree's spec:"
-        f" PKZIP, {BT}plugin.json{BT} as entry 0, lexicographic order, DOS-epoch timestamps.",
-        "",
-        f"**Flynn Code** is the reference integration: Digital Frontier's own branded Pi fork, whose default"
-        f" inference backend is the Flynn gateway ({BT}api.flynn.digitalfrontier.so{BT}). It is the template for"
-        " routing any agent here through Flynn."
-        + ("" if catalog_entry(FEATURED) else f" Its plugin has no release yet, so it is not in {BT}catalog.json{BT}."),
-        "",
-        f"This page, {BT}art/{BT} and {BT}agents/{BT} are generated from each plugin's {BT}plugin.json{BT} and"
-        f" brand icon by {BT}harness2-factory{BT} via {BT}tools/gen_readme.py{BT} (with {BT}tools/build_fleet.py{BT}"
-        f" and {BT}tools/dntr_pack.py{BT}). Edit the source, then regenerate:",
-        "",
-        BT * 3 + "sh",
-        "python3 tools/gen_readme.py            # README, art and tiles",
-        "python3 tools/gen_readme.py --readme   # README and art only",
-        BT * 3,
-        "",
     ]
     return "\n".join(L) + "\n"
 
