@@ -33,9 +33,9 @@
     {
       "id": "digitalfrontier.droid",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.3.0/digitalfrontier.droid-0.3.0.dntr",
-      "sha256": "053f286a2d4ee0a9496276df0f821a88f90de1febfaae2fcbe3f4e2348475278",
+      "version": "0.4.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.4.0/digitalfrontier.droid-0.4.0.dntr",
+      "sha256": "52652a287fbf61c86b32f3ac00cc45ba3b79967240cbddef4c2b827b267329f4",
       "capabilities": [
         "agent:register"
       ]
@@ -53,9 +53,9 @@
     {
       "id": "digitalfrontier.kilo",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo",
-      "version": "0.4.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.4.0/digitalfrontier.kilo-0.4.0.dntr",
-      "sha256": "ddfb6cbc52b4c888326a28889011498e04f94fdc954acf1acf4cbc1f4d40d967",
+      "version": "0.5.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.5.0/digitalfrontier.kilo-0.5.0.dntr",
+      "sha256": "9e744380cbfb520d8c95544b1c7c64a530dd129fdfcf9083823c6f273c1061c7",
       "capabilities": [
         "agent:register"
       ]
@@ -63,9 +63,9 @@
     {
       "id": "digitalfrontier.letta",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-letta",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-letta/releases/download/v0.3.0/digitalfrontier.letta-0.3.0.dntr",
-      "sha256": "18f7e366191147eba80c9a5ebbe97db64b2e2ec33b877784016dd4a13aa5bb57",
+      "version": "0.4.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-letta/releases/download/v0.4.0/digitalfrontier.letta-0.4.0.dntr",
+      "sha256": "81f4af79d7cdafff88b50f34024880c57a20d40755364e47f8419f3d84394c68",
       "capabilities": [
         "agent:register"
       ]
@@ -73,9 +73,9 @@
     {
       "id": "digitalfrontier.mastracode",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode/releases/download/v0.3.0/digitalfrontier.mastracode-0.3.0.dntr",
-      "sha256": "33fb1fde1204098188e69400970d4bcc24753a33e981722a5ed4c29b08135250",
+      "version": "0.4.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode/releases/download/v0.4.0/digitalfrontier.mastracode-0.4.0.dntr",
+      "sha256": "e5a9a227656f45666101adef7ee2105913d1cebaf129cca5338d96f96831010b",
       "capabilities": [
         "agent:register"
       ]
@@ -133,9 +133,9 @@
     {
       "id": "digitalfrontier.oyp",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp",
-      "version": "0.4.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.4.0/digitalfrontier.oyp-0.4.0.dntr",
-      "sha256": "8c57409dc4084441c98fa31ffb03921995343411b8aae4bd20d4486ec8d26608",
+      "version": "0.5.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-oyp/releases/download/v0.5.0/digitalfrontier.oyp-0.5.0.dntr",
+      "sha256": "2815fc6d5b74d2718aa7eff914b2397434afa9cae90e9397492a3075fd6bd937",
       "capabilities": [
         "agent:register"
       ]
@@ -163,9 +163,9 @@
     {
       "id": "digitalfrontier.rovo-dev",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev/releases/download/v0.3.0/digitalfrontier.rovo-dev-0.3.0.dntr",
-      "sha256": "c38748214c108f60cb5e60aa95cf797a842e3b737649adf4e7bb79e3c1cc0722",
+      "version": "0.4.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev/releases/download/v0.4.0/digitalfrontier.rovo-dev-0.4.0.dntr",
+      "sha256": "9d309e405333ac52ee00505cb7d21cba46fe714d54c0fa1f3f982bba97a8ff18",
       "capabilities": [
         "agent:register"
       ]
