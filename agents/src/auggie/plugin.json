@@ -1,6 +1,6 @@
 {
   "name": "digitalfrontier.auggie",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "displayName": "Auggie",
   "description": "Registers the Auggie CLI (Augment Code; npm package @augmentcode/auggie, pinned 1.2.3 for this draft) as one named, launchable agent in Daintree. Daintree looks the bare command auggie up on PATH only: the plugin installs nothing and declares no package locator, so the CLI must already be installed. Two vendor-documented launch forms are declared through initialPromptForm: the interactive TUI (auggie [prompt]) and the one-shot headless form (auggie --print [prompt], caveat exits-after-reply).",
   "tagline": "Launch the Auggie CLI from Daintree as a named agent - interactive TUI or one-shot --print.",
@@ -33,5 +33,8 @@
         }
       }
     ]
+  },
+  "engines": {
+    "daintree": ">=0.54.0"
   }
 }

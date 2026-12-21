@@ -1,16 +1,22 @@
 {
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/develop/schemas/plugin.schema.json",
   "name": "digitalfrontier.pi",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "displayName": "Pi",
-  "description": "Registers the Pi (pi.dev) coding agent as a first-class, launchable agent in Daintree: Pi appears in the launch menu next to the built-in agents, launches with --tui-mode regular so it renders inline, is found off PATH via the npm package @earendil-works/pi-coding-agent or the pi.dev installer, tracks working/ready/completed states from pi's TUI, resumes conversations across restarts, and ships the operating-pi skill. Install pi first: curl -fsSL https://pi.dev/install.sh | sh or npm install -g --ignore-scripts @earendil-works/pi-coding-agent, then pi auth.",
-  "tagline": "The Pi coding agent as a first-class Daintree agent.",
+  "description": "Registers the Pi coding agent CLI (pi.dev) as a first-class Daintree agent: named launch, live state detection, session resume, context injection, first-prompt forms and off-PATH discovery.",
+  "tagline": "Run the Pi coding agent as a first-class Daintree agent.",
   "category": "ai",
+  "authors": [
+    {
+      "name": "Digital Frontier"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
   "capabilities": [
     "agent:register"
   ],
-  "engines": {
-    "daintree": ">=0.50.0"
-  },
   "contributes": {
     "agents": [
       {
@@ -24,29 +30,34 @@
         "color": "#F09082",
         "iconId": "./icons/pi.svg",
         "supportsContextInjection": true,
+        "packages": {
+          "npm": "@earendil-works/pi-coding-agent"
+        },
         "nativePaths": [
           "~/.pi/agent/bin/pi",
           "%USERPROFILE%\\.pi\\agent\\bin\\pi"
         ],
-        "packages": {
-          "npm": "@earendil-works/pi-coding-agent"
-        },
         "executableNames": [
           "pi"
         ],
         "detection": {
           "primaryPatterns": [
-            "Working",
-            "Retrying",
-            "Compacting",
-            "Summarizing"
+            "[\u280b\u2819\u2839\u2838\u283c\u2834\u2826\u2827\u2807\u280f]\\s+Working\\b",
+            "[\u280b\u2819\u2839\u2838\u283c\u2834\u2826\u2827\u2807\u280f]\\s+(?:Retrying|Compacting|Auto-compacting|Summarizing)"
           ],
-          "fallbackPatterns": [
-            "0.0%/262k"
+          "bootCompletePatterns": [
+            "Press ctrl\\+o to show full startup help",
+            "Pi can explain its own features"
           ],
+          "promptPatterns": [
+            "^\\s*\\d+(?:\\.\\d+)?%/\\S+"
+          ],
+          "promptConfidence": 0.7,
           "completionPatterns": [
-            "\u21912.8k \u219363"
-          ]
+            "^\u2191\\d+(?:\\.\\d+)?k?\\s+\u2193\\d+(?:\\.\\d+)?k?.*\\$\\d+\\.\\d+"
+          ],
+          "completionConfidence": 0.85,
+          "scanLineCount": 10
         },
         "resume": {
           "kind": "session-id",
@@ -58,11 +69,11 @@
             "--session-id",
             "{sessionId}"
           ],
+          "sessionIdPattern": "pi --session (\\S+)",
           "quitCommand": "/quit",
           "resumeLatestArgs": [
             "--continue"
-          ],
-          "sessionIdPattern": "pi --session (\\S+)"
+          ]
         },
         "initialPromptForm": {
           "interactive": {
@@ -87,13 +98,14 @@
         "path": "./skills/operating-pi.md",
         "triggers": [
           "pi",
-          "operating pi",
-          "pi -p",
-          "pi session",
-          "pi model",
-          "pi mcp"
+          "pi agent",
+          "pi coding agent",
+          "run pi",
+          "pi.dev",
+          "earendil"
         ]
       }
-    ]
+    ],
+    "recipes": []
   }
 }

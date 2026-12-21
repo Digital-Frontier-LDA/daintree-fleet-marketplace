@@ -139,7 +139,7 @@ def main() -> None:
         "baseUrl": BASE_URL,
         "install": {
             "url": "Settings → Plugins → Plugin manager → Install plugin → Install from URL (public https only; Daintree refuses private/loopback hosts)",
-            "file": "Install from file (any .dntr, e.g. from dist/)",
+            "file": "Install from file (any downloaded .dntr)",
             "sideload": "~/.daintree/plugins/{publisher}.{name}/",
             "cli": "daintree-plugin install <path-or-url>",
             "deepLink": "daintree://plugin/install?url=<url> (opens the Install-from-URL dialog pre-filled)",

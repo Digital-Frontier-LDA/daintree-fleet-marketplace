@@ -1,6 +1,6 @@
 {
   "name": "digitalfrontier.droid",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "Factory Droid",
   "authors": [
     {
@@ -9,7 +9,7 @@
     }
   ],
   "engines": {
-    "daintree": ">=0.50.0"
+    "daintree": ">=0.54.0"
   },
   "capabilities": [
     "agent:register"

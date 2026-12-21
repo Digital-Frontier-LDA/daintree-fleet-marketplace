@@ -1,11 +1,11 @@
 {
   "auggie": {
-    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.0/digitalfrontier.auggie-0.6.0.dntr",
-    "archiveSha256": "79ac7a9b729de981cea00e60f1640202ab292a0df7928e01f79a8ccb53345e17",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.1/digitalfrontier.auggie-0.6.1.dntr",
+    "archiveSha256": "1230a0c9a2cbf9bdd090dd2190ab4d0183027098a65b76b6e3e6e96955219b3e",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "c5e0f3e78fc8b1e1ab301203dcffed4afbcfa41652eff370f6a167a0c8257b12"
+        "sha256": "f7f887e060680d89b372c37aeab58731ea1834951a9a75b5f53a6d057fd01066"
       },
       "icon.svg": {
         "path": "icons/auggie.svg",
@@ -42,12 +42,12 @@
     }
   },
   "droid": {
-    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.5.0/digitalfrontier.droid-0.5.0.dntr",
-    "archiveSha256": "b93857e680cea02c8633bd3e0ae2ad7b6c5dc81047b77370fd35b6a9ad1aa965",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.5.1/digitalfrontier.droid-0.5.1.dntr",
+    "archiveSha256": "749d66f4e15e750ad6fb63bfb8dde9cdfcf73b17f7238ca3889759e112b7bdb7",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "5e56d2f0da0dc74a7618248c8ae779ff40481cc15b81ca4df9c0c7f59e59ba33"
+        "sha256": "1cf4201561e7c0365d7bb64665736f44bfa9f18f4884b4e86bbcafbe96af14c8"
       },
       "icon.svg": {
         "path": "icons/droid.svg",
@@ -182,12 +182,12 @@
     }
   },
   "pi": {
-    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.0/digitalfrontier.pi-0.3.0.dntr",
-    "archiveSha256": "2db412192dd6fc3f6a217c1537fdda19684eb566c2377a398a33a390089ae1ca",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.1/digitalfrontier.pi-0.3.1.dntr",
+    "archiveSha256": "5eb0addb471a83476788fabd52f8f90d3d9316beb149ba814f4e3b5c4cafd6e6",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "b62d6b32c681f4915fb69be178c8df75c8b1a12a01d2feaf6543fd3600448bcb"
+        "sha256": "372824b9f04ab51b7dab3eb1366fb4550044a19cb5b772fdefed949b66012d6b"
       },
       "icon.svg": {
         "path": "icons/pi.svg",

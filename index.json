@@ -5,7 +5,7 @@
   "baseUrl": "https://digital-frontier-lda.github.io/daintree-harness-catalog",
   "install": {
     "url": "Settings \u2192 Plugins \u2192 Plugin manager \u2192 Install plugin \u2192 Install from URL (public https only; Daintree refuses private/loopback hosts)",
-    "file": "Install from file (any .dntr, e.g. from dist/)",
+    "file": "Install from file (any downloaded .dntr)",
     "sideload": "~/.daintree/plugins/{publisher}.{name}/",
     "cli": "daintree-plugin install <path-or-url>",
     "deepLink": "daintree://plugin/install?url=<url> (opens the Install-from-URL dialog pre-filled)"

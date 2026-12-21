@@ -3,9 +3,9 @@
     {
       "id": "digitalfrontier.auggie",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie",
-      "version": "0.6.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.0/digitalfrontier.auggie-0.6.0.dntr",
-      "sha256": "79ac7a9b729de981cea00e60f1640202ab292a0df7928e01f79a8ccb53345e17",
+      "version": "0.6.1",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.1/digitalfrontier.auggie-0.6.1.dntr",
+      "sha256": "1230a0c9a2cbf9bdd090dd2190ab4d0183027098a65b76b6e3e6e96955219b3e",
       "capabilities": [
         "agent:register"
       ]
@@ -33,9 +33,9 @@
     {
       "id": "digitalfrontier.droid",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid",
-      "version": "0.5.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.5.0/digitalfrontier.droid-0.5.0.dntr",
-      "sha256": "b93857e680cea02c8633bd3e0ae2ad7b6c5dc81047b77370fd35b6a9ad1aa965",
+      "version": "0.5.1",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.5.1/digitalfrontier.droid-0.5.1.dntr",
+      "sha256": "749d66f4e15e750ad6fb63bfb8dde9cdfcf73b17f7238ca3889759e112b7bdb7",
       "capabilities": [
         "agent:register"
       ]
@@ -123,9 +123,9 @@
     {
       "id": "digitalfrontier.pi",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.0/digitalfrontier.pi-0.3.0.dntr",
-      "sha256": "2db412192dd6fc3f6a217c1537fdda19684eb566c2377a398a33a390089ae1ca",
+      "version": "0.3.1",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.1/digitalfrontier.pi-0.3.1.dntr",
+      "sha256": "5eb0addb471a83476788fabd52f8f90d3d9316beb149ba814f4e3b5c4cafd6e6",
       "capabilities": [
         "agent:register"
       ]
