@@ -2,190 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Digital Frontier — Daintree plugin marketplace</title>
-<style>
-  body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 2rem auto; max-width: 1080px; padding: 0 1rem; color: #111; }
-  h1 { font-size: 1.4rem; } code { background: #f2f2f2; padding: .1rem .3rem; border-radius: 4px; }
-  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #ddd; }
-  th { background: #fafafa; } .muted { color: #666; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Digital Frontier · Daintree agent plugins</title>
+<meta name="description" content="Daintree plugins that add 17 coding-agent CLIs to Daintree. Add the catalog once, then install any agent from inside Daintree.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Digital Frontier — Daintree plugin marketplace</h1>
-  <p class="muted">Generated 2026-12-20 · schema pin daintreehq/daintree@65dbea3a (v0.54.0) — schemas/plugin.schema.json</p>
-  <p>Install from URL: <code>Settings → Plugins → Plugin manager → Install plugin → Install from URL</code>, then paste a row's archive URL (public https required). The <a href="https://plugins.digitalfrontier.so/index.json">index.json</a> lists every plugin with SHA-256.</p>
-  <table>
-    <tr><th>archive</th><th>plugin</th><th>harness</th><th>version</th><th>category</th><th>command</th><th>packages</th><th></th></tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.auggie-0.1.0.dntr" download>digitalfrontier.auggie-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.auggie</code></td>
-        <td>auggie</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>auggie</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.auggie-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.cline-0.1.0.dntr" download>digitalfrontier.cline-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.cline</code></td>
-        <td>cline</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>cline</code></td>
-        <td>{'npm': 'cline'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.cline-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.continue-0.1.0.dntr" download>digitalfrontier.continue-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.continue</code></td>
-        <td>continue</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>cn</code></td>
-        <td>{'npm': '@continuedev/cli'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.continue-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.droid-0.1.0.dntr" download>digitalfrontier.droid-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.droid</code></td>
-        <td>droid</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>droid</code></td>
-        <td>{'npm': 'droid'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.droid-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.hermes-0.1.0.dntr" download>digitalfrontier.hermes-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.hermes</code></td>
-        <td>hermes</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>hermes</code></td>
-        <td>{'pypi': 'hermes-agent'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.hermes-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.kilo-0.1.0.dntr" download>digitalfrontier.kilo-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.kilo</code></td>
-        <td>kilo</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>kilo</code></td>
-        <td>{'npm': '@kilocode/cli'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.kilo-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.letta-0.1.0.dntr" download>digitalfrontier.letta-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.letta</code></td>
-        <td>letta</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>letta</code></td>
-        <td>{'npm': '@letta-ai/letta-code'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.letta-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.mastracode-0.1.0.dntr" download>digitalfrontier.mastracode-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.mastracode</code></td>
-        <td>mastracode</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>mastracode</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.mastracode-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.mimo-code-0.1.0.dntr" download>digitalfrontier.mimo-code-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.mimo-code</code></td>
-        <td>mimo-code</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>mimo</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.mimo-code-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.minimax-code-0.1.0.dntr" download>digitalfrontier.minimax-code-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.minimax-code</code></td>
-        <td>minimax-code</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>mcode</code></td>
-        <td>{'npm': '@minimax-ai/code'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.minimax-code-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.musepi-0.1.0.dntr" download>digitalfrontier.musepi-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.musepi</code></td>
-        <td>musepi</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>musepi</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.musepi-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.omp-0.1.0.dntr" download>digitalfrontier.omp-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.omp</code></td>
-        <td>omp</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>omp</code></td>
-        <td>{'npm': '@oh-my-pi/pi-coding-agent'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.omp-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.openclaw-0.1.0.dntr" download>digitalfrontier.openclaw-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.openclaw</code></td>
-        <td>openclaw</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>openclaw</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.openclaw-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.oyp-0.1.0.dntr" download>digitalfrontier.oyp-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.oyp</code></td>
-        <td>oyp</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>oyp</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.oyp-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.pi-0.1.0.dntr" download>digitalfrontier.pi-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.pi</code></td>
-        <td>pi</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>pi</code></td>
-        <td>{'npm': '@earendil-works/pi-coding-agent'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.pi-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.qoder-0.1.0.dntr" download>digitalfrontier.qoder-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.qoder</code></td>
-        <td>qoder</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>qoder</code></td>
-        <td>{'npm': '@qoder-ai/qodercli'}</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.qoder-0.1.0.dntr">install</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://plugins.digitalfrontier.so/dist/digitalfrontier.rovo-dev-0.1.0.dntr" download>digitalfrontier.rovo-dev-0.1.0.dntr</a></td>
-        <td><code>digitalfrontier.rovo-dev</code></td>
-        <td>rovo-dev</td>
-        <td>0.1.0</td>
-        <td>ai</td>
-        <td><code>acli</code></td>
-        <td>—</td>
-        <td><a href="daintree://plugin/install?url=https://plugins.digitalfrontier.so%2Fdist%2Fdigitalfrontier.rovo-dev-0.1.0.dntr">install</a></td>
-      </tr>
-  </table>
+<header>
+  <h1>Daintree agent plugins</h1>
+  <p class="lede">Coding-agent CLIs packaged as Daintree plugins by Digital Frontier. Each one adds an agent you can launch from Daintree's agent grid.</p>
+  <section class="add" aria-labelledby="add-h">
+    <h2 id="add-h">Add the catalog to Daintree</h2>
+    <p>In Daintree: <b>Settings → Plugins → Add a catalog</b>, then paste:</p>
+    <div class="copyrow"><code id="catalog-url">catalog.json</code><button type="button" data-copy="catalog-url">Copy</button></div>
+    <p class="muted">Every install shows Daintree's preview first, and Daintree installs only an archive whose SHA-256 matches the catalog.</p>
+  </section>
+</header>
+<main>
+  <div class="toolbar">
+    <label for="q" class="sr">Search plugins</label>
+    <input id="q" type="search" placeholder="Search agents" autocomplete="off">
+    <span id="count" class="muted" aria-live="polite"></span>
+  </div>
+  <p id="status" class="muted">Loading catalog…</p>
+  <ul id="grid" class="grid"></ul>
+  <noscript><p>This page lists the plugins in <a href="catalog.json">catalog.json</a>, the file Daintree reads. Without JavaScript, open that file directly.</p></noscript>
+</main>
+<footer class="muted">
+  <p>Source of truth: <a href="catalog.json">catalog.json</a> (the file Daintree reads). Archives are release assets in each plugin's GitHub repository. <a href="https://github.com/Digital-Frontier-LDA/daintree-harness-catalog">Catalog repository</a>.</p>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>
