@@ -434,7 +434,7 @@ def build_readme(big_tiles=True):
 
     def badge(label, msg):
         q = lambda s: s.replace("-", "--").replace(" ", "%20").replace("≥", "%E2%89%A5").replace("·", "%C2%B7")
-        return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT[1:]}?style=flat-square&labelColor={BORDER[1:]})"
+        return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT_DIM[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
     live = f"{n_pub} live" + (f" · {n_held} soon" if n_held else "")
     L = [
