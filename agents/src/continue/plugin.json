@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.continue",
+  "version": "0.4.0",
+  "displayName": "Continue",
+  "description": "Registers Continue's CLI (cn, published on npm as @continuedev/cli) as a named, selectable agent in Daintree. Daintree launches cn as a plain named terminal: without a prompt it opens the interactive TUI chat, with a prompt it starts the TUI with that initial prompt, and in headless mode (-p) it prints the reply and exits after replying.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "continue",
+        "name": "Continue CLI",
+        "command": "cn",
+        "color": "#22C55E",
+        "iconId": "./icons/continue.svg",
+        "executableNames": [
+          "cn"
+        ],
+        "packages": {
+          "npm": "@continuedev/cli"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "-p",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "digitalfrontier.kilo",
+  "version": "0.6.0",
+  "displayName": "Kilo",
+  "description": "Registers the Kilo Code CLI (kilo) as a named, launchable agent in Daintree. Kilo is the standalone terminal agent published by Kilo-Org as @kilocode/cli; it is built on OpenCode but is a complete, standalone CLI and is registered as its own agent, distinct from the built-in opencode agent.",
+  "tagline": "Run the Kilo Code CLI (kilo) as a Daintree agent.",
+  "category": "ai",
+  "authors": [
+    {
+      "name": "Digital Frontier"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "kilo",
+        "name": "Kilo",
+        "command": "kilo",
+        "color": "#FAF74F",
+        "iconId": "./icons/kilo.svg",
+        "packages": {
+          "npm": "@kilocode/cli"
+        },
+        "executableNames": [
+          "kilo",
+          "kilocode"
+        ],
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "--interactive",
+              "--",
+              "{prompt}"
+            ],
+            "subcommand": {
+              "name": "run",
+              "replaces": "run"
+            }
+          },
+          "headless": {
+            "args": [
+              "--",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply",
+            "subcommand": {
+              "name": "run",
+              "replaces": "run"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

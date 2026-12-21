@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.cline",
+  "version": "0.5.0",
+  "displayName": "Cline",
+  "description": "A standalone user-scope Daintree plugin that registers the Cline CLI (the public npm package cline) as a single named, launchable agent. Every launch carries the base argument --plan: since 3.0.75 an unqualified one-shot can default to YOLO, so the manifest registers no auto-approval or bypass flag anywhere. Interactive launches open the Plan-mode TUI (--tui with the prompt; without a prompt the bare cline --plan TUI opens); headless launches run a one-shot in Plan mode and exit after the reply.",
+  "tagline": "Registers the Cline CLI as a launchable Plan-mode agent in Daintree.",
+  "category": "ai",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "cline",
+        "name": "Cline",
+        "command": "cline",
+        "args": [
+          "--plan"
+        ],
+        "color": "#334155",
+        "iconId": "./icons/cline.svg",
+        "packages": {
+          "npm": "cline"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "--tui",
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ]
+  }
+}

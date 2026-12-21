@@ -1,0 +1,99 @@
+{
+  "name": "digitalfrontier.pi",
+  "version": "0.3.0",
+  "displayName": "Pi",
+  "description": "Registers the Pi (pi.dev) coding agent as a first-class, launchable agent in Daintree: Pi appears in the launch menu next to the built-in agents, launches with --tui-mode regular so it renders inline, is found off PATH via the npm package @earendil-works/pi-coding-agent or the pi.dev installer, tracks working/ready/completed states from pi's TUI, resumes conversations across restarts, and ships the operating-pi skill. Install pi first: curl -fsSL https://pi.dev/install.sh | sh or npm install -g --ignore-scripts @earendil-works/pi-coding-agent, then pi auth.",
+  "tagline": "The Pi coding agent as a first-class Daintree agent.",
+  "category": "ai",
+  "capabilities": [
+    "agent:register"
+  ],
+  "engines": {
+    "daintree": ">=0.50.0"
+  },
+  "contributes": {
+    "agents": [
+      {
+        "id": "pi",
+        "name": "Pi",
+        "command": "pi",
+        "args": [
+          "--tui-mode",
+          "regular"
+        ],
+        "color": "#F09082",
+        "iconId": "./icons/pi.svg",
+        "supportsContextInjection": true,
+        "nativePaths": [
+          "~/.pi/agent/bin/pi",
+          "%USERPROFILE%\\.pi\\agent\\bin\\pi"
+        ],
+        "packages": {
+          "npm": "@earendil-works/pi-coding-agent"
+        },
+        "executableNames": [
+          "pi"
+        ],
+        "detection": {
+          "primaryPatterns": [
+            "Working",
+            "Retrying",
+            "Compacting",
+            "Summarizing"
+          ],
+          "fallbackPatterns": [
+            "0.0%/262k"
+          ],
+          "completionPatterns": [
+            "\u21912.8k \u219363"
+          ]
+        },
+        "resume": {
+          "kind": "session-id",
+          "args": [
+            "--session",
+            "{sessionId}"
+          ],
+          "assignSessionIdArgs": [
+            "--session-id",
+            "{sessionId}"
+          ],
+          "quitCommand": "/quit",
+          "resumeLatestArgs": [
+            "--continue"
+          ],
+          "sessionIdPattern": "pi --session (\\S+)"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "--print",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "skills": [
+      {
+        "id": "operating-pi",
+        "name": "Operating Pi",
+        "path": "./skills/operating-pi.md",
+        "triggers": [
+          "pi",
+          "operating pi",
+          "pi -p",
+          "pi session",
+          "pi model",
+          "pi mcp"
+        ]
+      }
+    ]
+  }
+}
