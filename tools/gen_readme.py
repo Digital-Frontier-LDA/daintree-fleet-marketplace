@@ -6,13 +6,12 @@ Inputs (all read live, nothing hardcoded about versions/urls):
   - each plugin repo's      display name, tagline, per-agent detection, resume,
     plugin.json                interactive + headless launch forms, CLI command
   - each plugin repo's      brand mark SVG (rendered to a PNG tile by sharp)
-    icons/*.svg
+    icons/*.svg                drawn as a silhouette in the manifest's `color`
 Output:
-  - agents/*.png            one 160px light-badge tile per agent (the logo grid)
-  - agents.png              the plain logo grid (6 cols)
-  - art/hero.svg + hero.png    designed hero: a picker window holding every agent
+  - agents/*.png            one 160px dark rounded tile per agent
+  - art/hero.svg + hero.png    designed hero: Daintree's launch picker holding every agent
   - art/flow.svg + flow.png    the four-step install flow
-  - agents/small/*.png      64px rounded, transparent-corner tiles for the agent table
+  - agents/small/*.png      64px version of the same tiles, for the agent table
   - README.md               plain markdown (renders the same on GitHub and in Daintree's
                             markdown preview: no <picture>, no HTML tables)
 
@@ -20,13 +19,15 @@ The "Integration" column is computed, not asserted: an agent is **Full** when it
 plugin carries per-agent terminal detection (boot-complete + prompt patterns) AND
 session resume AND both launch forms; otherwise **Core** (both launch forms + CLI
 registration, Daintree's generic terminal heuristic). Regenerate with:
-    python3 tools/gen_readme.py            # README + tiles + hero grid
-    python3 tools/gen_readme.py --readme   # README only (skip re-render)
+    python3 tools/gen_readme.py            # README + art + tiles
+    python3 tools/gen_readme.py --readme   # README + art (skip the 160px tiles)
     python3 tools/gen_readme.py --catalog PATH   # versions/urls from another catalog.json
                                                  # (e.g. one not merged yet)
 """
 import json
+import math
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -91,6 +92,7 @@ def load_agent(domain):
         "display": ag.get("name", domain),
         "cmd": ag.get("command", domain),
         "tagline": m.get("tagline", ""),
+        "color": ag.get("color"),
         "detection": det, "resume": resume, "inter": inter, "head": head,
         "full": full,
     }
@@ -104,65 +106,151 @@ def catalog_entry(domain):
     return None
 
 
-def render_tiles():
-    """Render agents/*.png tiles + agents.png hero grid via sharp (librsvg)."""
-    if shutil.which("node") is None:
-        print("warn: node not found, skipping tile render", file=sys.stderr)
-        return
-    js = r"""
-const sharp=require(process.env.NMOD+'/sharp'); const fs=require('fs'); const path=require('path');
-const H=process.env.HOME, OUT=process.env.OUT, LIGHT={r:246,g:248,b:250,alpha:1};
-const repos=@@REPOS@@, icon=@@ICON@@, ORDER=@@ORDER@@;
-async function tile(dom,size){
-  const repo=repos[dom], name=icon[dom]||dom;
-  const dir=H+'/code/'+repo+'/icons';
-  const files=fs.readdirSync(dir).filter(f=>f.endsWith('.svg'));
-  const buf=fs.readFileSync(path.join(dir, files.sort()[0]));
-  await sharp(buf,{density:300}).resize(size,size,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}})
-    .flatten({background:LIGHT}).png().toFile(path.join(OUT,dom+'.png'));
-}
-(async()=>{
-  for(const d of ORDER) await tile(d,160);
-  const S=160,G=8,COLS=6, rows=Math.ceil(ORDER.length/COLS);
-  const W=COLS*S+(COLS-1)*G, Hh=rows*S+(rows-1)*G, comp=[];
-  ORDER.forEach((k,i)=>comp.push({input:path.join(OUT,k+'.png'),top:Math.floor(i/COLS)*(S+G),left:(i%COLS)*(S+G)}));
-  await sharp({create:{width:W,height:Hh,channels:4,background:{r:255,g:255,b:255,alpha:1}}})
-    .composite(comp).png().toFile(path.join(OUT,'..','agents.png'));
-  console.log('rendered', ORDER.length, 'tiles + agents.png ('+W+'x'+Hh+')');
-})().catch(e=>{console.error('ERR',e.message);process.exit(1)});
-""".replace("@@REPOS@@", json.dumps(REPOS)).replace("@@ICON@@", json.dumps(ICON_OVERRIDE)) \
-     .replace("@@ORDER@@", json.dumps(list(REPOS.keys())))
-    import os
-    env = dict(os.environ)
-    env["NMOD"] = str(CODE / "flynn-code" / "node_modules")  # sharp (librsvg) lives here
-    env["HOME"] = str(HOME)
-    env["OUT"] = str(AGENTS_DIR)
-    AGENTS_DIR.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["node", "-e", js], env=env, check=True)
-
-
 # ---------------------------------------------------------------- design system
-# "Engineering datasheet": cobalt title strip, white, black, pale cobalt zones.
-# The README is plain markdown so it reads the same on GitHub and inside Daintree: one
-# hero and one flow image that hold up on light and dark pages, rasterized to PNG (SVG
-# stays as the editable source; nested data-URI icons are not trusted to GitHub's CSP).
+# Daintree's own default dark theme (daintree.org): warm near-black surfaces, zinc text, one
+# green accent. The README is plain markdown so it reads the same on GitHub and inside
+# Daintree: each image is a self-contained dark panel that holds up on light and dark pages,
+# rasterized to PNG (SVG stays as the editable source; nested data-URI icons are not trusted
+# to GitHub's CSP).
 ART_DIR = REPO_ROOT / "art"
 SMALL_DIR = AGENTS_DIR / "small"
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
-THEMES = {
-    "light": dict(strip="#1240e0", stripInk="#ffffff", stripSub="#c8d3ff",
-                  zone="#eef2ff", win="#ffffff", winEdge="#d5ddf7", bar="#f5f7ff",
-                  tile="#ffffff", tileEdge="#e3e8f7", ink="#0b0f1a", sub="#5b6478",
-                  chip="#f4f6fb", full="#1240e0", fullInk="#ffffff", core="#5b6478",
-                  shadow="#1240e0", shadowOp="0.10", arrow="#1240e0"),
-    "dark": dict(strip="#1240e0", stripInk="#ffffff", stripSub="#c8d3ff",
-                 zone="#0a0d18", win="#121828", winEdge="#26304a", bar="#171e31",
-                 tile="#182035", tileEdge="#26304a", ink="#eef2ff", sub="#97a2bd",
-                 chip="#f4f6fb", full="#5b7cff", fullInk="#ffffff", core="#97a2bd",
-                 shadow="#000000", shadowOp="0.45", arrow="#5b7cff"),
-}
-HERO_THEME, FLOW_THEME = "dark", "light"   # both read well on a light or a dark page
+SANS = ("'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, "
+        "Arial, sans-serif")
+MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+GRID, SIDEBAR, CANVAS, CARD, ELEVATED = "#110d0b", "#151211", "#1a1918", "#201f1f", "#2b2b2a"
+BORDER = "#292828"
+TEXT, TEXT2, MUTED = "#e4e4e7", "#a1a1aa", "#8a8a93"
+ACCENT, ACCENT_DIM = "#36CE94", "#163325"
+
+
+# ---------------------------------------------------------------- agent tint
+# Daintree does not paint the manifest's raw `color`: it moves it in OKLCH until it reads on
+# every theme surface, then softens it. This is a port of that step (Daintree 0.54, default
+# theme), so the art shows the colours the launch picker shows.
+def _rgb(h):
+    return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def _hex(c):
+    return "#" + "".join(f"{round(min(255, max(0, v))):02x}" for v in c)
+
+
+def _mix(a, b, k):
+    return _hex([x + (y - x) * k for x, y in zip(_rgb(a), _rgb(b))])
+
+
+def _linear(h):
+    return [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in (c / 255 for c in _rgb(h))]
+
+
+def _contrast(a, b):
+    la, lb = (sum(k * v for k, v in zip((0.2126, 0.7152, 0.0722), _linear(h))) for h in (a, b))
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _apca(ink, bg):
+    """|APCA Lc| of ink on bg."""
+    def y(h):
+        v = sum(k * (c / 255) ** 2.4 for k, c in zip((0.2126729, 0.7151522, 0.072175), _rgb(h)))
+        return v if v > 0.022 else v + (0.022 - v) ** 1.414
+    t, b = y(ink), y(bg)
+    if abs(b - t) < 5e-4:
+        return 0
+    d = (b ** 0.56 - t ** 0.57) * 1.14 if b > t else (t ** 0.62 - b ** 0.65) * 1.14
+    return 0 if d < 0.1 else (d - 0.027) * 100
+
+
+def _oklch(h):
+    r, g, b = _linear(h)
+    l, m, s = (math.cbrt(v) for v in (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b,
+                                      0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b,
+                                      0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b))
+    a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s
+    bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+    return 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, math.hypot(a, bb), math.atan2(bb, a)
+
+
+def _from_oklch(L, c, h):
+    """OKLCH to hex, reducing chroma until the colour fits sRGB."""
+    def lin(c):
+        a, b = c * math.cos(h), c * math.sin(h)
+        l, m, s = ((L + x * a + y * b) ** 3 for x, y in ((0.3963377774, 0.2158037573),
+                                                         (-0.1055613458, -0.0638541728),
+                                                         (-0.0894841775, -1.291485548)))
+        return (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)
+
+    def fits(c):
+        return all(-1e-4 <= v <= 1.0001 for v in lin(c))
+    if not fits(c):
+        lo, hi = 0.0, c
+        for _ in range(16):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if fits(mid) else (lo, mid)
+        c = lo
+    return _hex([255 * (v * 12.92 if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055)
+                 for v in (min(1, max(0, v)) for v in lin(c))])
+
+
+def brand_ink(color, surfaces=(GRID, SIDEBAR, CANVAS, CARD, ELEVATED), neutral=TEXT2):
+    """The colour Daintree's launch picker gives an agent whose manifest says `color`."""
+    if not re.fullmatch(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})", color or ""):
+        return neutral
+    if len(color) == 4:
+        color = "#" + "".join(c * 2 for c in color[1:])
+    L, C, H = _oklch(color)
+    if C < 0.02:   # a grey mark takes the theme's secondary text colour
+        return neutral
+    pairs = [(s, _mix(s, "#ffffff", 0.06)) for s in surfaces]   # each surface at rest and hovered
+    flat = [s for p in pairs for s in p]
+    base = max(surfaces, key=lambda s: _contrast(s, "#000000"))
+    base_l = _oklch(base)[0]
+
+    def bisect(ok, good, bad):
+        for _ in range(16):
+            mid = (good + bad) / 2
+            good, bad = (mid, bad) if ok(mid) else (good, mid)
+        return good
+
+    def reads(h, lc=35):
+        return min(_contrast(h, s) for s in flat) >= 3.02 and min(_apca(h, s) for s in flat) >= lc
+
+    def reach(end, lc=35):
+        ok = lambda l: reads(_from_oklch(l, C, H), lc)
+        return bisect(ok, end, L) if ok(end) else None
+
+    active = color.lower()
+    if not reads(active):
+        ends = [(abs(l - L), l, e) for e in (0, 1) if (l := reach(e)) is not None]
+        if not ends:
+            return neutral
+        dist, l, _ = min(ends)
+        if dist > 0.15:
+            far = reach(1 if l > L else 0, 60)
+            l = l if far is None else far
+        active = _from_oklch(l, C, H)
+
+    # the resting tint: 0.07 OKLab away from the active one, no louder than secondary text + 11 Lc
+    aL, aC, _ = _oklch(active)
+    sign = 1 if aL >= base_l else -1
+    floor = aC * 0.2
+    l = min(1, max(0, aL + sign * math.sqrt(max(0, 0.07 ** 2 - floor ** 2))))
+    cap = _apca(neutral, base) + 11
+    drop = lambda l: min(aC, max(floor, math.sqrt(max(0, 0.07 ** 2 - (aL - l) ** 2))))
+    c = aC - drop(l)
+    for _ in range(2):
+        if _apca(_from_oklch(l, c, H), base) <= cap:
+            break
+        l = bisect(lambda v: _apca(_from_oklch(v, c, H), base) <= cap, base_l, l)
+        c = aC - drop(l)
+    at = lambda k: _from_oklch(aL + (l - aL) * k, aC + (c - aC) * k, H)
+    steps = [i / 8 for i in range(9)]
+
+    def holds(k):   # still reads at every point of the hover transition
+        return all(_contrast(_mix(at(k), active, i), _mix(r, a, j)) >= 3.02
+                   for r, a in pairs for i in steps for j in steps)
+    return at(1) if holds(1) else at(bisect(holds, 0, 1))
 
 
 def esc(s):
@@ -196,72 +284,63 @@ def fleet_order(agents):
     return sorted(agents.values(), key=lambda a: (a["domain"] in HOLD, a["display"].lower()))
 
 
-def pill(x, y, label, t, kind):
-    w = 12 + len(label) * 7.4
-    if kind == "full":
-        return (f'<rect x="{x - w / 2:.1f}" y="{y}" width="{w:.1f}" height="20" rx="10" fill="{t["full"]}"/>'
-                f'<text x="{x}" y="{y + 14}" text-anchor="middle" font-family="{SANS}" font-size="12" '
-                f'font-weight="600" fill="{t["fullInk"]}">{label}</text>')
-    dash = ' stroke-dasharray="3 3"' if kind == "held" else ""
-    return (f'<rect x="{x - w / 2:.1f}" y="{y + 0.5}" width="{w:.1f}" height="19" rx="9.5" fill="none" '
-            f'stroke="{t["core"]}"{dash}/>'
-            f'<text x="{x}" y="{y + 14}" text-anchor="middle" font-family="{SANS}" font-size="12" '
-            f'font-weight="600" fill="{t["core"]}">{label}</text>')
+def silhouette(a, x, y, size):
+    """The agent's mark as Daintree draws it: its alpha only, filled with one tint."""
+    fid = "tint-" + a["domain"]
+    return (f'<filter id="{fid}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">'
+            f'<feFlood flood-color="{brand_ink(a["color"])}"/><feComposite in2="SourceAlpha" operator="in"/></filter>'
+            f'<image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" filter="url(#{fid})" '
+            f'href="{icon_data_uri(a["domain"])}" preserveAspectRatio="xMidYMid meet"/>')
 
 
-def hero_svg(agents, theme, n_pub):
-    t = THEMES[theme]
-    W, COLS = 1280, 6
-    wx, wy, ww = 56, 196, 1168
-    pad, gap, th = 24, 14, 150
-    tw = (ww - 2 * pad - (COLS - 1) * gap) / COLS
+def hero_svg(agents, n_pub):
+    W, COLS = 1280, 2
+    px, py, pw = 56, 204, 1168          # the picker panel
+    inset, gap, rh = 16, 24, 50
+    cw = (pw - 2 * inset - gap) / COLS
     rows = -(-len(agents) // COLS)
-    wh = 52 + pad + rows * th + (rows - 1) * gap + pad
-    H = wy + wh + 40
+    top = py + 166                      # first row
+    ph = top - py + rows * rh + inset
+    H = py + ph + 56
     n_held = len(agents) - n_pub
     sub = (f"{n_pub} coding agents ready to install{', Flynn Code next' if n_held else ''}"
            " — on your own binary, login and subscription.")
+
+    def text(x, y, s, size, fill, font=SANS, extra=""):
+        return f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" fill="{fill}"{extra}>{esc(s)}</text>'
+
+    end = ' text-anchor="end"'
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="{esc(", ".join(a["display"] for a in agents))}">',
-         '<defs><filter id="s" x="-10%" y="-10%" width="120%" height="130%">'
-         f'<feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="{t["shadow"]}" flood-opacity="{t["shadowOp"]}"/>'
-         '</filter></defs>',
-         f'<rect width="{W}" height="{H}" fill="{t["zone"]}"/>',
-         f'<rect width="{W}" height="280" fill="{t["strip"]}"/>',
-         f'<text x="{W - 56}" y="138" text-anchor="end" font-family="{MONO}" font-size="120" font-weight="700" '
-         f'fill="#ffffff" fill-opacity="0.08">&gt;_</text>',
-         f'<text x="56" y="92" font-family="{SANS}" font-size="48" font-weight="700" fill="{t["stripInk"]}" '
-         f'letter-spacing="-1" textLength="860" lengthAdjust="spacingAndGlyphs">Every agent CLI, one Daintree catalog</text>',
-         f'<text x="56" y="134" font-family="{SANS}" font-size="21" fill="{t["stripSub"]}">{esc(sub)}</text>',
-         f'<text x="56" y="168" font-family="{MONO}" font-size="16" fill="{t["stripSub"]}">'
-         f'Settings → Plugins → Add a catalog</text>',
-         f'<g filter="url(#s)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16" fill="{t["win"]}" '
-         f'stroke="{t["winEdge"]}"/></g>',
-         f'<path d="M{wx} {wy + 16}a16 16 0 0 1 16-16h{ww - 32}a16 16 0 0 1 16 16v36H{wx}z" fill="{t["bar"]}"/>',
-         f'<line x1="{wx}" y1="{wy + 52}" x2="{wx + ww}" y2="{wy + 52}" stroke="{t["winEdge"]}"/>']
-    for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")):
-        o.append(f'<circle cx="{wx + 26 + i * 20}" cy="{wy + 26}" r="6" fill="{c}"/>')
-    o.append(f'<text x="{wx + ww / 2}" y="{wy + 32}" text-anchor="middle" font-family="{SANS}" font-size="15" '
-             f'font-weight="600" fill="{t["ink"]}">New agent</text>')
-    o.append(f'<text x="{wx + ww - 24}" y="{wy + 32}" text-anchor="end" font-family="{SANS}" font-size="13" '
-             f'fill="{t["sub"]}">{n_pub} published · sha256-pinned</text>')
+         f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="20" fill="{GRID}" stroke="{BORDER}" '
+         'stroke-width="1.5"/>',
+         text(px, 92, "Every agent CLI, one Daintree catalog", 48, TEXT, extra=' font-weight="700" letter-spacing="-1"'),
+         text(px, 134, sub, 22, TEXT2),
+         f'<circle cx="{px + 5}" cy="166" r="5" fill="{ACCENT}"/>',
+         text(px + 22, 172, "Settings → Plugins → Add a catalog", 17, ACCENT, MONO),
+         f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{SIDEBAR}" stroke="{BORDER}" stroke-width="1.5"/>',
+         text(px + 20, py + 33, "Launch in grid", 17, TEXT2),
+         text(px + pw - 20, py + 33, f"{n_pub} published · sha256-pinned", 16, MUTED, extra=end),
+         f'<rect x="{px + 20}" y="{py + 50}" width="{pw - 40}" height="50" rx="7" fill="{CANVAS}" stroke="{MUTED}" '
+         'stroke-opacity="0.6" stroke-width="1.5"/>',
+         f'<g fill="none" stroke="{TEXT2}" stroke-width="2" stroke-linecap="round"><circle cx="{px + 47}" cy="{py + 74}" r="8"/>'
+         f'<path d="M{px + 53} {py + 80}l5 5"/></g>',
+         text(px + 72, py + 81, "Search agents, panels, and recipes", 19, MUTED),
+         f'<line x1="{px}" y1="{py + 116}" x2="{px + pw}" y2="{py + 116}" stroke="{BORDER}" stroke-width="1.5"/>']
+    for c in range(COLS):
+        o.append(text(px + inset + c * (cw + gap) + 14, py + 148, "AGENTS", 14, MUTED, extra=' letter-spacing="1.4"'))
     for i, a in enumerate(agents):
-        r, c = divmod(i, COLS)
-        x = wx + pad + c * (tw + gap)
-        y = wy + 52 + pad + r * (th + gap)
-        cx = x + tw / 2
-        o.append(f'<rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="{th}" rx="12" fill="{t["tile"]}" '
-                 f'stroke="{t["tileEdge"]}"/>')
-        o.append(f'<rect x="{cx - 30:.1f}" y="{y + 12}" width="60" height="60" rx="14" fill="{t["chip"]}"/>')
-        o.append(f'<image x="{cx - 21:.1f}" y="{y + 21}" width="42" height="42" '
-                 f'href="{icon_data_uri(a["domain"])}" preserveAspectRatio="xMidYMid meet"/>')
-        o.append(f'<text x="{cx:.1f}" y="{y + 94}" text-anchor="middle" font-family="{SANS}" font-size="16" '
-                 f'font-weight="700" fill="{t["ink"]}">{esc(a["display"])}</text>')
-        o.append(f'<text x="{cx:.1f}" y="{y + 113}" text-anchor="middle" font-family="{MONO}" font-size="13" '
-                 f'fill="{t["sub"]}">{esc(a["cmd"])}</text>')
-        kind = "held" if a["domain"] in HOLD else ("full" if a["full"] else "core")
-        label = {"held": "Soon", "full": "Full", "core": "Core"}[kind]
-        o.append(pill(cx, y + 122, label, t, kind))
+        c, r = divmod(i, rows)          # reads down each column, like the picker
+        x, y = px + inset + c * (cw + gap), top + r * rh
+        base = y + rh / 2 + 7
+        held = a["domain"] in HOLD
+        if i == 0:                      # the picker's selected row
+            o.append(f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{rh}" rx="6" fill="{CARD}"/>')
+        o.append(silhouette(a, x + 16, y + (rh - 26) / 2, 26))
+        o.append(text(x + 58, base, a["display"], 21, MUTED if held else TEXT))
+        o.append(text(x + 250, base, a["cmd"], 16, MUTED, MONO))
+        label = "Soon" if held else ("Full" if a["full"] else "Core")
+        o.append(text(x + cw - 18, base, label, 17, TEXT if label == "Full" else MUTED, extra=end))
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
@@ -274,60 +353,60 @@ FLOW = [
 ]
 
 
-def flow_svg(theme):
-    t = THEMES[theme]
-    W, H, n, gap = 1280, 200, len(FLOW), 56
-    bw = (W - 2 * 4 - (n - 1) * gap) / n
+def flow_svg():
+    W, H, n, pad, gap = 1280, 236, len(FLOW), 24, 52
+    bw = (W - 2 * pad - (n - 1) * gap) / n
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-         'aria-label="Add the catalog, pick an agent, verified install, your CLI in a pane">']
+         'aria-label="Add the catalog, pick an agent, verified install, your CLI in a pane">',
+         f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="20" fill="{GRID}" stroke="{BORDER}" '
+         'stroke-width="1.5"/>']
     for i, (title, l1, l2) in enumerate(FLOW):
-        x = 4 + i * (bw + gap)
+        x = pad + i * (bw + gap)
         last = i == n - 1
-        fill = t["strip"] if last else t["tile"]
-        ink = "#ffffff" if last else t["ink"]
-        sub = t["stripSub"] if last else t["sub"]
-        o.append(f'<rect x="{x:.1f}" y="4" width="{bw:.1f}" height="{H - 8}" rx="14" fill="{fill}" '
-                 f'stroke="{t["strip"] if last else t["tileEdge"]}" stroke-width="1.5"/>')
-        o.append(f'<circle cx="{x + 40:.1f}" cy="50" r="18" fill="{"#ffffff" if last else t["full"]}"/>')
-        o.append(f'<text x="{x + 40:.1f}" y="56" text-anchor="middle" font-family="{SANS}" font-size="16" '
-                 f'font-weight="700" fill="{t["strip"] if last else "#ffffff"}">{i + 1}</text>')
-        o.append(f'<text x="{x + 24:.1f}" y="112" font-family="{SANS}" font-size="21" font-weight="700" '
-                 f'fill="{ink}">{esc(title)}</text>')
-        o.append(f'<text x="{x + 24:.1f}" y="142" font-family="{SANS}" font-size="16" fill="{sub}">{esc(l1)}</text>')
-        o.append(f'<text x="{x + 24:.1f}" y="164" font-family="{SANS}" font-size="16" fill="{sub}">{esc(l2)}</text>')
+        o.append(f'<rect x="{x:.1f}" y="{pad}" width="{bw:.1f}" height="{H - 2 * pad}" rx="12" '
+                 f'fill="{ACCENT_DIM if last else CARD}" stroke="{ACCENT if last else BORDER}" '
+                 f'stroke-opacity="{0.45 if last else 1}" stroke-width="1.5"/>')
+        o.append(f'<circle cx="{x + 40:.1f}" cy="66" r="18" fill="{ACCENT if last else ACCENT_DIM}"/>')
+        o.append(f'<text x="{x + 40:.1f}" y="72" text-anchor="middle" font-family="{MONO}" font-size="17" '
+                 f'font-weight="700" fill="{GRID if last else ACCENT}">{i + 1}</text>')
+        o.append(f'<text x="{x + 22:.1f}" y="126" font-family="{SANS}" font-size="22" font-weight="700" '
+                 f'fill="{TEXT}">{esc(title)}</text>')
+        for y, line in ((157, l1), (180, l2)):
+            o.append(f'<text x="{x + 22:.1f}" y="{y}" font-family="{SANS}" font-size="17" fill="{TEXT2}">{esc(line)}</text>')
         if not last:
-            ax = x + bw + 12
-            o.append(f'<path d="M{ax:.1f} {H / 2}h{gap - 30}m-9 -8l9 8l-9 8" fill="none" stroke="{t["arrow"]}" '
+            o.append(f'<path d="M{x + bw + 13:.1f} {H / 2}h{gap - 26}m-9 -8l9 8l-9 8" fill="none" stroke="{ACCENT}" '
                      'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
 
-def small_tile_svg(domain):
-    """64px tile: the icon on a rounded light chip, transparent outside (no white squares on dark)."""
+def tile_svg(a):
+    """64px tile: the tinted silhouette on a dark rounded square, transparent outside."""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
-            f'<rect x="2" y="2" width="60" height="60" rx="14" fill="#f4f6fb" stroke="#dfe4f0"/>'
-            f'<image x="12" y="12" width="40" height="40" href="{icon_data_uri(domain)}" '
-            f'preserveAspectRatio="xMidYMid meet"/></svg>')
+            f'<rect x="1" y="1" width="62" height="62" rx="14" fill="{CANVAS}" stroke="{BORDER}" stroke-width="1.5"/>'
+            f'{silhouette(a, 13, 13, 38)}</svg>')
 
 
-def render_art(agents, n_pub):
+def render_art(agents, n_pub, big_tiles):
     import tempfile
     ART_DIR.mkdir(parents=True, exist_ok=True)
     SMALL_DIR.mkdir(parents=True, exist_ok=True)
     for p in [*AGENTS_DIR.glob("*.png"), *SMALL_DIR.glob("*.png")]:
         if p.stem not in agents:   # tile of an agent that left the fleet
             p.unlink()
-    (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents), HERO_THEME, n_pub))
-    (ART_DIR / "flow.svg").write_text(flow_svg(FLOW_THEME))
+    (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents), n_pub))
+    (ART_DIR / "flow.svg").write_text(flow_svg())
     jobs = [(ART_DIR / "hero.svg", ART_DIR / "hero.png", 144), (ART_DIR / "flow.svg", ART_DIR / "flow.png", 144)]
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gen_readme_"))
-    for d in agents:
-        (tmp / f"{d}.svg").write_text(small_tile_svg(d))
+    for d, a in agents.items():
+        (tmp / f"{d}.svg").write_text(tile_svg(a))
         jobs.append((tmp / f"{d}.svg", SMALL_DIR / f"{d}.png", 72))
+        if big_tiles:
+            jobs.append((tmp / f"{d}.svg", AGENTS_DIR / f"{d}.png", 180))
     rasterize(jobs)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, agents/small/*.png ({len(agents)} agents)")
+    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, agents/small/*.png{', agents/*.png' if big_tiles else ''} "
+          f"({len(agents)} agents)")
 
 
 # ---------------------------------------------------------------- README
@@ -340,7 +419,7 @@ def plugin_repo(d):
     return (e or {}).get("repo") or f"{GH}/daintree-plugin-{'flynn-code' if d == 'flynn' else d}"
 
 
-def build_readme():
+def build_readme(big_tiles=True):
     agents = {d: load_agent(d) for d in REPOS}
     n_all = len(REPOS)
     n_pub = len(CATALOG["entries"])
@@ -350,19 +429,19 @@ def build_readme():
     held_names = " and ".join(agents[d]["display"] for d in REPOS if d in HOLD)
     base = CATALOG.get("baseUrl", "https://digital-frontier-lda.github.io/daintree-harness-catalog")
     url = f"{base}/catalog.json"
-    render_art(agents, n_pub)
+    render_art(agents, n_pub, big_tiles)
     order = fleet_order(agents)
 
-    def badge(label, msg, color):
+    def badge(label, msg):
         q = lambda s: s.replace("-", "--").replace(" ", "%20").replace("≥", "%E2%89%A5").replace("·", "%C2%B7")
-        return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{color}?style=flat-square)"
+        return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
     live = f"{n_pub} live" + (f" · {n_held} soon" if n_held else "")
     L = [
         f"![{n_all} agent CLIs as Daintree agents: " + ", ".join(a["display"] for a in order) + "](./art/hero.png)",
         "",
-        " ".join([badge("agents", live, "1240e0"), badge("Daintree", "≥ 0.54", "0b0f1a"),
-                  badge("archives", "sha256 pinned", "0b0f1a")]),
+        " ".join([badge("agents", live), badge("Daintree", "≥ 0.54"),
+                  badge("archives", "sha256 pinned")]),
         "",
         f"**{n_pub} agent CLIs you already use, one click away in Daintree**"
         + (f" ({held_names} next)." if n_held else ".")
@@ -435,10 +514,7 @@ def build_readme():
 
 
 def main():
-    skip_render = "--readme" in sys.argv[1:]
-    if not skip_render:
-        render_tiles()
-    out = build_readme()
+    out = build_readme(big_tiles="--readme" not in sys.argv[1:])
     (REPO_ROOT / "README.md").write_text(out)
     print(f"wrote README.md ({len(out.splitlines())} lines)")
 

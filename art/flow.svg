@@ -1,29 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img" aria-label="Add the catalog, pick an agent, verified install, your CLI in a pane">
-<rect x="4.0" y="4" width="276.0" height="192" rx="14" fill="#ffffff" stroke="#e3e8f7" stroke-width="1.5"/>
-<circle cx="44.0" cy="50" r="18" fill="#1240e0"/>
-<text x="44.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">1</text>
-<text x="28.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0b0f1a">Add the catalog</text>
-<text x="28.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Paste one URL in</text>
-<text x="28.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Settings → Plugins</text>
-<path d="M292.0 100.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#1240e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336.0" y="4" width="276.0" height="192" rx="14" fill="#ffffff" stroke="#e3e8f7" stroke-width="1.5"/>
-<circle cx="376.0" cy="50" r="18" fill="#1240e0"/>
-<text x="376.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">2</text>
-<text x="360.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0b0f1a">Pick an agent</text>
-<text x="360.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Every CLI appears in</text>
-<text x="360.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">your agent picker</text>
-<path d="M624.0 100.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#1240e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="668.0" y="4" width="276.0" height="192" rx="14" fill="#ffffff" stroke="#e3e8f7" stroke-width="1.5"/>
-<circle cx="708.0" cy="50" r="18" fill="#1240e0"/>
-<text x="708.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">3</text>
-<text x="692.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0b0f1a">Verified install</text>
-<text x="692.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">Versioned .dntr, checked</text>
-<text x="692.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#5b6478">against its sha256</text>
-<path d="M956.0 100.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#1240e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1000.0" y="4" width="276.0" height="192" rx="14" fill="#1240e0" stroke="#1240e0" stroke-width="1.5"/>
-<circle cx="1040.0" cy="50" r="18" fill="#ffffff"/>
-<text x="1040.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1240e0">4</text>
-<text x="1024.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Your CLI, in a pane</text>
-<text x="1024.0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#c8d3ff">The real binary, with</text>
-<text x="1024.0" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#c8d3ff">your own config</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="236" viewBox="0 0 1280 236" role="img" aria-label="Add the catalog, pick an agent, verified install, your CLI in a pane">
+<rect x="0.75" y="0.75" width="1278.5" height="234.5" rx="20" fill="#110d0b" stroke="#292828" stroke-width="1.5"/>
+<rect x="24.0" y="24" width="269.0" height="188" rx="12" fill="#201f1f" stroke="#292828" stroke-opacity="1" stroke-width="1.5"/>
+<circle cx="64.0" cy="66" r="18" fill="#163325"/>
+<text x="64.0" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#36CE94">1</text>
+<text x="46.0" y="126" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e4e4e7">Add the catalog</text>
+<text x="46.0" y="157" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">Paste one URL in</text>
+<text x="46.0" y="180" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">Settings → Plugins</text>
+<path d="M306.0 118.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#36CE94" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="345.0" y="24" width="269.0" height="188" rx="12" fill="#201f1f" stroke="#292828" stroke-opacity="1" stroke-width="1.5"/>
+<circle cx="385.0" cy="66" r="18" fill="#163325"/>
+<text x="385.0" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#36CE94">2</text>
+<text x="367.0" y="126" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e4e4e7">Pick an agent</text>
+<text x="367.0" y="157" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">Every CLI appears in</text>
+<text x="367.0" y="180" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">your agent picker</text>
+<path d="M627.0 118.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#36CE94" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="666.0" y="24" width="269.0" height="188" rx="12" fill="#201f1f" stroke="#292828" stroke-opacity="1" stroke-width="1.5"/>
+<circle cx="706.0" cy="66" r="18" fill="#163325"/>
+<text x="706.0" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#36CE94">3</text>
+<text x="688.0" y="126" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e4e4e7">Verified install</text>
+<text x="688.0" y="157" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">Versioned .dntr, checked</text>
+<text x="688.0" y="180" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">against its sha256</text>
+<path d="M948.0 118.0h26m-9 -8l9 8l-9 8" fill="none" stroke="#36CE94" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="987.0" y="24" width="269.0" height="188" rx="12" fill="#163325" stroke="#36CE94" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="1027.0" cy="66" r="18" fill="#36CE94"/>
+<text x="1027.0" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#110d0b">4</text>
+<text x="1009.0" y="126" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e4e4e7">Your CLI, in a pane</text>
+<text x="1009.0" y="157" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">The real binary, with</text>
+<text x="1009.0" y="180" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#a1a1aa">your own config</text>
 </svg>

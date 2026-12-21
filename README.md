@@ -1,6 +1,6 @@
 ![16 agent CLIs as Daintree agents: Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev, Flynn Code](./art/hero.png)
 
-![agents: 15 live · 1 soon](https://img.shields.io/badge/agents-15%20live%20%C2%B7%201%20soon-1240e0?style=flat-square) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-0b0f1a?style=flat-square) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-0b0f1a?style=flat-square)
+![agents: 15 live · 1 soon](https://img.shields.io/badge/agents-15%20live%20%C2%B7%201%20soon-36CE94?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-36CE94?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-36CE94?style=flat-square&labelColor=292828)
 
 **15 agent CLIs you already use, one click away in Daintree** (Flynn Code next). Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
 
