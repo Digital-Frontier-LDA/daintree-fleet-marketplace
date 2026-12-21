@@ -53,9 +53,9 @@
     {
       "id": "digitalfrontier.kilo",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo",
-      "version": "0.3.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.3.0/digitalfrontier.kilo-0.3.0.dntr",
-      "sha256": "1125e0ffaae9d08a63f04cc5824e168df9f321fb67bf40649e4e00fdbe3255a3",
+      "version": "0.4.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.4.0/digitalfrontier.kilo-0.4.0.dntr",
+      "sha256": "ddfb6cbc52b4c888326a28889011498e04f94fdc954acf1acf4cbc1f4d40d967",
       "capabilities": [
         "agent:register"
       ]
