@@ -29,20 +29,31 @@
   }
   function safePath(p) { p = String(p || "").replace(/^\.\//, ""); return /^[A-Za-z0-9._\/-]+$/.test(p) && p.indexOf("..") < 0 ? p : null; }
 
-  // The brand colour from plugin.json, lightened only as far as 3:1 on the icon tile, the floor
-  // Daintree's own BrandMark keeps. Without a valid colour the icon stays in the text colour.
-  function luminance(rgb) {
-    var c = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  // Accepts only a self-contained SVG document. It is shown through <img>, where an SVG runs no
+  // script and loads nothing; this check also refuses files that try.
+  function validSvg(text) {
+    if (typeof text !== "string" || text.length > 200000) return false;
+    var doc = new DOMParser().parseFromString(text, "image/svg+xml"), root = doc.documentElement;
+    if (!root || root.localName !== "svg" || root.namespaceURI !== "http://www.w3.org/2000/svg" || doc.querySelector("parsererror")) return false;
+    return Array.prototype.every.call(doc.querySelectorAll("*"), function (n) {
+      return !/^(script|foreignObject|iframe|image)$/i.test(n.localName) && Array.prototype.every.call(n.attributes, function (a) {
+        return !/^on/i.test(a.localName) && !(a.localName === "href" && a.value.charAt(0) !== "#");
+      });
+    });
   }
-  var TILE = luminance([0x15, 0x12, 0x11]); // --color-bg-sidebar
-  function brandInk(hex) {
-    if (typeof hex !== "string" || !/^#[0-9a-f]{6}$/i.test(hex)) return null;
-    var base = [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); }), rgb = base;
-    for (var t = 0.05; (luminance(rgb) + 0.05) / (TILE + 0.05) < 3 && t <= 1; t += 0.05) {
-      rgb = base.map(function (v) { return Math.round(v + (255 - v) * t); });
-    }
-    return "rgb(" + rgb.join(",") + ")";
+  // True when every colour in the SVG is near black, which would vanish on the dark panel.
+  function allDark(svg) {
+    var colours = svg.match(/#[0-9a-f]{6}\b/gi) || [];
+    return colours.length > 0 && colours.every(function (c) {
+      return [1, 3, 5].every(function (i) { return parseInt(c.slice(i, i + 2), 16) < 0x50; });
+    });
+  }
+  function chevron() {
+    var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "chev"); s.setAttribute("aria-hidden", "true");
+    p.setAttribute("d", "m9 6 6 6-6 6"); p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor");
+    p.setAttribute("stroke-width", "2"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+    s.appendChild(p); return s;
   }
   // engines.daintree as a short label: ">=0.54.0" reads "Daintree ≥ 0.54.0".
   function minDaintree(range) {
@@ -54,35 +65,48 @@
     var short = e.id.replace(/^digitalfrontier\./, "");
     var li = el("li", "row");
     li.dataset.search = e.id;
-    var icon = el("div", "icon"); icon.setAttribute("aria-hidden", "true");
 
-    var body = el("div");
-    var title = el("div", "title");
-    var name = el("h3", "name", short);
-    title.appendChild(name);
+    var line = el("div", "line");
+    var heading = el("h3");
+    var toggle = el("button", "toggle"); toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "details-" + short);
+    var icon = el("span", "icon"); icon.setAttribute("aria-hidden", "true");
+    var name = el("span", "name", short);
+    toggle.appendChild(chevron()); toggle.appendChild(icon); toggle.appendChild(name);
+    heading.appendChild(toggle);
+    var deep = "daintree://plugin/install?url=" + encodeURIComponent(e.url) + "&sha256=" + e.sha256;
+    var end = el("div", "end");
+    end.appendChild(el("span", "tag kind", "Plugin"));
+    var install = link(deep, "Install in Daintree", "install");
+    install.setAttribute("aria-label", "Install in Daintree: " + short);
+    end.appendChild(install);
+    line.appendChild(heading); line.appendChild(el("span", "tag", "v" + e.version)); line.appendChild(end);
+
+    var details = el("div", "details"); details.id = "details-" + short; details.hidden = true;
     var desc = el("p", "desc", "");
-    var meta = el("div", "meta label");
-    meta.appendChild(el("span", null, "v" + e.version));
+    var meta = el("div", "meta");
     meta.appendChild(el("span", null, e.id));
     if (Array.isArray(e.capabilities) && e.capabilities.length) meta.appendChild(el("span", null, e.capabilities.join(", ")));
     var sha = el("span", null, "sha256 " + e.sha256.slice(0, 12) + "…");
     sha.title = e.sha256;
     meta.appendChild(sha);
-    body.appendChild(title); body.appendChild(desc); body.appendChild(meta);
-
-    var deep = "daintree://plugin/install?url=" + encodeURIComponent(e.url) + "&sha256=" + e.sha256;
-    var actions = el("div", "actions");
-    actions.appendChild(link(deep, "Install in Daintree", "btn primary"));
     var links = el("div", "links");
-    links.appendChild(link(e.url, "Download .dntr", "quiet"));
-    links.appendChild(link(e.repo, "Repository", "quiet"));
-    var copy = el("button", "quiet", "Copy SHA-256"); copy.type = "button";
+    links.appendChild(link(e.url, "Download .dntr", null));
+    links.appendChild(link(e.repo, "Repository", null));
+    var copy = el("button", null, "Copy SHA-256"); copy.type = "button";
     copy.setAttribute("data-copy", "x"); copy.setAttribute("data-copy-text", e.sha256);
     links.appendChild(copy);
-    actions.appendChild(links);
+    details.appendChild(desc); details.appendChild(meta); details.appendChild(links);
 
-    li.appendChild(icon); li.appendChild(body); li.appendChild(actions);
-    enrich(e, { li: li, title: title, name: name, desc: desc, meta: meta, icon: icon });
+    toggle.addEventListener("click", function () {
+      var open = details.hidden;
+      details.hidden = !open;
+      li.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    li.appendChild(line); li.appendChild(details);
+    enrich(e, { li: li, name: name, desc: desc, meta: meta, icon: icon, install: install });
     return li;
   }
 
@@ -92,16 +116,16 @@
     fetch(base + "plugin.json", { credentials: "omit", referrerPolicy: "no-referrer" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (pj) {
-        if (typeof pj.displayName === "string") ui.name.textContent = pj.displayName;
+        if (typeof pj.displayName === "string") {
+          ui.name.textContent = pj.displayName;
+          ui.install.setAttribute("aria-label", "Install in Daintree: " + pj.displayName);
+        }
         if (typeof pj.description === "string") ui.desc.textContent = pj.description;
         var agents = pj.contributes && Array.isArray(pj.contributes.agents) ? pj.contributes.agents : [];
         var agent = agents[0] || {};
-        if (typeof agent.id === "string") {
-          var pill = el("span", "pill", agent.id); pill.title = "Agent id";
-          ui.title.appendChild(pill);
-        }
         var min = minDaintree(pj.engines && pj.engines.daintree);
-        if (min) ui.meta.insertBefore(el("span", null, min), ui.meta.children[1]);
+        if (min) ui.meta.insertBefore(el("span", null, min), ui.meta.firstChild);
+        if (typeof agent.id === "string") ui.meta.insertBefore(el("span", null, "agent id " + agent.id), ui.meta.firstChild);
         ui.li.dataset.search = [e.id, pj.displayName, pj.description, agent.id].join(" ").toLowerCase();
         if (q.value) filter();
         var path = safePath(agent.iconId);
@@ -109,13 +133,11 @@
         return fetch(base + path, { credentials: "omit", referrerPolicy: "no-referrer" })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
           .then(function (svg) {
-            // Shown as Daintree shows it: a one-colour silhouette of the mark.
-            var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-            var s = el("div", "silhouette");
-            s.style.webkitMaskImage = s.style.maskImage = "url(" + url + ")";
-            var ink = brandInk(agent.color);
-            if (ink) ui.icon.style.color = ink;
-            ui.icon.appendChild(s);
+            if (!validSvg(svg)) throw new Error("invalid icon");
+            // Shown in its own colours, as an image: nothing in the file enters this document.
+            var img = el("img", allDark(svg) ? "dark" : null); img.alt = "";
+            img.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+            ui.icon.appendChild(img);
           });
       })
       .catch(function () {
