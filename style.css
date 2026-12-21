@@ -58,9 +58,8 @@ kbd { position: absolute; right: 12px; top: 11px; padding: 3px 6px; font: 400 11
 .chev { flex: none; width: 14px; height: 14px; color: var(--text-sec); }
 .open .chev { transform: rotate(90deg); }
 .icon { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 0 12px 0 6px; font: 500 13px/1 var(--mono); color: var(--text-sec); }
-.icon img { display: block; width: 20px; height: 20px; object-fit: contain; }
-/* A mark drawn only in near-black gets a light backing; its own colours stay as they are. */
-.icon img.dark { padding: 1px; background: var(--text); border-radius: 3px; }
+/* app.js sets the mask (the plugin's SVG) and the fill (the manifest's colour; --text when it has none). */
+.silhouette { display: block; width: 20px; height: 20px; background: var(--text); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; forced-color-adjust: none; }
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag { flex: none; color: var(--text-sec); font-variant-numeric: tabular-nums; }
 .row:hover .tag, .row:focus-within .tag, .row.open .tag { color: var(--text); }

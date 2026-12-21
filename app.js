@@ -29,7 +29,7 @@
   }
   function safePath(p) { p = String(p || "").replace(/^\.\//, ""); return /^[A-Za-z0-9._\/-]+$/.test(p) && p.indexOf("..") < 0 ? p : null; }
 
-  // Accepts only a self-contained SVG document. It is shown through <img>, where an SVG runs no
+  // Accepts only a self-contained SVG document. It is used as a CSS mask image, where an SVG runs no
   // script and loads nothing; this check also refuses files that try.
   function validSvg(text) {
     if (typeof text !== "string" || text.length > 200000) return false;
@@ -41,13 +41,8 @@
       });
     });
   }
-  // True when every colour in the SVG is near black, which would vanish on the dark panel.
-  function allDark(svg) {
-    var colours = svg.match(/#[0-9a-f]{6}\b/gi) || [];
-    return colours.length > 0 && colours.every(function (c) {
-      return [1, 3, 5].every(function (i) { return parseInt(c.slice(i, i + 2), 16) < 0x50; });
-    });
-  }
+  // The manifest's agent colour, when it is a plain #rgb or #rrggbb.
+  function hexColor(c) { return typeof c === "string" && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : null; }
   function chevron() {
     var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
     s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "chev"); s.setAttribute("aria-hidden", "true");
@@ -134,10 +129,11 @@
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
           .then(function (svg) {
             if (!validSvg(svg)) throw new Error("invalid icon");
-            // Shown in its own colours, as an image: nothing in the file enters this document.
-            var img = el("img", allDark(svg) ? "dark" : null); img.alt = "";
-            img.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-            ui.icon.appendChild(img);
+            // Shown as Daintree's picker shows it: a silhouette of the mark in the manifest's colour.
+            var s = el("span", "silhouette"), color = hexColor(agent.color);
+            s.style.webkitMaskImage = s.style.maskImage = "url(" + URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })) + ")";
+            if (color) s.style.backgroundColor = color;
+            ui.icon.appendChild(s);
           });
       })
       .catch(function () {
