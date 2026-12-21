@@ -5,33 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Digital Frontier · Daintree agent plugins</title>
+<meta name="color-scheme" content="dark">
+<title>Digital Frontier harness catalog for Daintree</title>
 <meta name="description" content="Daintree plugins that add 17 coding-agent CLIs to Daintree. Add the catalog once, then install any agent from inside Daintree.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Daintree agent plugins</h1>
-  <p class="lede">Coding-agent CLIs packaged as Daintree plugins by Digital Frontier. Each one adds an agent you can launch from Daintree's agent grid.</p>
-  <section class="add" aria-labelledby="add-h">
-    <h2 id="add-h">Add the catalog to Daintree</h2>
-    <p>In Daintree: <b>Settings → Plugins → Add a catalog</b>, then paste:</p>
-    <div class="copyrow"><code id="catalog-url">catalog.json</code><button type="button" data-copy="catalog-url">Copy</button></div>
-    <p class="muted">Every install shows Daintree's preview first, and Daintree installs only an archive whose SHA-256 matches the catalog.</p>
-  </section>
-</header>
-<main>
-  <div class="toolbar">
-    <label for="q" class="sr">Search plugins</label>
-    <input id="q" type="search" placeholder="Search agents" autocomplete="off">
-    <span id="count" class="muted" aria-live="polite"></span>
+<header class="topnav">
+  <div class="wrap topnav-inner">
+    <h1 class="wordmark">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 3 3-3 3M13 15h4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
+      <span class="wordmark-text"><span class="wordmark-name">Digital Frontier</span> <span class="wordmark-sub">harness catalog for Daintree</span></span>
+    </h1>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <label for="q" class="sr">Search agents</label>
+      <input id="q" type="search" placeholder="Search agents…" autocomplete="off" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <a class="navlink" href="https://github.com/Digital-Frontier-LDA/daintree-harness-catalog" rel="noopener">GitHub</a>
   </div>
-  <p id="status" class="muted">Loading catalog…</p>
-  <ul id="grid" class="grid"></ul>
-  <noscript><p>This page lists the plugins in <a href="catalog.json">catalog.json</a>, the file Daintree reads. Without JavaScript, open that file directly.</p></noscript>
+</header>
+<main class="wrap">
+  <section class="add" aria-labelledby="add-h">
+    <h2 id="add-h" class="label">Add this catalog</h2>
+    <div class="copyrow"><code id="catalog-url">catalog.json</code><button type="button" class="btn" data-copy="catalog-url" aria-label="Copy catalog URL">Copy</button></div>
+    <p>In Daintree, open <b>Settings → Plugins → Add a catalog</b> and paste the URL. Daintree previews every install, and installs only an archive whose SHA-256 matches the catalog.</p>
+  </section>
+  <div class="listhead">
+    <h2>Agents</h2>
+    <span id="count" class="label" aria-live="polite"></span>
+  </div>
+  <p id="status" class="status">Loading catalog…</p>
+  <ul id="grid" class="list"></ul>
+  <noscript><p class="status">This page lists the plugins in <a href="catalog.json">catalog.json</a>, the file Daintree reads. Without JavaScript, open that file directly.</p></noscript>
 </main>
-<footer class="muted">
-  <p>Source of truth: <a href="catalog.json">catalog.json</a> (the file Daintree reads). Archives are release assets in each plugin's GitHub repository. <a href="https://github.com/Digital-Frontier-LDA/daintree-harness-catalog">Catalog repository</a>.</p>
+<footer class="wrap">
+  <p>Source of truth: <a href="catalog.json">catalog.json</a>, the file Daintree reads. Archives are release assets in each plugin's GitHub repository.</p>
 </footer>
 <script src="app.js"></script>
 </body>
