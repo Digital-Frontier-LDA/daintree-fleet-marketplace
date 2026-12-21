@@ -4,6 +4,7 @@
 (function () {
   var ORG = "https://github.com/Digital-Frontier-LDA/";
   var RAW = "https://raw.githubusercontent.com/Digital-Frontier-LDA/";
+  var PINNED = "digitalfrontier.flynn"; // listed first when the catalog has it
   var grid = document.getElementById("grid");
   var statusEl = document.getElementById("status");
   var countEl = document.getElementById("count");
@@ -174,7 +175,9 @@
       var entries = all.filter(valid);
       skipped = all.length - entries.length;
       if (skipped) console.warn("catalog.json: skipped invalid entries", all.filter(function (e) { return !valid(e); }));
-      entries.sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+      entries.sort(function (a, b) {
+        return (b.id === PINNED) - (a.id === PINNED) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      });
       entries.forEach(function (e) { grid.appendChild(card(e)); });
       loaded = true;
       filter();
