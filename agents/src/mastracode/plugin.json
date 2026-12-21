@@ -1,0 +1,32 @@
+{
+  "name": "digitalfrontier.mastracode",
+  "version": "0.5.0",
+  "displayName": "Mastra Code",
+  "description": "Standalone, declarative Daintree plugin that registers the Mastra Code CLI (mastracode) as a single named, launchable agent. The agent launches the bare mastracode executable found on PATH; a launch carrying a prompt hands it to the CLI as one quoted argument, delivered as --tui-initial-prompt while staying in the TUI or as --prompt for a single noninteractive headless turn that exits after the reply. No install offer is declared: the npm identity (mastracode 0.52.1, tag 35e3576b07b2584452d7997ee148cef8a6d3b5b4, bin mastracode -> ./dist/cli.js) is recorded for provenance only.",
+  "tagline": "Run the Mastra Code TUI and headless single-turn prompts from Daintree.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "mastracode",
+        "name": "Mastra Code",
+        "command": "mastracode",
+        "args": [],
+        "color": "#000000",
+        "iconId": "./icons/mastracode.svg",
+        "executableNames": []
+      }
+    ]
+  }
+}

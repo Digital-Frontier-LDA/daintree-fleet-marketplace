@@ -1,0 +1,45 @@
+{
+  "name": "digitalfrontier.droid",
+  "version": "0.5.0",
+  "displayName": "Factory Droid",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.50.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "droid",
+        "name": "Factory Droid",
+        "command": "droid",
+        "color": "#3366ff",
+        "iconId": "./icons/droid.svg",
+        "packages": {
+          "npm": "droid"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "exec",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ]
+  }
+}

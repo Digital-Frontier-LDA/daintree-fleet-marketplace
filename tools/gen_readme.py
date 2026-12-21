@@ -1,62 +1,52 @@
 #!/usr/bin/env python3
-"""Generate the catalog's README.md from the real, current source of truth.
+"""Generate the catalog's README.md, art/ and agents/*.svg from files in this repo.
 
-Inputs (all read live, nothing hardcoded about versions/urls):
-  - catalog.json            published entries: version, archive url, sha256, order
-  - each plugin repo's      display name, tagline, per-agent detection, resume,
-    plugin.json                interactive + headless launch forms, CLI command
-  - each plugin repo's      brand mark SVG (rendered to a PNG tile by sharp)
-    icons/*.svg                drawn as a silhouette in the manifest's `color`
+Inputs:
+  - catalog.json                 published entries: version, archive url, sha256, count
+  - agents/src/<agent>/          plugin.json and icon.svg, the exact released files
+  - agents/src/sources.json      where each of those came from, and its sha256
 Output:
-  - agents/*.png            one 160px dark rounded tile per agent
-  - art/hero.svg + hero.png    designed hero: Daintree's launch picker holding every agent
-  - art/flow.svg + flow.png    the four-step install flow
-  - agents/small/*.png      64px version of the same tiles, for the agent table
-  - README.md               plain markdown (renders the same on GitHub and in Daintree's
-                            markdown preview: no <picture>, no HTML tables)
+  - README.md                    plain markdown (no <picture>, no HTML tables)
+  - art/hero.svg, art/flow.svg   the launch picker holding every agent; the install steps
+  - agents/<agent>.svg           one 64px tile per agent, for the table
 
-The "Integration" column is computed, not asserted: an agent is **Full** when its
-plugin carries per-agent terminal detection (boot-complete + prompt patterns) AND
-session resume AND both launch forms; otherwise **Core** (both launch forms + CLI
-registration, Daintree's generic terminal heuristic). Regenerate with:
-    python3 tools/gen_readme.py            # README + art + tiles
-    python3 tools/gen_readme.py --readme   # README + art (skip the 160px tiles)
-    python3 tools/gen_readme.py --catalog PATH   # versions/urls from another catalog.json
-                                                 # (e.g. one not merged yet)
+Generating needs only the standard library (Python 3.11+) and no network. It stops if a vendored
+file does not match its sha256, or comes from another archive than the one catalog.json pins.
+After catalog.json changes, refresh the vendored files first:
+
+    python3 tools/gen_readme.py --vendor   # download the pinned archives, then generate
+    python3 tools/gen_readme.py            # generate
+
+The "Integration" column is computed: an agent is **Full** when its plugin carries per-agent
+terminal detection AND session resume AND both launch forms; otherwise **Core**.
 The README is the public page: maintainer notes live in MAINTAINERS.md, which it does not
-link. tools/test_gen_readme.py checks that.
+link. tools/test_gen_readme.py checks that, and that the committed files match a fresh run.
 """
+import hashlib
+import io
 import json
 import math
 import pathlib
 import re
-import shutil
-import subprocess
 import sys
+import urllib.request
+import zipfile
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-AGENTS_DIR = REPO_ROOT / "agents"
-CATALOG_PATH = (pathlib.Path(sys.argv[sys.argv.index("--catalog") + 1])
-                if "--catalog" in sys.argv else REPO_ROOT / "catalog.json")
-CATALOG = json.loads(CATALOG_PATH.read_text())
+SRC_DIR = REPO_ROOT / "agents" / "src"
+CATALOG = json.loads((REPO_ROOT / "catalog.json").read_text(encoding="utf-8"))
+ENTRIES = {e["id"].split(".", 1)[1]: e for e in CATALOG["entries"]}
 
-# canonical fleet order (also the hero-grid order); domain -> local plugin repo
-REPOS = {
-    "auggie": "daintree-plugin-auggie", "cline": "daintree-plugin-cline",
-    "continue": "daintree-plugin-continue", "droid": "daintree-plugin-droid-harness-20261212",
-    "hermes": "daintree-plugin-hermes", "kilo": "daintree-plugin-kilo-harness-20261212",
-    "letta": "daintree-plugin-letta", "mastracode": "daintree-plugin-mastracode",
-    "mimo-code": "daintree-plugin-mimo-code", "minimax-code": "daintree-plugin-minimax-code",
-    "omp": "daintree-plugin-omp", "openclaw": "daintree-plugin-openclaw",
-    "pi": "daintree-plugin-pi", "qoder": "daintree-plugin-qoder",
-    "rovo-dev": "daintree-plugin-rovo-dev", "flynn": "daintree-plugin-flynn-code",
+# Agents the README lists before their plugin has a release: their files are pinned to a commit.
+# Once catalog.json has the agent, its entry is used instead.
+UNRELEASED = {
+    "flynn": {
+        "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code",
+        "commit": "9e3fadb3480104702f5a0b97cd8fa53369d5085d",
+        "iconSha256": "c2097f6b70f887f633f3e1dfdd592fa82f3fb3fcdee3958c642b0669d0df4fb4",
+    },
 }
-HOME = pathlib.Path.home()
-CODE = HOME / "code"
-# icon filename that differs from the domain
-ICON_OVERRIDE = {"minimax-code": "mcode", "flynn": "flynn"}
-# curated install line per agent (npm/pip/PATH/github) — cross-checked against the
-# plugin.json `packages.npm` where the plugin declares one
+# curated install line per agent
 INSTALL = {
     "auggie": "`npm i -g @augmentcode/auggie`",
     "cline": "`npm i -g cline`",
@@ -78,44 +68,89 @@ INSTALL = {
 PINNED_FIRST = ["flynn"]  # these lead the hero and the table, in this order; no label
 
 
-def load_agent(domain):
-    repo = CODE / REPOS[domain]
-    m = json.loads((repo / "plugin.json").read_text())
+def sha256(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
+def domains():
+    return sorted({*ENTRIES, *UNRELEASED})
+
+
+def origin(domain):
+    """What the vendored files of an agent must come from."""
+    if domain in ENTRIES:
+        return {"archive": ENTRIES[domain]["url"], "archiveSha256": ENTRIES[domain]["sha256"]}
+    return {k: UNRELEASED[domain][k] for k in ("repo", "commit")}
+
+
+def vendor():
+    """Download each agent's plugin.json and icon, check them, and write agents/src/."""
+    def get(url):
+        with urllib.request.urlopen(url, timeout=60) as r:
+            return r.read()
+
+    sources, files = {}, {}
+    for d in domains():
+        src = origin(d)
+        if d in ENTRIES:
+            blob = get(src["archive"])
+            if sha256(blob) != src["archiveSha256"]:
+                raise SystemExit(f"{d}: {src['archive']} does not match the sha256 in catalog.json")
+            read = zipfile.ZipFile(io.BytesIO(blob)).read
+        else:
+            raw = src["repo"].replace("https://github.com/", "https://raw.githubusercontent.com/")
+            read = lambda path: get(f"{raw}/{src['commit']}/{path}")
+        manifest = read("plugin.json")
+        icon_path = json.loads(manifest)["contributes"]["agents"][0]["iconId"].removeprefix("./")
+        icon = read(icon_path)
+        if d not in ENTRIES and sha256(icon) != UNRELEASED[d]["iconSha256"]:
+            raise SystemExit(f"{d}: {icon_path} does not match the pinned sha256")
+        files[d] = {"plugin.json": manifest, "icon.svg": icon}
+        sources[d] = {**src, "files": {"plugin.json": {"path": "plugin.json", "sha256": sha256(manifest)},
+                                       "icon.svg": {"path": icon_path, "sha256": sha256(icon)}}}
+    for old in SRC_DIR.glob("*/*"):
+        if old.parent.name not in files:   # an agent that left the catalog
+            old.unlink()
+    for d, blobs in files.items():
+        (SRC_DIR / d).mkdir(parents=True, exist_ok=True)
+        for name, blob in blobs.items():
+            (SRC_DIR / d / name).write_bytes(blob)
+    (SRC_DIR / "sources.json").write_text(json.dumps(sources, indent=2) + "\n", encoding="utf-8")
+    print(f"vendored {len(files)} agents into agents/src/")
+
+
+def load_agents():
+    sources = json.loads((SRC_DIR / "sources.json").read_text(encoding="utf-8"))
+    return {d: load_agent(d, sources.get(d, {})) for d in domains()}
+
+
+def load_agent(domain, source):
+    if {k: v for k, v in source.items() if k != "files"} != origin(domain):
+        raise SystemExit(f"{domain}: agents/src/ is not from the pinned source; run with --vendor")
+    blobs = {}
+    for name, f in source["files"].items():
+        blobs[name] = (SRC_DIR / domain / name).read_bytes()
+        if sha256(blobs[name]) != f["sha256"]:
+            raise SystemExit(f"agents/src/{domain}/{name} does not match its sha256 in sources.json")
+    m = json.loads(blobs["plugin.json"])
     ag = m["contributes"]["agents"][0]
-    ipf = ag.get("initialPromptForm", {})
-    det = bool(ag.get("detection"))
-    res = ag.get("resume")
-    resume = bool(res)
-    inter = "interactive" in ipf
-    head = "headless" in ipf
-    full = det and resume and inter and head
     return {
         "domain": domain,
-        "display": ag.get("name", domain),
-        "cmd": ag.get("command", domain),
-        "tagline": m.get("tagline", ""),
+        "display": ag["name"],
+        "cmd": ag["command"],
         "color": ag.get("color"),
-        "detection": det, "resume": resume, "inter": inter, "head": head,
-        "full": full,
+        "icon": blobs["icon.svg"].decode("utf-8"),
+        "daintree": m.get("engines", {}).get("daintree"),
+        "full": bool(ag.get("detection") and ag.get("resume")
+                     and {"interactive", "headless"} <= set(ag.get("initialPromptForm", {}))),
     }
-
-
-def catalog_entry(domain):
-    cid = f"digitalfrontier.{domain}"
-    for e in CATALOG["entries"]:
-        if e["id"] == cid:
-            return e
-    return None
 
 
 # ---------------------------------------------------------------- design system
 # Daintree's own default dark theme (daintree.org): warm near-black surfaces, zinc text, one
 # green accent. The README is plain markdown so it reads the same on GitHub and inside
-# Daintree: each image is a self-contained dark panel that holds up on light and dark pages,
-# rasterized to PNG (SVG stays as the editable source; nested data-URI icons are not trusted
-# to GitHub's CSP).
-ART_DIR = REPO_ROOT / "art"
-SMALL_DIR = AGENTS_DIR / "small"
+# Daintree: each image is a self-contained dark SVG panel that holds up on light and dark pages.
+# The marks are inlined as vectors: no nested image, no data URI, no external reference.
 SANS = ("'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, "
         "Arial, sans-serif")
 MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
@@ -260,25 +295,18 @@ def esc(s):
             .replace('"', "&quot;"))
 
 
-def icon_data_uri(domain):
-    """The agent's own brand SVG, embedded so each art file is self-contained."""
-    import base64
-    d = CODE / REPOS[domain] / "icons"
-    svgs = sorted(p for p in d.iterdir() if p.suffix == ".svg")
-    want = ICON_OVERRIDE.get(domain, domain) + ".svg"
-    pick = next((p for p in svgs if p.name == want), svgs[0])
-    return "data:image/svg+xml;base64," + base64.b64encode(pick.read_bytes()).decode()
-
-
-def rasterize(jobs):
-    """[(svg_path, png_path, density)] -> PNGs via sharp (librsvg renders the nested icons)."""
-    import os
-    js = ("const s=require(process.env.NMOD+'/sharp');const j=JSON.parse(process.env.JOBS);"
-          "(async()=>{for(const [i,o,d] of j) await s(i,{density:d}).png().toFile(o);})()"
-          ".catch(e=>{console.error('ERR',e.message);process.exit(1)})")
-    env = dict(os.environ, NMOD=str(CODE / "flynn-code" / "node_modules"),
-               JOBS=json.dumps([[str(a), str(b), c] for a, b, c in jobs]))
-    subprocess.run(["node", "-e", js], env=env, check=True)
+def inline_icon(a, x, y, size):
+    """The agent's own brand SVG as a nested <svg>, its ids prefixed so marks can share a file."""
+    svg = a["icon"]
+    if re.search(r"<(?:script|image|foreignObject|style|use)\b|\son\w+=|href=", svg):
+        raise SystemExit(f"{a['domain']}: the icon has content that cannot be inlined")
+    tag = re.search(r"<svg\b([^>]*)>", svg)
+    attrs = re.sub(r'\s(?:xmlns|x|y|width|height|preserveAspectRatio)="[^"]*"', "", tag.group(1)).strip()
+    if "viewBox=" not in attrs:
+        raise SystemExit(f"{a['domain']}: the icon has no viewBox")
+    body = svg[tag.end():svg.rindex("</svg>")].strip()
+    body = re.sub(r'(\sid="|url\(#)', lambda m: m.group(1) + a["domain"] + "-", body)
+    return f'<svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" {attrs}>{body}</svg>'
 
 
 def fleet_order(agents):
@@ -290,10 +318,16 @@ def fleet_order(agents):
 def silhouette(a, x, y, size):
     """The agent's mark as Daintree draws it: its alpha only, filled with one tint."""
     fid = "tint-" + a["domain"]
-    return (f'<filter id="{fid}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">'
-            f'<feFlood flood-color="{brand_ink(a["color"])}"/><feComposite in2="SourceAlpha" operator="in"/></filter>'
-            f'<image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" filter="url(#{fid})" '
-            f'href="{icon_data_uri(a["domain"])}" preserveAspectRatio="xMidYMid meet"/>')
+    return (f'<filter id="{fid}" filterUnits="userSpaceOnUse" x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
+            f'color-interpolation-filters="sRGB"><feFlood flood-color="{brand_ink(a["color"])}"/>'
+            f'<feComposite in2="SourceAlpha" operator="in"/></filter>'
+            f'<g filter="url(#{fid})">{inline_icon(a, x, y, size)}</g>')
+
+
+def catalog_count(agents, noun):
+    """'15 <noun> in the catalog, plus Flynn Code': agents without an entry are not counted."""
+    extra = [a["display"] for a in agents if a["domain"] not in ENTRIES]
+    return f"{len(ENTRIES)} {noun} in the catalog" + (", plus " + " and ".join(extra) if extra else "")
 
 
 def hero_svg(agents):
@@ -305,7 +339,7 @@ def hero_svg(agents):
     top = py + 166                      # first row
     ph = top - py + rows * rh + inset
     H = py + ph + 56
-    sub = f"{len(agents)} coding agents, on your own binary, login and subscription."
+    sub = catalog_count(agents, "coding agents") + ". Your own binary, login and subscription."
 
     def text(x, y, s, size, fill, font=SANS, extra=""):
         return f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" fill="{fill}"{extra}>{esc(s)}</text>'
@@ -321,7 +355,6 @@ def hero_svg(agents):
          text(px + 22, 172, "Settings → Plugins → Add a catalog", 17, ACCENT, MONO),
          f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{SIDEBAR}" stroke="{BORDER}" stroke-width="1.5"/>',
          text(px + 20, py + 33, "Launch in grid", 17, TEXT2),
-         text(px + pw - 20, py + 33, f"{len(agents)} agents", 16, MUTED, extra=end),
          f'<rect x="{px + 20}" y="{py + 50}" width="{pw - 40}" height="50" rx="7" fill="{CANVAS}" stroke="{MUTED}" '
          'stroke-opacity="0.6" stroke-width="1.5"/>',
          f'<g fill="none" stroke="{TEXT2}" stroke-width="2" stroke-linecap="round"><circle cx="{px + 47}" cy="{py + 74}" r="8"/>'
@@ -384,29 +417,7 @@ def tile_svg(a):
     """64px tile: the tinted silhouette on a dark rounded square, transparent outside."""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
             f'<rect x="1" y="1" width="62" height="62" rx="14" fill="{CANVAS}" stroke="{BORDER}" stroke-width="1.5"/>'
-            f'{silhouette(a, 13, 13, 38)}</svg>')
-
-
-def render_art(agents, big_tiles):
-    import tempfile
-    ART_DIR.mkdir(parents=True, exist_ok=True)
-    SMALL_DIR.mkdir(parents=True, exist_ok=True)
-    for p in [*AGENTS_DIR.glob("*.png"), *SMALL_DIR.glob("*.png")]:
-        if p.stem not in agents:   # tile of an agent that left the fleet
-            p.unlink()
-    (ART_DIR / "hero.svg").write_text(hero_svg(fleet_order(agents)))
-    (ART_DIR / "flow.svg").write_text(flow_svg())
-    jobs = [(ART_DIR / "hero.svg", ART_DIR / "hero.png", 144), (ART_DIR / "flow.svg", ART_DIR / "flow.png", 144)]
-    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gen_readme_"))
-    for d, a in agents.items():
-        (tmp / f"{d}.svg").write_text(tile_svg(a))
-        jobs.append((tmp / f"{d}.svg", SMALL_DIR / f"{d}.png", 72))
-        if big_tiles:
-            jobs.append((tmp / f"{d}.svg", AGENTS_DIR / f"{d}.png", 180))
-    rasterize(jobs)
-    shutil.rmtree(tmp, ignore_errors=True)
-    print(f"wrote art/hero.{{svg,png}}, art/flow.{{svg,png}}, agents/small/*.png{', agents/*.png' if big_tiles else ''} "
-          f"({len(agents)} agents)")
+            f'{silhouette(a, 13, 13, 38)}</svg>\n')
 
 
 # ---------------------------------------------------------------- README
@@ -415,37 +426,43 @@ BT = "\x60"
 
 
 def plugin_repo(d):
-    e = catalog_entry(d)
-    return (e or {}).get("repo") or f"{GH}/daintree-plugin-{'flynn-code' if d == 'flynn' else d}"
+    return (ENTRIES.get(d) or UNRELEASED[d])["repo"]
 
 
-def build_readme(big_tiles=True):
-    agents = {d: load_agent(d) for d in REPOS}
-    n_all = len(REPOS)
-    n_full = sum(1 for a in agents.values() if a["full"])
-    n_core = n_all - n_full
-    base = CATALOG.get("baseUrl", "https://digital-frontier-lda.github.io/daintree-harness-catalog")
-    url = f"{base}/catalog.json"
-    render_art(agents, big_tiles)
-    order = fleet_order(agents)
+def daintree_floor(agents):
+    """The lowest Daintree version that satisfies every plugin's engines range."""
+    floors = [re.fullmatch(r">=(\d+)\.(\d+)\.(\d+)", a["daintree"]) for a in agents if a["daintree"]]
+    if None in floors:
+        raise SystemExit("a plugin's engines.daintree is not a plain >=x.y.z range")
+    major, minor, patch = max(tuple(map(int, f.groups())) for f in floors)
+    return f"{major}.{minor}" + (f".{patch}" if patch else "")
+
+
+def build_readme(order):
+    listed = [a for a in order if a["domain"] in ENTRIES]
+    n_full = sum(a["full"] for a in listed)
+    n_core = len(listed) - n_full
+    extra = {full: "".join(f", plus {a['display']}" for a in order
+                           if a["domain"] not in ENTRIES and a["full"] == full) for full in (True, False)}
+    url = f"{CATALOG['baseUrl']}/catalog.json"
 
     def badge(label, msg):
         q = lambda s: s.replace("-", "--").replace(" ", "%20").replace("≥", "%E2%89%A5").replace("·", "%C2%B7")
         return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT_DIM[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
     L = [
-        f"![{n_all} agent CLIs as Daintree agents: " + ", ".join(a["display"] for a in order) + "](./art/hero.png)",
+        f"![{catalog_count(order, 'agent CLIs')}: " + ", ".join(a["display"] for a in order) + "](./art/hero.svg)",
         "",
-        " ".join([badge("agents", str(n_all)), badge("Daintree", "≥ 0.54"),
+        " ".join([badge("in the catalog", str(len(ENTRIES))), badge("Daintree", "≥ " + daintree_floor(order)),
                   badge("archives", "sha256 pinned")]),
         "",
-        f"**{n_all} agent CLIs as Daintree agents.**"
+        f"**{catalog_count(order, 'agent CLIs')}.**"
         " Each plugin launches the real CLI with your own config, login and subscription:"
         " no proxy, no re-auth, no bundled model.",
         "",
         "## Add the catalog",
         "",
-        "![Add the catalog, pick an agent, verified install, your CLI in a pane](./art/flow.png)",
+        "![Add the catalog, pick an agent, verified install, your CLI in a pane](./art/flow.svg)",
         "",
         "In Daintree, open **Settings → Plugins → Add a catalog** and paste:",
         "",
@@ -455,10 +472,10 @@ def build_readme(big_tiles=True):
         "",
         "Every install shows its preview first. Nothing runs until you pick an agent.",
         "",
-        f"## The {n_all} agents",
+        "## The agents",
         "",
-        f"**Full** ({n_full}): Daintree knows when the agent is ready and resumes your last session. "
-        f"**Core** ({n_core}): launch and register, with Daintree's generic readiness check. "
+        f"**Full** ({n_full}{extra[True]}): Daintree knows when the agent is ready and resumes your last session. "
+        f"**Core** ({n_core}{extra[False]}): launch and register, with Daintree's generic readiness check. "
         "A version link is the plugin archive this catalog installs.",
         "",
         "| | Agent | Command | Install the CLI | Integration |",
@@ -466,10 +483,11 @@ def build_readme(big_tiles=True):
     ]
     for a in order:
         d = a["domain"]
-        e = catalog_entry(d)
+        e = ENTRIES.get(d)
         depth = "**Full**" if a["full"] else "Core"
-        depth = depth + f" · [v{e['version']}]({e['url']})" if e else f"[{depth}]({plugin_repo(d)})"
-        L.append(f"| ![](./agents/small/{d}.png) | [**{a['display']}**]({plugin_repo(d)}) | "
+        depth = depth + f" · [v{e['version']}]({e['url']})" if e else \
+            f"{depth} · Its catalog entry arrives with its first plugin release."
+        L.append(f"| ![](./agents/{d}.svg) | [**{a['display']}**]({plugin_repo(d)}) | "
                  f"{BT}{a['cmd']}{BT} | {INSTALL[d]} | {depth} |")
     L += [
         "",
@@ -477,8 +495,8 @@ def build_readme(big_tiles=True):
         "",
         "- **One catalog.** Add one URL and install any plugin it lists."
         f" No per-repo installs, no sideloading {BT}.dntr{BT} files by hand.",
-        "- **A pane, not a wrapper.** The plugin registers the binary, declares interactive and headless"
-        " launch forms, and hands the terminal straight to the agent.",
+        "- **A pane, not a wrapper.** The plugin registers the binary and how to launch it, then hands the"
+        " terminal straight to the agent.",
         "- **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt"
         " patterns) plus session resume.",
         "- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo,"
@@ -487,10 +505,25 @@ def build_readme(big_tiles=True):
     return "\n".join(L) + "\n"
 
 
+def generate():
+    """{path in the repo: content} of every generated file."""
+    order = fleet_order(load_agents())
+    return {"README.md": build_readme(order), "art/hero.svg": hero_svg(order), "art/flow.svg": flow_svg(),
+            **{f"agents/{a['domain']}.svg": tile_svg(a) for a in order}}
+
+
 def main():
-    out = build_readme(big_tiles="--readme" not in sys.argv[1:])
-    (REPO_ROOT / "README.md").write_text(out)
-    print(f"wrote README.md ({len(out.splitlines())} lines)")
+    if "--vendor" in sys.argv[1:]:
+        vendor()
+    files = generate()
+    for d in ("art", "agents"):
+        (REPO_ROOT / d).mkdir(exist_ok=True)
+        for p in (REPO_ROOT / d).glob("*.*"):
+            if f"{d}/{p.name}" not in files:   # e.g. the tile of an agent that left the catalog
+                p.unlink()
+    for path, content in files.items():
+        (REPO_ROOT / path).write_bytes(content.encode("utf-8"))
+    print(f"wrote README.md, art/ and agents/ ({len(files)} files)")
 
 
 if __name__ == "__main__":

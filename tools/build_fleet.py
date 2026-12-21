@@ -23,6 +23,7 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -31,11 +32,10 @@ import dntr_pack  # noqa: E402
 CODE = Path.home() / "code"
 OUT = HERE.parent / "dist"
 PINNED_SCHEMA = Path("/tmp/pinned-schema.json")
-# public base URL for index.json / index.html / dist/* — the host that serves
-# this marketplace. Daintree's URL install requires a public https:// host
-# (private/loopback addresses are refused by the SSRF guard), so a
-# localhost base only makes the file-install + deep-link rows usable.
-BASE_URL = "https://plugins.digitalfrontier.so"
+# public base URL of the served catalog (GitHub Pages). dist/ archives are not
+# published there: each one is a release asset of its plugin's own repo.
+BASE_URL = "https://digital-frontier-lda.github.io/daintree-harness-catalog"
+RELEASE_URL = "https://github.com/Digital-Frontier-LDA/daintree-plugin-{harness}/releases/download/v{version}/{archive}"
 
 # harness -> source repo (canonical: dated *-harness-20261212 variants are
 # README-only shells; the grounded repos are the base ones, except droid/kilo).
@@ -115,6 +115,7 @@ def main() -> None:
         if missing:
             raise SystemExit(f"{name}: manifest references missing archive paths: {missing}")
 
+        url = RELEASE_URL.format(harness=harness, version=version, archive=archive_name)
         plugins.append({
             "harness": harness,
             "name": name,
@@ -127,9 +128,9 @@ def main() -> None:
             "skills": [s.get("id") for s in skills],
             "repo": repo,
             "archive": archive_name,
-            "url": f"{BASE_URL}/dist/{archive_name}",
+            "url": url,
             "sha256": hashlib.sha256(blob).hexdigest(),
-            "deepLink": f"daintree://plugin/install?url={BASE_URL}%2Fdist%2F{archive_name}",
+            "deepLink": f"daintree://plugin/install?url={quote(url, safe='')}",
             "engines": manifest.get("engines"),
         })
 
