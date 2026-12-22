@@ -465,10 +465,10 @@ def build_readme(order):
     L = [
         '<div align="center">',   # a standard GitHub README centres its title block
         "",
-        "# Digital Frontier harness catalog for Daintree",
+        "# Daintree plugin catalog",
         "",
-        "Plugins that add coding-agent CLIs to [Daintree](https://daintree.org). Add the catalog once, then install any"
-        " agent from inside Daintree.",
+        "Plugins for [Daintree](https://daintree.org), published by Digital Frontier. Add the catalog once, then install"
+        " any plugin from inside Daintree.",
         "",
         " ".join([badge("in the catalog", str(len(ENTRIES))), badge("Daintree", "≥ " + daintree_floor(order)),
                   badge("archives", "sha256 pinned")]),

@@ -1,8 +1,8 @@
 <div align="center">
 
-# Digital Frontier harness catalog for Daintree
+# Daintree plugin catalog
 
-Plugins that add coding-agent CLIs to [Daintree](https://daintree.org). Add the catalog once, then install any agent from inside Daintree.
+Plugins for [Daintree](https://daintree.org), published by Digital Frontier. Add the catalog once, then install any plugin from inside Daintree.
 
 ![in the catalog: 16](https://img.shields.io/badge/in%20the%20catalog-16-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
 
