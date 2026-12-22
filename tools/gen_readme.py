@@ -463,6 +463,8 @@ def build_readme(order):
         return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT_DIM[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
     L = [
+        '<div align="center">',   # a standard GitHub README centres its title block
+        "",
         "# Digital Frontier harness catalog for Daintree",
         "",
         "Plugins that add coding-agent CLIs to [Daintree](https://daintree.org). Add the catalog once, then install any"
@@ -474,6 +476,8 @@ def build_readme(order):
         f"[Catalog page]({page}) · [Add the catalog](#add-the-catalog) · [Agents](#the-agents) · [FAQ](#faq)",
         "",
         f"[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./{PAGE_SHOT})]({page})",
+        "",
+        "</div>",
         "",
         f"**[Browse and install plugins one click at a time →]({page})** Search every plugin on the catalog page, see its"
         " SHA-256 checksum, and click **Install in Daintree**: Daintree opens with a preview for you to confirm.",
