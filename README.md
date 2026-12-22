@@ -1,18 +1,16 @@
-## [Browse and install plugins one click at a time →](https://digital-frontier-lda.github.io/daintree-harness-catalog/)
+# Digital Frontier harness catalog for Daintree
 
-Search every plugin on the catalog page, see its SHA-256 checksum, and click **Install in Daintree**: Daintree opens with a preview for you to confirm.
-
-[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./art/catalog-page.png)](https://digital-frontier-lda.github.io/daintree-harness-catalog/)
-
-![16 agent CLIs in the catalog: Flynn Code, Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev](./art/hero.svg)
+Plugins that add coding-agent CLIs to [Daintree](https://daintree.org). Add the catalog once, then install any agent from inside Daintree.
 
 ![in the catalog: 16](https://img.shields.io/badge/in%20the%20catalog-16-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
 
-**16 agent CLIs in the catalog.** Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
+[Catalog page](https://digital-frontier-lda.github.io/daintree-harness-catalog/) · [Add the catalog](#add-the-catalog) · [Agents](#the-agents) · [FAQ](#faq)
+
+[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./art/catalog-page.png)](https://digital-frontier-lda.github.io/daintree-harness-catalog/)
+
+**[Browse and install plugins one click at a time →](https://digital-frontier-lda.github.io/daintree-harness-catalog/)** Search every plugin on the catalog page, see its SHA-256 checksum, and click **Install in Daintree**: Daintree opens with a preview for you to confirm.
 
 ## Add the catalog
-
-![Add the catalog, pick an agent, verified install, your CLI in a pane](./art/flow.svg)
 
 In Daintree, open **Settings → Plugins → Add a catalog** and paste:
 
@@ -21,6 +19,17 @@ https://digital-frontier-lda.github.io/daintree-harness-catalog/catalog.json
 ```
 
 Every install shows its preview first. Nothing runs until you pick an agent.
+
+![Add the catalog, pick an agent, verified install, your CLI in a pane](./art/flow.svg)
+
+## What you get
+
+**16 agent CLIs in the catalog.** Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
+
+- **One catalog.** Add one URL and install any plugin it lists. No per-repo installs, no sideloading `.dntr` files by hand.
+- **A pane, not a wrapper.** The plugin registers the binary and how to launch it, then hands the terminal straight to the agent.
+- **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt patterns) plus session resume.
+- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo, sha256-pinned in [`catalog.json`](./catalog.json). [Is the download safe?](#is-the-download-safe)
 
 ## The agents
 
@@ -74,10 +83,3 @@ Select it in the Plugin Manager and uninstall it. Its settings and stored data a
 ### Is the download safe?
 
 Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins a sha256, and Daintree checks the download against it when you install from the catalog or the catalog page. Pasting a `.dntr` link into **Install from URL** skips that check. A match shows the file is the one listed here, not that its code is safe, so install only from sources you trust. [Trust and capabilities](https://daintree.org/docs/plugins/trust-and-capabilities)
-
-## What you get
-
-- **One catalog.** Add one URL and install any plugin it lists. No per-repo installs, no sideloading `.dntr` files by hand.
-- **A pane, not a wrapper.** The plugin registers the binary and how to launch it, then hands the terminal straight to the agent.
-- **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt patterns) plus session resume.
-- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo, sha256-pinned in [`catalog.json`](./catalog.json).
