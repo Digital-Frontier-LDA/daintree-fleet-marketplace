@@ -6,9 +6,9 @@ Plugins for [Daintree](https://daintree.org), published by Digital Frontier. Add
 
 ![in the catalog: 16](https://img.shields.io/badge/in%20the%20catalog-16-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
 
-[Catalog page](https://digital-frontier-lda.github.io/daintree-harness-catalog/) · [Add the catalog](#add-the-catalog) · [Agents](#the-agents) · [FAQ](#faq)
+[Catalog page](https://digital-frontier-lda.github.io/daintree-plugin-catalog/) · [Add the catalog](#add-the-catalog) · [Agents](#the-agents) · [FAQ](#faq)
 
-[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./art/catalog-page.png)](https://digital-frontier-lda.github.io/daintree-harness-catalog/)
+[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./art/catalog-page.png)](https://digital-frontier-lda.github.io/daintree-plugin-catalog/)
 
 </div>
 
@@ -17,7 +17,7 @@ Plugins for [Daintree](https://daintree.org), published by Digital Frontier. Add
 In Daintree, open **Settings → Plugins → Add a catalog** and paste:
 
 ```
-https://digital-frontier-lda.github.io/daintree-harness-catalog/catalog.json
+https://digital-frontier-lda.github.io/daintree-plugin-catalog/catalog.json
 ```
 
 Every install shows its preview first. Nothing runs until you pick an agent.
@@ -64,7 +64,7 @@ The plugin only adds the agent to Daintree; you also install the agent's own CLI
 
 ### How do I install a plugin?
 
-Add the catalog as shown above, then open the Plugin Manager in Daintree, select **Browse** and pick the plugin. You can also select **Install in Daintree** on the [catalog page](https://digital-frontier-lda.github.io/daintree-harness-catalog/), or paste a `.dntr` link from the table into **Install plugin → Install from URL**. [Installing a plugin](https://daintree.org/docs/plugins)
+Add the catalog as shown above, then open the Plugin Manager in Daintree, select **Browse** and pick the plugin. You can also select **Install in Daintree** on the [catalog page](https://digital-frontier-lda.github.io/daintree-plugin-catalog/), or paste a `.dntr` link from the table into **Install plugin → Install from URL**. [Installing a plugin](https://daintree.org/docs/plugins)
 
 ### Where do I find the agent after I install it?
 

@@ -2,6 +2,14 @@
 
 All plugin repos live under [`Digital-Frontier-LDA`](https://github.com/Digital-Frontier-LDA).
 
+## Address
+
+The catalog is served at <https://digital-frontier-lda.github.io/daintree-plugin-catalog/catalog.json>.
+
+The old address, `https://digital-frontier-lda.github.io/daintree-harness-catalog/catalog.json`, keeps working: a small repo with the old name serves a copy of `catalog.json`.
+
+The copy is refreshed every hour. After a change to `catalog.json`, run that repo's `mirror` workflow to refresh it at once.
+
 ## Archives
 
 Archives follow Daintree's spec: PKZIP, `plugin.json` as entry 0, lexicographic order, DOS-epoch timestamps.
@@ -21,7 +29,7 @@ python3 tools/gen_readme.py --vendor   # refresh agents/src/ first; needed whene
 
 It needs Python 3.11 or later and nothing else. `agents/src/` holds each plugin's released `plugin.json` and icon, unmodified. `agents/src/sources.json` records the archive each came from and its sha256. An agent that has no release yet can be listed from a pinned commit, in `UNRELEASED` in `tools/gen_readme.py`; there is none now.
 
-`art/catalog-page.png`, the screenshot at the top of the README, is the one image made by hand. Retake it when the [catalog page](https://digital-frontier-lda.github.io/daintree-harness-catalog/) or its plugin list changes noticeably: 1400 px wide, first row expanded.
+`art/catalog-page.png`, the screenshot at the top of the README, is the one image made by hand. Retake it when the [catalog page](https://digital-frontier-lda.github.io/daintree-plugin-catalog/) or its plugin list changes noticeably: 1400 px wide, first row expanded.
 
 This file is written by hand, and the README does not link to it.
 
@@ -35,7 +43,7 @@ python3 tools/gen_social_preview.py
 
 It also needs only Python 3.11 or later, and gives the same bytes on every machine. If it stops at a new plugin's icon, the icon uses SVG that the generator does not draw yet: add it there.
 
-GitHub has no API to set this image. After merging a change to it, upload the file by hand: [Settings](https://github.com/Digital-Frontier-LDA/daintree-harness-catalog/settings) → Social preview → Edit → Upload an image.
+GitHub has no API to set this image. After merging a change to it, upload the file by hand: [Settings](https://github.com/Digital-Frontier-LDA/daintree-plugin-catalog/settings) → Social preview → Edit → Upload an image.
 
 Its inputs are in `art/src/`: the Digital Frontier mark, and Inter 4.001 (SIL OFL 1.1, `Inter-OFL.txt`) as static Regular, Medium and Bold files cut to ASCII, with the kerning moved from `GPOS` to a `kern` table.
 
