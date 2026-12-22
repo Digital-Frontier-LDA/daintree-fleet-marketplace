@@ -72,7 +72,9 @@ class GeneratedFiles(unittest.TestCase):
         blocks = self.readme.split("\n\n")
         self.assertEqual(blocks[0], '<div align="center">')
         self.assertEqual(blocks[6], "</div>")
-        self.assertTrue(blocks[7].startswith("**[Browse and install"), blocks[7])
+        # the screenshot links to the page; the facts of the old caption live in the sections below
+        self.assertEqual(blocks[7], "## Add the catalog")
+        self.assertNotIn("Browse and install", self.readme)
         self.assertEqual(self.readme.count("<div"), 1)
 
     def test_opens_with_name_description_badges_links_then_screenshot(self):
