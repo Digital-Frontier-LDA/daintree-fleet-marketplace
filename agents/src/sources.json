@@ -182,12 +182,12 @@
     }
   },
   "pi": {
-    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.1/digitalfrontier.pi-0.3.1.dntr",
-    "archiveSha256": "5eb0addb471a83476788fabd52f8f90d3d9316beb149ba814f4e3b5c4cafd6e6",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.2/digitalfrontier.pi-0.3.2.dntr",
+    "archiveSha256": "ba96e04b623ed5e17700af721fc83e812e73038aed027811ff82509b4d806189",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "372824b9f04ab51b7dab3eb1366fb4550044a19cb5b772fdefed949b66012d6b"
+        "sha256": "a5f76abdef4977f42844ddcfbd26ae8e864e90c032efed05aaa4d05756e05458"
       },
       "icon.svg": {
         "path": "icons/pi.svg",
