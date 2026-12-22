@@ -1,8 +1,8 @@
-![15 agent CLIs in the catalog, plus Flynn Code: Flynn Code, Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev](./art/hero.svg)
+![16 agent CLIs in the catalog: Flynn Code, Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev](./art/hero.svg)
 
-![in the catalog: 15](https://img.shields.io/badge/in%20the%20catalog-15-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
+![in the catalog: 16](https://img.shields.io/badge/in%20the%20catalog-16-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
 
-**15 agent CLIs in the catalog, plus Flynn Code.** Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
+**16 agent CLIs in the catalog.** Each plugin launches the real CLI with your own config, login and subscription: no proxy, no re-auth, no bundled model.
 
 ## Add the catalog
 
@@ -18,11 +18,11 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 
 ## The agents
 
-**Full** (3, plus Flynn Code): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. A version link is the plugin archive this catalog installs.
+**Full** (4): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. A version link is the plugin archive this catalog installs.
 
 | | Agent | Command | Install the CLI | Integration |
 |:-:|---|---|---|---|
-| ![](./agents/flynn.svg) | [**Flynn Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code) | `flynn` | `npm install -g @digitalfrontier/flynn-code` | **Full** · Its catalog entry arrives with its first plugin release. |
+| ![](./agents/flynn.svg) | [**Flynn Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code) | `flynn` | `npm install -g @digitalfrontier/flynn-code` | **Full** · [v0.2.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code/releases/download/v0.2.0/digitalfrontier.flynn-0.2.0.dntr) |
 | ![](./agents/auggie.svg) | [**Auggie**](https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie) | `auggie` | `npm i -g @augmentcode/auggie` | Core · [v0.6.2](https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.2/digitalfrontier.auggie-0.6.2.dntr) |
 | ![](./agents/cline.svg) | [**Cline**](https://github.com/Digital-Frontier-LDA/daintree-plugin-cline) | `cline` | `npm i -g cline` | Core · [v0.5.1](https://github.com/Digital-Frontier-LDA/daintree-plugin-cline/releases/download/v0.5.1/digitalfrontier.cline-0.5.1.dntr) |
 | ![](./agents/continue.svg) | [**Continue CLI**](https://github.com/Digital-Frontier-LDA/daintree-plugin-continue) | `cn` | `npm i -g @continuedev/cli` | Core · [v0.4.1](https://github.com/Digital-Frontier-LDA/daintree-plugin-continue/releases/download/v0.4.1/digitalfrontier.continue-0.4.1.dntr) |

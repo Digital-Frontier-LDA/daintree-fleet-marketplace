@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="842" viewBox="0 0 1280 842" role="img" aria-label="Flynn Code, Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev">
 <rect x="0.75" y="0.75" width="1278.5" height="840.5" rx="20" fill="#110d0b" stroke="#292828" stroke-width="1.5"/>
 <text x="56.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" fill="#e4e4e7" font-weight="700" letter-spacing="-1">Your agent CLIs, in Daintree</text>
-<text x="56.0" y="134.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#a1a1aa">15 coding agents in the catalog, plus Flynn Code. Your own binary, login and subscription.</text>
+<text x="56.0" y="134.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#a1a1aa">16 coding agents in the catalog. Your own binary, login and subscription.</text>
 <circle cx="61" cy="166" r="5" fill="#36CE94"/>
 <text x="78.0" y="172.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#36CE94">Settings → Plugins → Add a catalog</text>
 <rect x="56" y="204" width="1168" height="582" rx="14" fill="#151211" stroke="#292828" stroke-width="1.5"/>
