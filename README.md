@@ -12,8 +12,6 @@ Plugins that add coding-agent CLIs to [Daintree](https://daintree.org). Add the 
 
 </div>
 
-**[Browse and install plugins one click at a time →](https://digital-frontier-lda.github.io/daintree-harness-catalog/)** Search every plugin on the catalog page, see its SHA-256 checksum, and click **Install in Daintree**: Daintree opens with a preview for you to confirm.
-
 ## Add the catalog
 
 In Daintree, open **Settings → Plugins → Add a catalog** and paste:
