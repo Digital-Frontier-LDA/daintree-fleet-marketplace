@@ -1,3 +1,9 @@
+## [Browse and install plugins one click at a time →](https://digital-frontier-lda.github.io/daintree-harness-catalog/)
+
+Search every plugin on the catalog page, see its SHA-256 checksum, and click **Install in Daintree**: Daintree opens with a preview for you to confirm.
+
+[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./art/catalog-page.png)](https://digital-frontier-lda.github.io/daintree-harness-catalog/)
+
 ![16 agent CLIs in the catalog: Flynn Code, Auggie, Cline, Continue CLI, Factory Droid, Hermes, Kilo, Letta Code, Mastra Code, MiMo Code, MiniMax Code, Oh My Pi, OpenClaw, Pi, Qoder, Rovo Dev](./art/hero.svg)
 
 ![in the catalog: 16](https://img.shields.io/badge/in%20the%20catalog-16-163325?style=flat-square&labelColor=292828) ![Daintree: ≥ 0.54](https://img.shields.io/badge/Daintree-%E2%89%A5%200.54-163325?style=flat-square&labelColor=292828) ![archives: sha256 pinned](https://img.shields.io/badge/archives-sha256%20pinned-163325?style=flat-square&labelColor=292828)
@@ -43,7 +49,7 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 
 ### I installed the plugin. Why isn't the agent ready?
 
-The plugin only adds the agent to Daintree; you also install the agent's own CLI, with the command in the **Install the CLI** column above. Until Daintree finds a CLI it can run, it shows the agent as **Not installed** or **Needs setup**. If it still says **Not installed** after that, check that the CLI is on your PATH, then restart Daintree. [Agent status](https://daintree.org/docs/agents/installing-and-launching) · [Troubleshooting](https://daintree.org/docs/troubleshooting)
+The plugin only adds the agent to Daintree; you also install the agent's own CLI: follow the **Install the CLI** column above. Until Daintree finds a CLI it can run, it shows the agent as **Not installed** or **Needs setup**. If it still says **Not installed** after that, open **Settings → CLI agents** and select **Re-check**. If that doesn't help, check that the CLI is on your PATH, the list of folders your computer searches for commands: open a new terminal and type the agent's command from the table. If the terminal can't find it, reinstall the CLI. Then restart Daintree. [Agent status](https://daintree.org/docs/agents/installing-and-launching) · [Troubleshooting](https://daintree.org/docs/troubleshooting)
 
 ### How do I install a plugin?
 
@@ -67,7 +73,7 @@ Select it in the Plugin Manager and uninstall it. Its settings and stored data a
 
 ### Is the download safe?
 
-Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins a sha256, and Daintree checks the download against it when you install from the catalog. That shows the file is the one listed here, not that its code is safe, so install only from sources you trust. [Trust and capabilities](https://daintree.org/docs/plugins/trust-and-capabilities)
+Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins a sha256, and Daintree checks the download against it when you install from the catalog or the catalog page. Pasting a `.dntr` link into **Install from URL** skips that check. A match shows the file is the one listed here, not that its code is safe, so install only from sources you trust. [Trust and capabilities](https://daintree.org/docs/plugins/trust-and-capabilities)
 
 ## What you get
 

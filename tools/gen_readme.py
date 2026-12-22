@@ -9,6 +9,7 @@ Output:
   - README.md                    plain markdown (no <picture>, no HTML tables)
   - art/hero.svg, art/flow.svg   the launch picker holding every agent; the install steps
   - agents/<agent>.svg           one 64px tile per agent, for the table
+Not generated: art/catalog-page.png, the screenshot of the catalog page at the top of the README.
 
 Generating needs only the standard library (Python 3.11+) and no network. It stops if a vendored
 file does not match its sha256, or comes from another archive than the one catalog.json pins.
@@ -440,10 +441,13 @@ def tile_svg(a):
 DOCS = "https://daintree.org/docs"
 FAQ = [
     ("I installed the plugin. Why isn't the agent ready?",
-     "The plugin only adds the agent to Daintree; you also install the agent's own CLI, with the command in the"
+     "The plugin only adds the agent to Daintree; you also install the agent's own CLI: follow the"
      " **Install the CLI** column above. Until Daintree finds a CLI it can run, it shows the agent as"
-     " **Not installed** or **Needs setup**. If it still says **Not installed** after that, check that the CLI is on"
-     f" your PATH, then restart Daintree. [Agent status]({DOCS}/agents/installing-and-launching) ·"
+     " **Not installed** or **Needs setup**. If it still says **Not installed** after that, open"
+     " **Settings → CLI agents** and select **Re-check**. If that doesn't help, check that the CLI is on your PATH, the"
+     " list of folders your computer searches for commands: open a new terminal and type the agent's command from the"
+     " table. If the terminal can't find it, reinstall the CLI. Then restart Daintree."
+     f" [Agent status]({DOCS}/agents/installing-and-launching) ·"
      f" [Troubleshooting]({DOCS}/troubleshooting)"),
     ("How do I install a plugin?",
      "Add the catalog as shown above, then open the Plugin Manager in Daintree, select **Browse** and pick the plugin."
@@ -465,7 +469,8 @@ FAQ = [
      f" **Also delete its settings, connected accounts, and stored data**. [Uninstall]({DOCS}/plugins)"),
     ("Is the download safe?",
      "Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins"
-     " a sha256, and Daintree checks the download against it when you install from the catalog. That shows the file is"
+     " a sha256, and Daintree checks the download against it when you install from the catalog or the catalog page."
+     " Pasting a {bt}.dntr{bt} link into **Install from URL** skips that check. A match shows the file is"
      " the one listed here, not that its code is safe, so install only from sources you trust."
      f" [Trust and capabilities]({DOCS}/plugins/trust-and-capabilities)"),
 ]
@@ -473,6 +478,7 @@ FAQ = [
 
 # ---------------------------------------------------------------- README
 GH = "https://github.com/Digital-Frontier-LDA"
+PAGE_SHOT = "art/catalog-page.png"   # committed by hand; MAINTAINERS.md says how to retake it
 BT = "\x60"
 
 
@@ -495,13 +501,21 @@ def build_readme(order):
     n_core = len(listed) - n_full
     extra = {full: "".join(f", plus {a['display']}" for a in order
                            if a["domain"] not in ENTRIES and a["full"] == full) for full in (True, False)}
-    url = f"{CATALOG['baseUrl']}/catalog.json"
+    page = CATALOG["baseUrl"] + "/"
+    url = page + "catalog.json"
 
     def badge(label, msg):
         q = lambda s: s.replace("-", "--").replace(" ", "%20").replace("≥", "%E2%89%A5").replace("·", "%C2%B7")
         return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT_DIM[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
     L = [
+        f"## [Browse and install plugins one click at a time →]({page})",
+        "",
+        "Search every plugin on the catalog page, see its SHA-256 checksum, and click **Install in Daintree**:"
+        " Daintree opens with a preview for you to confirm.",
+        "",
+        f"[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./{PAGE_SHOT})]({page})",
+        "",
         f"![{catalog_count(order, 'agent CLIs')}: " + ", ".join(a["display"] for a in order) + "](./art/hero.svg)",
         "",
         " ".join([badge("in the catalog", str(len(ENTRIES))), badge("Daintree", "≥ " + daintree_floor(order)),
@@ -542,7 +556,7 @@ def build_readme(order):
                  f"{BT}{a['cmd']}{BT} | {INSTALL[d]} | {depth} |")
     L += ["", "## FAQ"]
     for question, answer in FAQ:
-        L += ["", f"### {question}", "", answer.replace("{page}", CATALOG["baseUrl"] + "/").replace("{bt}", BT)]
+        L += ["", f"### {question}", "", answer.replace("{page}", page).replace("{bt}", BT)]
     L += [
         "",
         "## What you get",
@@ -573,7 +587,7 @@ def main():
     for d in ("art", "agents"):
         (REPO_ROOT / d).mkdir(exist_ok=True)
         for p in (REPO_ROOT / d).glob("*.*"):
-            if f"{d}/{p.name}" not in files:   # e.g. the tile of an agent that left the catalog
+            if f"{d}/{p.name}" not in {*files, PAGE_SHOT}:   # e.g. the tile of an agent that left the catalog
                 p.unlink()
     for path, content in files.items():
         (REPO_ROOT / path).write_bytes(content.encode("utf-8"))
