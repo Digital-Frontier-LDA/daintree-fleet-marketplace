@@ -24,11 +24,15 @@ from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+PAGE = "https://digital-frontier-lda.github.io/daintree-harness-catalog/"
+PAGE_SHOT = "art/catalog-page.png"   # a screenshot: committed, not generated
+PREVIEW = "art/social-preview.png"   # made by gen_social_preview.py, which has its own test
+
+
 def outputs(root):
-    """{path: bytes} of README.md and every file directly in art/ and agents/, but the social preview, which
-    has its own generator and test."""
+    """{path: bytes} of README.md and every file directly in art/ and agents/ that gen_readme.py makes."""
     paths = [root / "README.md", *(p for d in ("art", "agents") for p in (root / d).iterdir()
-                                    if p.is_file() and p.name != "social-preview.png")]
+                                   if p.is_file() and p not in (root / PAGE_SHOT, root / PREVIEW))]
     return {p.relative_to(root).as_posix(): p.read_bytes() for p in paths}
 
 
@@ -42,6 +46,10 @@ class GeneratedFiles(unittest.TestCase):
         shutil.copy(ROOT / "tools" / "gen_readme.py", root / "tools")
         shutil.copy(ROOT / "catalog.json", root)
         shutil.copytree(ROOT / "agents" / "src", root / "agents" / "src")
+        (root / "art").mkdir()
+        (root / PAGE_SHOT).write_bytes(b"screenshot")
+        (root / PREVIEW).write_bytes(b"preview")
+        cls.root = root
         run = subprocess.run([sys.executable, "-I", str(root / "tools" / "gen_readme.py")], cwd=root,
                              env={**os.environ, "HOME": str(root)}, capture_output=True, text=True)
         if run.returncode:
@@ -57,6 +65,23 @@ class GeneratedFiles(unittest.TestCase):
         self.assertEqual(sorted(self.committed), sorted(self.fresh))
         for path, blob in self.fresh.items():
             self.assertTrue(self.committed[path] == blob, f"{path} differs: run tools/gen_readme.py")
+
+    def test_starts_with_the_catalog_page(self):
+        lines = self.readme.splitlines()
+        self.assertTrue(lines[0].startswith("## [Browse and install"), lines[0])
+        self.assertTrue(lines[0].endswith(f"]({PAGE})"), lines[0])
+        shot = [line for line in lines[:6] if line.startswith("[![") and line.endswith(f"](./{PAGE_SHOT})]({PAGE})")]
+        self.assertEqual(len(shot), 1, lines[:6])
+
+    def test_page_screenshot_is_committed_and_survives_a_run(self):
+        blob = (ROOT / PAGE_SHOT).read_bytes()
+        self.assertEqual(blob[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(int.from_bytes(blob[16:20], "big"), 1400)
+        self.assertLess(len(blob), 300_000)
+        self.assertEqual((self.root / PAGE_SHOT).read_bytes(), b"screenshot")
+
+    def test_social_preview_survives_a_run(self):
+        self.assertEqual((self.root / PREVIEW).read_bytes(), b"preview")
 
     def test_vendored_files_match_the_manifest(self):
         src = ROOT / "agents" / "src"
@@ -106,8 +131,8 @@ class GeneratedFiles(unittest.TestCase):
         for e in self.entries:
             self.assertEqual(sum(e["url"] in row for row in self.rows), 1, e["id"])
 
-    def test_images_are_self_contained_svg(self):
-        self.assertNotIn(".png", self.text["README.md"])
+    def test_images_are_self_contained_svg(self):   # but for the one screenshot
+        self.assertEqual(self.text["README.md"].count(".png"), 1)
         for path, text in self.text.items():
             if path != "README.md":
                 self.assertTrue(path.endswith(".svg"), path)

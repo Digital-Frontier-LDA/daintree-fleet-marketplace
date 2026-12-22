@@ -21,6 +21,8 @@ python3 tools/gen_readme.py --vendor   # refresh agents/src/ first; needed whene
 
 It needs Python 3.11 or later and nothing else. `agents/src/` holds each plugin's released `plugin.json` and icon, unmodified. `agents/src/sources.json` records the archive each came from and its sha256. An agent that has no release yet can be listed from a pinned commit, in `UNRELEASED` in `tools/gen_readme.py`; there is none now.
 
+`art/catalog-page.png`, the screenshot at the top of the README, is the one image made by hand. Retake it when the [catalog page](https://digital-frontier-lda.github.io/daintree-harness-catalog/) or its plugin list changes noticeably: 1400 px wide, first row expanded.
+
 This file is written by hand, and the README does not link to it.
 
 ## Social preview
