@@ -67,8 +67,16 @@ class GeneratedFiles(unittest.TestCase):
         for path, blob in self.fresh.items():
             self.assertTrue(self.committed[path] == blob, f"{path} differs: run tools/gen_readme.py")
 
+    def test_the_top_section_is_centered(self):
+        # GitHub keeps align on a div; the blank lines inside it let the markdown render
+        blocks = self.readme.split("\n\n")
+        self.assertEqual(blocks[0], '<div align="center">')
+        self.assertEqual(blocks[6], "</div>")
+        self.assertTrue(blocks[7].startswith("**[Browse and install"), blocks[7])
+        self.assertEqual(self.readme.count("<div"), 1)
+
     def test_opens_with_name_description_badges_links_then_screenshot(self):
-        name, about, badges, links, shot = self.readme.split("\n\n")[:5]
+        name, about, badges, links, shot = self.readme.split("\n\n")[1:6]
         self.assertRegex(name, r"^# [^#\[!]+$")
         self.assertEqual(sum(line.startswith("# ") for line in self.readme.splitlines()), 1)
         self.assertNotRegex(about, r"^[#!\[]|\n")   # one line of prose
