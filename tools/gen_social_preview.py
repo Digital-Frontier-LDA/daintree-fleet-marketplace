@@ -36,7 +36,7 @@ W, H = 1280, 640
 MARGIN = 40                      # GitHub may crop outside this
 BG = "#0d0d0d"
 LEFT, RIGHT = 80, 1200           # the content's edges
-TITLE = "Daintree Harness Catalog"
+TITLE = "Daintree plugin catalog"
 TILE, GAP, TILE_Y = 62, 8.53, 493    # 16 tiles fill the row; more tiles shrink to fit it
 
 
