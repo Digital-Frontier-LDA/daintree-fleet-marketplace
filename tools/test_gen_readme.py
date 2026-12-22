@@ -5,7 +5,10 @@
 Generates into a temporary directory that holds only the generator and its inputs (catalog.json,
 agents/src/), with HOME pointing there too, so it passes only if the repo alone is enough.
 """
+import email.message
 import hashlib
+import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -14,6 +17,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.request
+import urllib.response
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -93,6 +99,51 @@ class GeneratedFiles(unittest.TestCase):
                 self.assertTrue(path.endswith(".svg"), path)
                 for word in ("<image", "href=", "data:", "<script"):
                     self.assertNotIn(word, text, path)
+
+
+class Downloads(unittest.TestCase):
+    """--vendor downloads over https from GitHub only. No network: https is faked, sockets are blocked."""
+    ASSET = "https://github.com/o/r/releases/download/v1/p.dntr"
+
+    def vendor(self, url, redirect=None):
+        """Run vendor() on one entry with this url and a sha256 nothing matches; return why it stopped."""
+        spec = importlib.util.spec_from_file_location("gen_readme", ROOT / "tools" / "gen_readme.py")
+        gen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gen)
+
+        def https_open(handler, req):
+            headers = email.message.Message()
+            to = redirect if req.full_url == url else None
+            if to:
+                headers["Location"] = to
+            r = urllib.response.addinfourl(io.BytesIO(b"payload"), headers, req.full_url, 302 if to else 200)
+            r.msg = "Found" if to else "OK"
+            return r
+
+        with mock.patch.object(gen, "ENTRIES", {"x": {"url": url, "sha256": "0" * 64}}), \
+                mock.patch.object(gen, "UNRELEASED", {}), \
+                mock.patch.object(urllib.request.HTTPSHandler, "https_open", https_open), \
+                mock.patch("socket.create_connection", side_effect=AssertionError("opened a connection")), \
+                self.assertRaises(SystemExit) as stop:
+            gen.vendor()
+        return str(stop.exception)
+
+    BAD = ("file:///etc/hosts", "http://github.com/o/r/p.dntr", "https://example.com/p.dntr",
+           "https://github.com.example.com/p.dntr", "https://github.com@example.com/p.dntr")
+
+    def test_refuses_other_schemes_and_hosts(self):
+        for url in self.BAD:
+            with self.subTest(url):
+                self.assertIn("refusing to download", self.vendor(url))
+
+    def test_refuses_a_redirect_to_another_scheme_or_host(self):
+        for url in self.BAD:
+            with self.subTest(url):
+                self.assertIn("refusing to download", self.vendor(self.ASSET, redirect=url))
+
+    def test_follows_the_release_asset_redirect(self):
+        to = "https://release-assets.githubusercontent.com/p.dntr"
+        self.assertIn("does not match the sha256", self.vendor(self.ASSET, redirect=to))   # so it was downloaded
 
 
 if __name__ == "__main__":

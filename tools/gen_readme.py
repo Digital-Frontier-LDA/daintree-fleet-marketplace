@@ -29,8 +29,10 @@ import math
 import pathlib
 import re
 import sys
+import urllib.error
 import urllib.request
 import zipfile
+from urllib.parse import urlsplit
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "agents" / "src"
@@ -66,6 +68,8 @@ INSTALL = {
     "flynn": "`npm install -g @digitalfrontier/flynn-code`",
 }
 PINNED_FIRST = ["flynn"]  # these lead the hero and the table, in this order; no label
+# --vendor downloads over https from these hosts only; GitHub redirects a release asset to the last.
+DOWNLOAD_HOSTS = {"github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com"}
 
 
 def sha256(blob):
@@ -83,12 +87,29 @@ def origin(domain):
     return {k: UNRELEASED[domain][k] for k in ("repo", "commit")}
 
 
+def check_url(url):
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc not in DOWNLOAD_HOSTS:   # netloc: no port, no user
+        raise SystemExit(f"refusing to download {url}: not https on {', '.join(sorted(DOWNLOAD_HOSTS))}")
+
+
+class CheckedRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def get(url):
+    check_url(url)
+    try:
+        with urllib.request.build_opener(CheckedRedirects).open(url, timeout=60) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:   # also how urllib itself refuses a redirect to file:
+        raise SystemExit(f"refusing to download {url}: {e}")
+
+
 def vendor():
     """Download each agent's plugin.json and icon, check them, and write agents/src/."""
-    def get(url):
-        with urllib.request.urlopen(url, timeout=60) as r:
-            return r.read()
-
     sources, files = {}, {}
     for d in domains():
         src = origin(d)
