@@ -103,9 +103,9 @@
     {
       "id": "digitalfrontier.omp",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp",
-      "version": "0.5.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.5.0/digitalfrontier.omp-0.5.0.dntr",
-      "sha256": "138bbb0f273373e00619b02a771f6532fbf3c6d3f7de51eb923c43a3a40a437f",
+      "version": "0.5.1",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.5.1/digitalfrontier.omp-0.5.1.dntr",
+      "sha256": "5499e7cae9bbe6d43430535f4f7913e8faa1c88e2986907c7ead810bbfa81463",
       "capabilities": [
         "agent:register"
       ]

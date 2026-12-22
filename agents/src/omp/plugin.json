@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.omp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "Oh My Pi",
-  "description": "Registers the Oh My Pi terminal AI coding agent (binary `omp`, home `omp.sh`) as a named, launchable agent in Daintree, with session-id resume, interactive and headless (`-p`) prompt forms, grounded working-state detection, and an operating skill covering guarded launch, headless one-shots, sessions, the keyless Flynn/Qwen preset and the close rule. Install it first: `npm install -g @oh-my-pi/pi-coding-agent`, or the native installer `curl -fsSL https://omp.sh/install | sh`.",
-  "tagline": "Registers the Oh My Pi (omp) terminal AI coding agent, with guarded launch and the keyless Flynn/Qwen preset.",
+  "description": "Registers the Oh My Pi (omp) coding agent CLI as a first-class Daintree agent: named guarded launch, live state detection, session resume, first-prompt forms and off-PATH discovery.",
+  "tagline": "Run the Oh My Pi coding agent as a first-class Daintree agent.",
   "category": "ai",
   "authors": [
     {
@@ -23,8 +23,9 @@
         "id": "omp",
         "name": "Oh My Pi",
         "command": "omp",
-        "color": "#f97316",
+        "color": "#14b8a6",
         "iconId": "./icons/omp.svg",
+        "supportsContextInjection": true,
         "packages": {
           "npm": "@oh-my-pi/pi-coding-agent"
         },
@@ -37,7 +38,7 @@
         ],
         "detection": {
           "primaryPatterns": [
-            "Working\u2026"
+            "Working\\u2026"
           ],
           "primaryConfidence": 0.9,
           "scanLineCount": 10
@@ -45,7 +46,7 @@
         "resume": {
           "kind": "session-id",
           "args": [
-            "--session-id",
+            "--session",
             "{sessionId}"
           ],
           "assignSessionIdArgs": [
@@ -64,7 +65,7 @@
             ],
             "subcommand": {
               "name": "launch",
-              "replaces": "models"
+              "replaces": "launch"
             }
           },
           "headless": {
@@ -76,7 +77,7 @@
             "caveat": "exits-after-reply",
             "subcommand": {
               "name": "launch",
-              "replaces": "models"
+              "replaces": "launch"
             }
           }
         }
@@ -90,9 +91,10 @@
         "triggers": [
           "omp",
           "oh my pi",
+          "oh-my-pi",
+          "oh my pi agent",
           "run omp",
-          "launch omp",
-          "omp -p"
+          "omp.sh"
         ]
       }
     ]

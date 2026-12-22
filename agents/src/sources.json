@@ -154,12 +154,12 @@
     }
   },
   "omp": {
-    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.5.0/digitalfrontier.omp-0.5.0.dntr",
-    "archiveSha256": "138bbb0f273373e00619b02a771f6532fbf3c6d3f7de51eb923c43a3a40a437f",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.5.1/digitalfrontier.omp-0.5.1.dntr",
+    "archiveSha256": "5499e7cae9bbe6d43430535f4f7913e8faa1c88e2986907c7ead810bbfa81463",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "ce26c0e759cd15c3bc69983fe8d2bfb3a97fa2f7e0db432f3515273e5bc93380"
+        "sha256": "d40e7d5d061bc7cfed2dce51c10ab683b51a412d0123ca55c3b34be889c49839"
       },
       "icon.svg": {
         "path": "icons/omp.svg",
