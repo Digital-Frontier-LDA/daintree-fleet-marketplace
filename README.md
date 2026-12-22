@@ -39,6 +39,36 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 | ![](./agents/qoder.svg) | [**Qoder**](https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder) | `qoder` | `npm i -g @qoder-ai/qodercli` | Core · [v0.4.1](https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder/releases/download/v0.4.1/digitalfrontier.qoder-0.4.1.dntr) |
 | ![](./agents/rovo-dev.svg) | [**Rovo Dev**](https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev) | `acli` | Atlassian CLI, then `acli rovodev` | Core · [v0.5.1](https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev/releases/download/v0.5.1/digitalfrontier.rovo-dev-0.5.1.dntr) |
 
+## FAQ
+
+### I installed the plugin. Why isn't the agent ready?
+
+The plugin only adds the agent to Daintree; you also install the agent's own CLI, with the command in the **Install the CLI** column above. Until Daintree finds a CLI it can run, it shows the agent as **Not installed** or **Needs setup**. If it still says **Not installed** after that, check that the CLI is on your PATH, then restart Daintree. [Agent status](https://daintree.org/docs/agents/installing-and-launching) · [Troubleshooting](https://daintree.org/docs/troubleshooting)
+
+### How do I install a plugin?
+
+Add the catalog as shown above, then open the Plugin Manager in Daintree, select **Browse** and pick the plugin. You can also select **Install in Daintree** on the [catalog page](https://digital-frontier-lda.github.io/daintree-harness-catalog/), or paste a `.dntr` link from the table into **Install plugin → Install from URL**. [Installing a plugin](https://daintree.org/docs/plugins)
+
+### Where do I find the agent after I install it?
+
+In Daintree's launcher, which opens from the toolbar or from the dock's **+** button. Type the agent's name to find it; if its row is marked **Setup**, select it to see what is missing. [Launching an agent](https://daintree.org/docs/agents/installing-and-launching)
+
+### Why does the agent ask me to sign in?
+
+Each CLI has its own account or API key, separate from Daintree. Sign in the way that CLI asks you to. [Installing agents](https://daintree.org/docs/agents/installing-and-launching)
+
+### How do I update?
+
+Plugins never update on their own: in the Plugin Manager, select **Update all**, or select one plugin and click its refresh button. The agent's CLI is separate, so update it the way its maker describes; Daintree picks up the new version without a restart. [Plugin updates](https://daintree.org/docs/plugins) · [Agent CLI updates](https://daintree.org/docs/updates)
+
+### How do I remove a plugin?
+
+Select it in the Plugin Manager and uninstall it. Its settings and stored data are kept unless you tick **Also delete its settings, connected accounts, and stored data**. [Uninstall](https://daintree.org/docs/plugins)
+
+### Is the download safe?
+
+Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins a sha256, and Daintree checks the download against it when you install from the catalog. That shows the file is the one listed here, not that its code is safe, so install only from sources you trust. [Trust and capabilities](https://daintree.org/docs/plugins/trust-and-capabilities)
+
 ## What you get
 
 - **One catalog.** Add one URL and install any plugin it lists. No per-repo installs, no sideloading `.dntr` files by hand.

@@ -77,6 +77,18 @@ class GeneratedFiles(unittest.TestCase):
             for word in ("api." + "flynn", "so" + "on", "feat" + "ured"):  # split: this file is scanned for them too
                 self.assertNotIn(word, path + text, path)
 
+    def test_faq_follows_the_agent_table(self):
+        lines = self.readme.splitlines()
+        self.assertEqual(lines.count("## FAQ"), 1)
+        start = lines.index("## FAQ")
+        self.assertGreater(start, lines.index(self.rows[-1]))
+        end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("## "))
+        faq = lines[start + 1:end]
+        self.assertIn("### I installed the plugin. Why isn't the agent ready?", faq)
+        self.assertIn("you also install the agent's own CLI", "\n".join(faq))
+        self.assertIn(sum(line.startswith("### ") for line in faq), range(6, 9))
+        self.assertNotIn("{", "\n".join(faq))   # an unfilled placeholder
+
     def test_flynn_code_is_first(self):
         self.assertIn("[**Flynn Code**]", self.rows[0])
         self.assertIn('aria-label="Flynn Code, ', self.committed["art/hero.svg"].decode("utf-8"))
