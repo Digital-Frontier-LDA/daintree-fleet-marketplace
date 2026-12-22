@@ -435,6 +435,42 @@ def tile_svg(a):
             f'{silhouette(a, 13, 13, 38)}</svg>\n')
 
 
+# ---------------------------------------------------------------- FAQ
+# Every claim about Daintree here is from the docs page its answer links; check that page before an edit.
+DOCS = "https://daintree.org/docs"
+FAQ = [
+    ("I installed the plugin. Why isn't the agent ready?",
+     "The plugin only adds the agent to Daintree; you also install the agent's own CLI, with the command in the"
+     " **Install the CLI** column above. Until Daintree finds a CLI it can run, it shows the agent as"
+     " **Not installed** or **Needs setup**. If it still says **Not installed** after that, check that the CLI is on"
+     f" your PATH, then restart Daintree. [Agent status]({DOCS}/agents/installing-and-launching) ·"
+     f" [Troubleshooting]({DOCS}/troubleshooting)"),
+    ("How do I install a plugin?",
+     "Add the catalog as shown above, then open the Plugin Manager in Daintree, select **Browse** and pick the plugin."
+     " You can also select **Install in Daintree** on the [catalog page]({page}), or paste a {bt}.dntr{bt} link from the"
+     f" table into **Install plugin → Install from URL**. [Installing a plugin]({DOCS}/plugins)"),
+    ("Where do I find the agent after I install it?",
+     "In Daintree's launcher, which opens from the toolbar or from the dock's **+** button. Type the agent's name to"
+     " find it; if its row is marked **Setup**, select it to see what is missing."
+     f" [Launching an agent]({DOCS}/agents/installing-and-launching)"),
+    ("Why does the agent ask me to sign in?",
+     "Each CLI has its own account or API key, separate from Daintree. Sign in the way that CLI asks you to."
+     f" [Installing agents]({DOCS}/agents/installing-and-launching)"),
+    ("How do I update?",
+     "Plugins never update on their own: in the Plugin Manager, select **Update all**, or select one plugin and click"
+     " its refresh button. The agent's CLI is separate, so update it the way its maker describes; Daintree picks up the"
+     f" new version without a restart. [Plugin updates]({DOCS}/plugins) · [Agent CLI updates]({DOCS}/updates)"),
+    ("How do I remove a plugin?",
+     "Select it in the Plugin Manager and uninstall it. Its settings and stored data are kept unless you tick"
+     f" **Also delete its settings, connected accounts, and stored data**. [Uninstall]({DOCS}/plugins)"),
+    ("Is the download safe?",
+     "Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins"
+     " a sha256, and Daintree checks the download against it when you install from the catalog. That shows the file is"
+     " the one listed here, not that its code is safe, so install only from sources you trust."
+     f" [Trust and capabilities]({DOCS}/plugins/trust-and-capabilities)"),
+]
+
+
 # ---------------------------------------------------------------- README
 GH = "https://github.com/Digital-Frontier-LDA"
 BT = "\x60"
@@ -504,6 +540,9 @@ def build_readme(order):
             f"{depth} · Its catalog entry arrives with its first plugin release."
         L.append(f"| ![](./agents/{d}.svg) | [**{a['display']}**]({plugin_repo(d)}) | "
                  f"{BT}{a['cmd']}{BT} | {INSTALL[d]} | {depth} |")
+    L += ["", "## FAQ"]
+    for question, answer in FAQ:
+        L += ["", f"### {question}", "", answer.replace("{page}", CATALOG["baseUrl"] + "/").replace("{bt}", BT)]
     L += [
         "",
         "## What you get",
