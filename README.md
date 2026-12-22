@@ -85,3 +85,7 @@ Select it in the Plugin Manager and uninstall it. Its settings and stored data a
 ### Is the download safe?
 
 Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this catalog pins a sha256, and Daintree checks the download against it when you install from the catalog or the catalog page. Pasting a `.dntr` link into **Install from URL** skips that check. A match shows the file is the one listed here, not that its code is safe, so install only from sources you trust. [Trust and capabilities](https://daintree.org/docs/plugins/trust-and-capabilities)
+
+## Licence
+
+The catalog's own files are under the [MIT licence](LICENSE). The agent names and logos belong to their owners and are not covered by it.

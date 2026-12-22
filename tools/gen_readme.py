@@ -527,6 +527,9 @@ def build_readme(order):
     L += ["", "## FAQ"]
     for question, answer in FAQ:
         L += ["", f"### {question}", "", answer.replace("{page}", page).replace("{bt}", BT)]
+    L += ["", "## Licence", "",
+          "The catalog's own files are under the [MIT licence](LICENSE). The agent names and logos belong to"
+          " their owners and are not covered by it."]
     return "\n".join(L) + "\n"
 
 
