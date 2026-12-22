@@ -80,6 +80,9 @@ class GeneratedFiles(unittest.TestCase):
     def test_opens_with_name_description_badges_links_then_screenshot(self):
         name, about, badges, links, shot = self.readme.split("\n\n")[1:6]
         self.assertRegex(name, r"^# [^#\[!]+$")
+        # D-20261222-182: a catalog for every kind of plugin, not only agent CLIs
+        self.assertEqual(name, "# Daintree plugin catalog")
+        self.assertNotIn("agent", about.lower())
         self.assertEqual(sum(line.startswith("# ") for line in self.readme.splitlines()), 1)
         self.assertNotRegex(about, r"^[#!\[]|\n")   # one line of prose
         self.assertEqual(re.findall(r"!\[([^\]]*)\]\(https://img\.shields\.io/badge/", badges),
