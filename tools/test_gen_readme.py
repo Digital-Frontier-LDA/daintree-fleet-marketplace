@@ -12,6 +12,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -66,12 +67,41 @@ class GeneratedFiles(unittest.TestCase):
         for path, blob in self.fresh.items():
             self.assertTrue(self.committed[path] == blob, f"{path} differs: run tools/gen_readme.py")
 
-    def test_starts_with_the_catalog_page(self):
+    def test_opens_with_name_description_badges_links_then_screenshot(self):
+        name, about, badges, links, shot = self.readme.split("\n\n")[:5]
+        self.assertRegex(name, r"^# [^#\[!]+$")
+        self.assertEqual(sum(line.startswith("# ") for line in self.readme.splitlines()), 1)
+        self.assertNotRegex(about, r"^[#!\[]|\n")   # one line of prose
+        self.assertEqual(re.findall(r"!\[([^\]]*)\]\(https://img\.shields\.io/badge/", badges),
+                         [f"in the catalog: {len(self.entries)}", "Daintree: ≥ 0.54", "archives: sha256 pinned"])
+        self.assertEqual(re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links),
+                         [("Catalog page", PAGE), ("Add the catalog", "#add-the-catalog"),
+                          ("Agents", "#the-agents"), ("FAQ", "#faq")])
+        self.assertTrue(shot.startswith("[![") and shot.endswith(f"](./{PAGE_SHOT})]({PAGE})"), shot)
+
+    def test_sections_are_in_order_and_every_anchor_exists(self):
         lines = self.readme.splitlines()
-        self.assertTrue(lines[0].startswith("## [Browse and install"), lines[0])
-        self.assertTrue(lines[0].endswith(f"]({PAGE})"), lines[0])
-        shot = [line for line in lines[:6] if line.startswith("[![") and line.endswith(f"](./{PAGE_SHOT})]({PAGE})")]
-        self.assertEqual(len(shot), 1, lines[:6])
+        self.assertEqual([line for line in lines if line.startswith("## ")],
+                         ["## Add the catalog", "## What you get", "## The agents", "## FAQ"])
+        slugs = {re.sub(r"[^\w -]", "", line.lstrip("# ").lower()).replace(" ", "-")
+                 for line in lines if line.startswith("#")}
+        anchors = set(re.findall(r"\]\(#([^)]+)\)", self.readme))
+        self.assertIn("faq", anchors)
+        self.assertLessEqual(anchors, slugs)
+
+    def test_the_16_logo_image_is_gone(self):
+        self.assertNotIn("hero.svg", self.readme)
+        self.assertFalse((ROOT / "art" / "hero.svg").exists())
+
+    def test_the_safety_answer_is_whole_and_not_collapsed(self):
+        self.assertNotIn("<details", self.readme)
+        answer = self.readme.split("### Is the download safe?\n\n")[1].split("\n")[0]
+        self.assertEqual(answer, (
+            "Plugin archives are not signed, and Daintree does not verify who published them. Each entry in this"
+            " catalog pins a sha256, and Daintree checks the download against it when you install from the catalog or"
+            " the catalog page. Pasting a `.dntr` link into **Install from URL** skips that check. A match shows the"
+            " file is the one listed here, not that its code is safe, so install only from sources you trust."
+            " [Trust and capabilities](https://daintree.org/docs/plugins/trust-and-capabilities)"))
 
     def test_page_screenshot_is_committed_and_survives_a_run(self):
         blob = (ROOT / PAGE_SHOT).read_bytes()
@@ -109,8 +139,7 @@ class GeneratedFiles(unittest.TestCase):
         self.assertEqual(lines.count("## FAQ"), 1)
         start = lines.index("## FAQ")
         self.assertGreater(start, lines.index(self.rows[-1]))
-        end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("## "))
-        faq = lines[start + 1:end]
+        faq = lines[start + 1:]   # the last section
         self.assertIn("### I installed the plugin. Why isn't the agent ready?", faq)
         self.assertIn("you also install the agent's own CLI", "\n".join(faq))
         self.assertIn(sum(line.startswith("### ") for line in faq), range(6, 9))
@@ -118,14 +147,12 @@ class GeneratedFiles(unittest.TestCase):
 
     def test_flynn_code_is_first(self):
         self.assertIn("[**Flynn Code**]", self.rows[0])
-        self.assertIn('aria-label="Flynn Code, ', self.committed["art/hero.svg"].decode("utf-8"))
 
     def test_counts_only_what_the_catalog_has(self):
         n = len(self.entries)
         listed = any(e["id"] == "digitalfrontier.flynn" for e in self.entries)
         claim = "in the catalog" + ("" if listed else ", plus Flynn Code")
         self.assertIn(f"**{n} agent CLIs {claim}.**", self.readme)
-        self.assertIn(f"{n} coding agents {claim}.", self.committed["art/hero.svg"].decode("utf-8"))
         self.assertEqual(len(self.rows), n if listed else n + 1)
         self.assertEqual("Its catalog entry arrives with its first plugin release." in self.rows[0], not listed)
         for e in self.entries:
