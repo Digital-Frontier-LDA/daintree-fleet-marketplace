@@ -80,7 +80,7 @@ class GeneratedFiles(unittest.TestCase):
     def test_opens_with_name_description_badges_links_then_screenshot(self):
         name, about, badges, links, shot = self.readme.split("\n\n")[1:6]
         self.assertRegex(name, r"^# [^#\[!]+$")
-        # D-20261222-182: a catalog for every kind of plugin, not only agent CLIs
+        # a catalog for every kind of plugin, not only agent CLIs
         self.assertEqual(name, "# Daintree plugin catalog")
         self.assertNotIn("agent", about.lower())
         self.assertEqual(sum(line.startswith("# ") for line in self.readme.splitlines()), 1)
@@ -95,12 +95,21 @@ class GeneratedFiles(unittest.TestCase):
     def test_sections_are_in_order_and_every_anchor_exists(self):
         lines = self.readme.splitlines()
         self.assertEqual([line for line in lines if line.startswith("## ")],
-                         ["## Add the catalog", "## What you get", "## The agents", "## FAQ"])
+                         ["## Add the catalog", "## What you get", "## The agents", "## FAQ", "## Licence"])
         slugs = {re.sub(r"[^\w -]", "", line.lstrip("# ").lower()).replace(" ", "-")
                  for line in lines if line.startswith("#")}
         anchors = set(re.findall(r"\]\(#([^)]+)\)", self.readme))
         self.assertIn("faq", anchors)
         self.assertLessEqual(anchors, slugs)
+
+    def test_the_catalog_is_mit_licensed_and_the_agent_marks_are_not(self):
+        licence = (ROOT / "LICENSE").read_text()
+        self.assertTrue(licence.startswith("MIT License\n\nCopyright (c) 2026 Digital Frontier, LDA\n"))
+        self.assertIn("THE SOFTWARE IS PROVIDED \"AS IS\"", licence)
+        section = self.readme.split("\n## Licence\n\n")[1]
+        self.assertEqual(section, (
+            "The catalog's own files are under the [MIT licence](LICENSE). The agent names and logos belong to"
+            " their owners and are not covered by it.\n"))
 
     def test_the_16_logo_image_is_gone(self):
         self.assertNotIn("hero.svg", self.readme)
