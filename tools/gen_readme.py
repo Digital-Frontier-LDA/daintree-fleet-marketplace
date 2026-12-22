@@ -573,8 +573,8 @@ def main():
     for d in ("art", "agents"):
         (REPO_ROOT / d).mkdir(exist_ok=True)
         for p in (REPO_ROOT / d).glob("*.*"):
-            if f"{d}/{p.name}" not in files:   # e.g. the tile of an agent that left the catalog
-                p.unlink()
+            if f"{d}/{p.name}" not in files and p.name != "social-preview.png":   # e.g. the tile of an agent
+                p.unlink()   # that left the catalog; gen_social_preview.py makes the preview
     for path, content in files.items():
         (REPO_ROOT / path).write_bytes(content.encode("utf-8"))
     print(f"wrote README.md, art/ and agents/ ({len(files)} files)")

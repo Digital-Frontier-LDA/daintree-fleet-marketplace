@@ -25,8 +25,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def outputs(root):
-    """{path: bytes} of README.md and every file directly in art/ and agents/."""
-    paths = [root / "README.md", *(p for d in ("art", "agents") for p in (root / d).iterdir() if p.is_file())]
+    """{path: bytes} of README.md and every file directly in art/ and agents/, but the social preview, which
+    has its own generator and test."""
+    paths = [root / "README.md", *(p for d in ("art", "agents") for p in (root / d).iterdir()
+                                    if p.is_file() and p.name != "social-preview.png")]
     return {p.relative_to(root).as_posix(): p.read_bytes() for p in paths}
 
 
