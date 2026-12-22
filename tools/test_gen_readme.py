@@ -145,6 +145,9 @@ class GeneratedFiles(unittest.TestCase):
         self.assertIn(sum(line.startswith("### ") for line in faq), range(6, 9))
         self.assertNotIn("{", "\n".join(faq))   # an unfilled placeholder
 
+    def test_the_icon_column_has_a_width_on_a_phone(self):   # GitHub shrinks a column with an empty header to 0
+        self.assertRegex(self.readme, r"(?m)^\| (&nbsp;){9} \| Agent \|")
+
     def test_flynn_code_is_first(self):
         self.assertIn("[**Flynn Code**]", self.rows[0])
 

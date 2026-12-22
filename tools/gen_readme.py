@@ -511,7 +511,8 @@ def build_readme(order):
         f"**Core** ({n_core}{extra[False]}): launch and register, with Daintree's generic readiness check. "
         "A version link is the plugin archive this catalog installs.",
         "",
-        "| | Agent | Command | Install the CLI | Integration |",
+        # the spaces keep the icon column from collapsing to nothing on a phone, where GitHub squeezes the table
+        "| " + "&nbsp;" * 9 + " | Agent | Command | Install the CLI | Integration |",
         "|:-:|---|---|---|---|",
     ]
     for a in order:

@@ -35,7 +35,7 @@ Every install shows its preview first. Nothing runs until you pick an agent.
 
 **Full** (4): Daintree knows when the agent is ready and resumes your last session. **Core** (12): launch and register, with Daintree's generic readiness check. A version link is the plugin archive this catalog installs.
 
-| | Agent | Command | Install the CLI | Integration |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Agent | Command | Install the CLI | Integration |
 |:-:|---|---|---|---|
 | ![](./agents/flynn.svg) | [**Flynn Code**](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code) | `flynn` | `npm install -g @digitalfrontier/flynn-code` | **Full** · [v0.2.0](https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code/releases/download/v0.2.0/digitalfrontier.flynn-0.2.0.dntr) |
 | ![](./agents/auggie.svg) | [**Auggie**](https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie) | `auggie` | `npm i -g @augmentcode/auggie` | Core · [v0.6.2](https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.2/digitalfrontier.auggie-0.6.2.dntr) |
