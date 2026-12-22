@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.minimax-code",
+  "version": "0.5.1",
+  "displayName": "MiniMax Code",
+  "description": "Registers the MiniMax Code CLI (mcode) as a launchable agent: the interactive TUI and the headless exec form, each taking its prompt in the CLI's native positional place.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "mcode",
+        "name": "MiniMax Code",
+        "command": "mcode",
+        "color": "#6366F1",
+        "iconId": "./icons/mcode.svg",
+        "packages": {
+          "npm": "@minimax-ai/code"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply",
+            "subcommand": {
+              "name": "exec",
+              "replaces": "exec"
+            }
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.continue",
+  "version": "0.4.1",
+  "displayName": "Continue CLI",
+  "description": "Registers the Continue CLI (cn, @continuedev/cli) as a named Daintree agent. Declarative and user scope; no code, no dist, no package.json.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "continue",
+        "name": "Continue CLI",
+        "command": "cn",
+        "executableNames": [
+          "cn"
+        ],
+        "packages": {
+          "npm": "@continuedev/cli"
+        },
+        "color": "#22C55E",
+        "iconId": "./icons/continue.svg",
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "-p",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

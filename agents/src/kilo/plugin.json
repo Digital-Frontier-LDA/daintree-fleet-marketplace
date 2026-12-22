@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.kilo",
+  "version": "0.6.1",
+  "displayName": "Kilo Code CLI",
+  "description": "Registers the Kilo Code CLI (kilo) as a named, launchable agent in Daintree. The CLI is the standalone terminal agent published by Kilo-Org as @kilocode/cli; it is built on OpenCode. Install it first: npm install -g @kilocode/cli",
+  "category": "ai",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "kilo",
+        "name": "Kilo",
+        "command": "kilo",
+        "packages": {
+          "npm": "@kilocode/cli"
+        },
+        "executableNames": [
+          "kilo",
+          "kilocode"
+        ],
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "--interactive",
+              "--",
+              "{prompt}"
+            ],
+            "subcommand": {
+              "name": "run",
+              "replaces": "run"
+            }
+          },
+          "headless": {
+            "args": [
+              "--",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply",
+            "subcommand": {
+              "name": "run",
+              "replaces": "run"
+            }
+          }
+        },
+        "color": "#FAF74F",
+        "iconId": "./icons/kilo.svg"
+      }
+    ],
+    "recipes": []
+  }
+}

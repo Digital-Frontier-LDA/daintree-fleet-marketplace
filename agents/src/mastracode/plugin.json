@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.mastracode",
+  "displayName": "Mastra Code",
+  "version": "0.5.1",
+  "description": "Registers the Mastra Code CLI (mastracode) as a named, launchable agent.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "mastracode",
+        "name": "Mastra Code",
+        "command": "mastracode",
+        "args": [],
+        "executableNames": [],
+        "color": "#6366f1",
+        "iconId": "./icons/mastracode.svg",
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "--tui-initial-prompt",
+              "{prompt}"
+            ],
+            "caveat": "may-be-ignored"
+          },
+          "headless": {
+            "args": [
+              "--prompt",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

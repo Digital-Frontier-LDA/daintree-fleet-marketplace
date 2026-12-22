@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.qoder",
+  "version": "0.4.1",
+  "displayName": "Qoder",
+  "description": "Launches the Qoder CLI (npm @qoder-ai/qodercli, launcher qoder) as a named Daintree agent.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "qoder",
+        "name": "Qoder",
+        "command": "qoder",
+        "color": "#4F46E5",
+        "iconId": "./icons/qoder.svg",
+        "packages": {
+          "npm": "@qoder-ai/qodercli"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "-p",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          },
+          "headless": {
+            "args": [
+              "-p",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.auggie",
+  "version": "0.6.2",
+  "displayName": "Auggie",
+  "description": "Launches the Auggie CLI (npm package @augmentcode/auggie 1.2.3) from Daintree as the Auggie agent, in its interactive TUI or as a one-shot headless run.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "capabilities": [
+    "agent:register"
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "contributes": {
+    "agents": [
+      {
+        "id": "auggie",
+        "name": "Auggie",
+        "command": "auggie",
+        "args": [],
+        "executableNames": [],
+        "color": "#16a34a",
+        "iconId": "./icons/auggie.svg",
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "--print",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

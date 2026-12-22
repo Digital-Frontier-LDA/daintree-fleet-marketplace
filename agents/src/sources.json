@@ -1,0 +1,226 @@
+{
+  "auggie": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie/releases/download/v0.6.2/digitalfrontier.auggie-0.6.2.dntr",
+    "archiveSha256": "828999167d873b45d666ce38124a5c48588a8caf7087cbc6c04c2e6ee245c30a",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "ce67f8f74f3238184821b5c2857556bf5379fc9191be2ae2720c9d50a20eb928"
+      },
+      "icon.svg": {
+        "path": "icons/auggie.svg",
+        "sha256": "105bf8f10e077ae7bd2b2653152d43aa366a9e41d3493b442aa10054e8b7f59e"
+      }
+    }
+  },
+  "cline": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-cline/releases/download/v0.5.1/digitalfrontier.cline-0.5.1.dntr",
+    "archiveSha256": "87698f0a8eb7ea9435452d43bfd13383e0cf59b0863670ad9f3978b02d9db8ee",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "a741960777587c597881dee273eac996baa6222baa38d0004f6aeba5af82fcc1"
+      },
+      "icon.svg": {
+        "path": "icons/cline.svg",
+        "sha256": "e9ef02d225143746d7456d8ff2472f474ca4f808d4e2c9711911aeda9f97650e"
+      }
+    }
+  },
+  "continue": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-continue/releases/download/v0.4.1/digitalfrontier.continue-0.4.1.dntr",
+    "archiveSha256": "fead0dd9080886f40ee639a175a69b4259052ccb411ef7ad2cd1b52a993de5a1",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "6bff76f008cf92d053538f0de1d75d95a57e956a829599f1029c56a533c78080"
+      },
+      "icon.svg": {
+        "path": "icons/continue.svg",
+        "sha256": "3089bcca060c1b2c21d6a1a6d71706065e66cf67f9b65c1fca5cf32b9ac63364"
+      }
+    }
+  },
+  "droid": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-droid/releases/download/v0.5.2/digitalfrontier.droid-0.5.2.dntr",
+    "archiveSha256": "7a9dbad1cc5c33af08d7cc9da38204b9eb0aaab3989d014f1b0a9af77bf8ab50",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "f09707558b0b551303550165c3c281f2fc177c81b05ddc141deab6f0de422e35"
+      },
+      "icon.svg": {
+        "path": "icons/droid.svg",
+        "sha256": "c832fb259a6f54e67fb2a39a06e5ba839b6eda72dff5b4fb79e0d8985ed10c44"
+      }
+    }
+  },
+  "flynn": {
+    "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code",
+    "commit": "9e3fadb3480104702f5a0b97cd8fa53369d5085d",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "7f7fca8742e69b25b018cc7f77c569656ae2c2be840d438dd29ceeb75353b9fc"
+      },
+      "icon.svg": {
+        "path": "icons/flynn.svg",
+        "sha256": "c2097f6b70f887f633f3e1dfdd592fa82f3fb3fcdee3958c642b0669d0df4fb4"
+      }
+    }
+  },
+  "hermes": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes/releases/download/v0.4.1/digitalfrontier.hermes-0.4.1.dntr",
+    "archiveSha256": "67624506b4fe9472333c0c925166ff78cee0db9eecf04965070516be24d29134",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "cd272a649e2043cbeb207e508dc7af3a922934ab5cdb7269ac48c735f9e30dfa"
+      },
+      "icon.svg": {
+        "path": "icons/hermes.svg",
+        "sha256": "48157095ec9e4a9a20498feffc918954fff5fc42e85d39ea1d2b3ee9f2e3ed04"
+      }
+    }
+  },
+  "kilo": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-kilo/releases/download/v0.6.1/digitalfrontier.kilo-0.6.1.dntr",
+    "archiveSha256": "a907a977c60f0dd3165b7c9702cdaeb8a70762df9c3de3c017752c6b1eb4532b",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "64dbd0cfa6b7375669a306012eac80a9f013a481f0341ed88e91f5ad91d2dc7d"
+      },
+      "icon.svg": {
+        "path": "icons/kilo.svg",
+        "sha256": "f294171159a4e7c5febefb2ae323c0b392e6c8da5c90acf2bcc58af22b3743a3"
+      }
+    }
+  },
+  "letta": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-letta/releases/download/v0.5.1/digitalfrontier.letta-0.5.1.dntr",
+    "archiveSha256": "28a22835695def1a594f10904661ff42a91b343065e94ca5270d2be1e679f63b",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "34e17e7867c322f1d7bad6ff6d351f0a64f3247b1ef52f6676d3f5bcd820d4fd"
+      },
+      "icon.svg": {
+        "path": "icons/letta.svg",
+        "sha256": "8a0238d105b0119cb5b35b4c5cd1e4aab0e8944988e9b4a5e67b5aa8b309dca5"
+      }
+    }
+  },
+  "mastracode": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mastracode/releases/download/v0.5.1/digitalfrontier.mastracode-0.5.1.dntr",
+    "archiveSha256": "f94eef25e9b0ed2508e84b8676d7f70401be8b94c157804aa109996d1444a597",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "832f85c8c3a5882590c03b69ee45687a589072816a2fa5e93ab1a741d62d7beb"
+      },
+      "icon.svg": {
+        "path": "icons/mastracode.svg",
+        "sha256": "8d89385444fb7db7aa7dbb6b6e2a6b508cc29a22fa8dbcd42fa52fdb25d9db4a"
+      }
+    }
+  },
+  "mimo-code": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-mimo-code/releases/download/v0.5.1/digitalfrontier.mimo-code-0.5.1.dntr",
+    "archiveSha256": "24f03f26b766665ec138e2cd7f1bd124e5e9d410837ee673d893fb4fe6e6129c",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "cc37417ba4b568f031019325479dda5b9cfdfe36070c27dd763c82dbd1da4612"
+      },
+      "icon.svg": {
+        "path": "icons/mimo-code.svg",
+        "sha256": "b715561c0e896159be45dded56b260f5f7991638cf5f6be0442abd2ee973eacd"
+      }
+    }
+  },
+  "minimax-code": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-minimax-code/releases/download/v0.5.1/digitalfrontier.minimax-code-0.5.1.dntr",
+    "archiveSha256": "ec5b2097afd4479a4a875de522c1d1e7188362cfe330f348104a994fb1a0ee71",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "c8da3cd6d8220e91554ff6bb50c82549b0eaf159279417db06772e104b3f788d"
+      },
+      "icon.svg": {
+        "path": "icons/mcode.svg",
+        "sha256": "fd2f6731b41b8ff7d7b2aa782095d97d7277fba5bdc3ae66b7853508f00177a7"
+      }
+    }
+  },
+  "omp": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-omp/releases/download/v0.5.1/digitalfrontier.omp-0.5.1.dntr",
+    "archiveSha256": "5499e7cae9bbe6d43430535f4f7913e8faa1c88e2986907c7ead810bbfa81463",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "d40e7d5d061bc7cfed2dce51c10ab683b51a412d0123ca55c3b34be889c49839"
+      },
+      "icon.svg": {
+        "path": "icons/omp.svg",
+        "sha256": "3c74f7cc6a754ec9521e983c44d218c62d2b1d5bfc3204f4d30106bffc95c36f"
+      }
+    }
+  },
+  "openclaw": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-openclaw/releases/download/v0.4.1/digitalfrontier.openclaw-0.4.1.dntr",
+    "archiveSha256": "41aec524c578d17418d90764d3b91a5899fb98f13f094cd4bf803a41eb5d3190",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "370b9b2c552f18f0135c99eb0c3748aef3502c35b917f5d2a6b9c71c58589204"
+      },
+      "icon.svg": {
+        "path": "icons/openclaw.svg",
+        "sha256": "39e2fddf05c3e809a4327bdd45cf498bb6612fb000e8ea92cff9424d3603045a"
+      }
+    }
+  },
+  "pi": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-pi/releases/download/v0.3.2/digitalfrontier.pi-0.3.2.dntr",
+    "archiveSha256": "ba96e04b623ed5e17700af721fc83e812e73038aed027811ff82509b4d806189",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "a5f76abdef4977f42844ddcfbd26ae8e864e90c032efed05aaa4d05756e05458"
+      },
+      "icon.svg": {
+        "path": "icons/pi.svg",
+        "sha256": "abd66e7868b2d24f0f0895f9237ee8a6dcb22337583b0dc54aeb595acecb4d6b"
+      }
+    }
+  },
+  "qoder": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-qoder/releases/download/v0.4.1/digitalfrontier.qoder-0.4.1.dntr",
+    "archiveSha256": "af1ba6b03c6b6857f99df2c5dcc4e9d8685169ae3ed102d56a8377de8b573bcc",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "83062d696b6676174838b52c46057e3279ffcfd3f5c3e25f57056ed988a8a500"
+      },
+      "icon.svg": {
+        "path": "icons/qoder.svg",
+        "sha256": "f17d0d69699c5d0ff9b74bbfcceade5070e96e6335fa8562bce565e563701d5f"
+      }
+    }
+  },
+  "rovo-dev": {
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-rovo-dev/releases/download/v0.5.1/digitalfrontier.rovo-dev-0.5.1.dntr",
+    "archiveSha256": "39bbdd5b9d94d3562ba35a442df49ac98252cebaae18cdfedf295780fd1818fa",
+    "files": {
+      "plugin.json": {
+        "path": "plugin.json",
+        "sha256": "1b504359640f815e7c5fcbd967ef474d6653f4442ca49540f9ab26f68fdf1c78"
+      },
+      "icon.svg": {
+        "path": "icons/rovo-dev.svg",
+        "sha256": "502785181a21ae4214292dfdd66ae10e972390aef9df704ad5d962bf4068fa94"
+      }
+    }
+  }
+}

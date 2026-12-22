@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.rovo-dev",
+  "version": "0.5.1",
+  "displayName": "Rovo Dev",
+  "description": "Launch Atlassian Rovo Dev through ACLI as a named Daintree agent.",
+  "tagline": "Rovo Dev CLI, registered as a Daintree agent.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "rovo-dev",
+        "name": "Rovo Dev",
+        "command": "acli",
+        "args": [
+          "rovodev",
+          "run"
+        ],
+        "color": "#1A87FD",
+        "iconId": "./icons/rovo-dev.svg",
+        "executableNames": [],
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          },
+          "headless": {
+            "args": [
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

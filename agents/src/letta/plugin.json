@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.letta",
+  "version": "0.5.1",
+  "displayName": "Letta Code",
+  "description": "Registers the Letta Code CLI (@letta-ai/letta-code) as a named Daintree agent: launch bare for the interactive TUI, or with a prompt for a one-shot headless answer.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "letta",
+        "name": "Letta Code",
+        "command": "letta",
+        "args": [],
+        "color": "#7C5CFF",
+        "iconId": "./icons/letta.svg",
+        "packages": {
+          "npm": "@letta-ai/letta-code"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "-p",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          },
+          "headless": {
+            "args": [
+              "-p",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

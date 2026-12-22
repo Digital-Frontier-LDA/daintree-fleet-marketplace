@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.cline",
+  "version": "0.5.1",
+  "displayName": "Cline",
+  "description": "Registers the Cline CLI (public npm package cline, published 3.0.76) as a named, launchable agent. An independent Digital Frontier integration for the upstream Cline CLI; the CLI's ownership is attributed to its upstream. Every launch carries --plan; launch-time prompting defaults are otherwise the CLI's own.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "cline",
+        "name": "Cline",
+        "command": "cline",
+        "args": [
+          "--plan"
+        ],
+        "color": "#334155",
+        "iconId": "./icons/cline.svg",
+        "packages": {
+          "npm": "cline"
+        },
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "--tui",
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}

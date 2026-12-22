@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
+  "name": "digitalfrontier.openclaw",
+  "version": "0.4.1",
+  "displayName": "OpenClaw",
+  "description": "Registers the OpenClaw CLI as a named Daintree agent: the local terminal UI (openclaw tui --local), with a launch prompt projected as a single --message argument.",
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "engines": {
+    "daintree": ">=0.54.0"
+  },
+  "capabilities": [
+    "agent:register"
+  ],
+  "contributes": {
+    "agents": [
+      {
+        "id": "openclaw",
+        "name": "OpenClaw",
+        "command": "openclaw",
+        "args": [
+          "tui",
+          "--local"
+        ],
+        "color": "#F97316",
+        "iconId": "./icons/openclaw.svg",
+        "executableNames": [],
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "--message",
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "--message",
+              "{prompt}"
+            ]
+          }
+        }
+      }
+    ],
+    "recipes": []
+  }
+}
