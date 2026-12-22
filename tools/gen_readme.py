@@ -7,7 +7,7 @@ Inputs:
   - agents/src/sources.json      where each of those came from, and its sha256
 Output:
   - README.md                    plain markdown (no <picture>, no HTML tables)
-  - art/hero.svg, art/flow.svg   the launch picker holding every agent; the install steps
+  - art/flow.svg                 the install steps
   - agents/<agent>.svg           one 64px tile per agent, for the table
 Not generated here: art/catalog-page.png, the screenshot of the catalog page at the top of the README,
 and art/social-preview.png, which tools/gen_social_preview.py makes.
@@ -63,7 +63,7 @@ INSTALL = {
     "rovo-dev": "Atlassian CLI, then `acli rovodev`",
     "flynn": "`npm install -g @digitalfrontier/flynn-code`",
 }
-PINNED_FIRST = ["flynn"]  # these lead the hero and the table, in this order; no label
+PINNED_FIRST = ["flynn"]  # these lead the table, in this order; no label
 # --vendor downloads over https from these hosts only; GitHub redirects a release asset to the last.
 DOWNLOAD_HOSTS = {"github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com"}
 
@@ -347,54 +347,6 @@ def catalog_count(agents, noun):
     return f"{len(ENTRIES)} {noun} in the catalog" + (", plus " + " and ".join(extra) if extra else "")
 
 
-def hero_svg(agents):
-    W, COLS = 1280, 2
-    px, py, pw = 56, 204, 1168          # the picker panel
-    inset, gap, rh = 16, 24, 50
-    cw = (pw - 2 * inset - gap) / COLS
-    rows = -(-len(agents) // COLS)
-    top = py + 166                      # first row
-    ph = top - py + rows * rh + inset
-    H = py + ph + 56
-    sub = catalog_count(agents, "coding agents") + ". Your own binary, login and subscription."
-
-    def text(x, y, s, size, fill, font=SANS, extra=""):
-        return f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" fill="{fill}"{extra}>{esc(s)}</text>'
-
-    end = ' text-anchor="end"'
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-         f'aria-label="{esc(", ".join(a["display"] for a in agents))}">',
-         f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="20" fill="{GRID}" stroke="{BORDER}" '
-         'stroke-width="1.5"/>',
-         text(px, 92, "Your agent CLIs, in Daintree", 48, TEXT, extra=' font-weight="700" letter-spacing="-1"'),
-         text(px, 134, sub, 22, TEXT2),
-         f'<circle cx="{px + 5}" cy="166" r="5" fill="{ACCENT}"/>',
-         text(px + 22, 172, "Settings → Plugins → Add a catalog", 17, ACCENT, MONO),
-         f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{SIDEBAR}" stroke="{BORDER}" stroke-width="1.5"/>',
-         text(px + 20, py + 33, "Launch in grid", 17, TEXT2),
-         f'<rect x="{px + 20}" y="{py + 50}" width="{pw - 40}" height="50" rx="7" fill="{CANVAS}" stroke="{MUTED}" '
-         'stroke-opacity="0.6" stroke-width="1.5"/>',
-         f'<g fill="none" stroke="{TEXT2}" stroke-width="2" stroke-linecap="round"><circle cx="{px + 47}" cy="{py + 74}" r="8"/>'
-         f'<path d="M{px + 53} {py + 80}l5 5"/></g>',
-         text(px + 72, py + 81, "Search agents, panels, and recipes", 19, MUTED),
-         f'<line x1="{px}" y1="{py + 116}" x2="{px + pw}" y2="{py + 116}" stroke="{BORDER}" stroke-width="1.5"/>']
-    for c in range(COLS):
-        o.append(text(px + inset + c * (cw + gap) + 14, py + 148, "AGENTS", 14, MUTED, extra=' letter-spacing="1.4"'))
-    for i, a in enumerate(agents):
-        c, r = divmod(i, rows)          # reads down each column, like the picker
-        x, y = px + inset + c * (cw + gap), top + r * rh
-        base = y + rh / 2 + 7
-        if i == 0:                      # the picker's selected row
-            o.append(f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{rh}" rx="6" fill="{CARD}"/>')
-        o.append(silhouette(a, x + 16, y + (rh - 26) / 2, 26))
-        o.append(text(x + 58, base, a["display"], 21, TEXT))
-        o.append(text(x + 250, base, a["cmd"], 16, MUTED, MONO))
-        label = "Full" if a["full"] else "Core"
-        o.append(text(x + cw - 18, base, label, 17, TEXT if label == "Full" else MUTED, extra=end))
-    o.append("</svg>")
-    return "\n".join(o) + "\n"
-
-
 FLOW = [
     ("Add the catalog", "Paste one URL in", "Settings → Plugins"),
     ("Pick an agent", "Choose its plugin", "from the catalog"),
@@ -511,25 +463,23 @@ def build_readme(order):
         return f"![{label}: {msg}](https://img.shields.io/badge/{q(label)}-{q(msg)}-{ACCENT_DIM[1:]}?style=flat-square&labelColor={BORDER[1:]})"
 
     L = [
-        f"## [Browse and install plugins one click at a time →]({page})",
+        '<div align="center">',   # a standard GitHub README centres its title block
         "",
-        "Search every plugin on the catalog page, see its SHA-256 checksum, and click **Install in Daintree**:"
-        " Daintree opens with a preview for you to confirm.",
+        "# Daintree plugin catalog",
         "",
-        f"[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./{PAGE_SHOT})]({page})",
-        "",
-        f"![{catalog_count(order, 'agent CLIs')}: " + ", ".join(a["display"] for a in order) + "](./art/hero.svg)",
+        "Plugins for [Daintree](https://daintree.org), published by Digital Frontier. Add the catalog once, then install"
+        " any plugin from inside Daintree.",
         "",
         " ".join([badge("in the catalog", str(len(ENTRIES))), badge("Daintree", "≥ " + daintree_floor(order)),
                   badge("archives", "sha256 pinned")]),
         "",
-        f"**{catalog_count(order, 'agent CLIs')}.**"
-        " Each plugin launches the real CLI with your own config, login and subscription:"
-        " no proxy, no re-auth, no bundled model.",
+        f"[Catalog page]({page}) · [Add the catalog](#add-the-catalog) · [Agents](#the-agents) · [FAQ](#faq)",
+        "",
+        f"[![The catalog page: a searchable list of agents, each with an Install in Daintree button](./{PAGE_SHOT})]({page})",
+        "",
+        "</div>",
         "",
         "## Add the catalog",
-        "",
-        "![Add the catalog, pick an agent, verified install, your CLI in a pane](./art/flow.svg)",
         "",
         "In Daintree, open **Settings → Plugins → Add a catalog** and paste:",
         "",
@@ -539,13 +489,31 @@ def build_readme(order):
         "",
         "Every install shows its preview first. Nothing runs until you pick an agent.",
         "",
+        "![Add the catalog, pick an agent, verified install, your CLI in a pane](./art/flow.svg)",
+        "",
+        "## What you get",
+        "",
+        f"**{catalog_count(order, 'agent CLIs')}.**"
+        " Each plugin launches the real CLI with your own config, login and subscription:"
+        " no proxy, no re-auth, no bundled model.",
+        "",
+        "- **One catalog.** Add one URL and install any plugin it lists."
+        f" No per-repo installs, no sideloading {BT}.dntr{BT} files by hand.",
+        "- **A pane, not a wrapper.** The plugin registers the binary and how to launch it, then hands the"
+        " terminal straight to the agent.",
+        "- **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt"
+        " patterns) plus session resume.",
+        "- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo,"
+        f" sha256-pinned in [{BT}catalog.json{BT}](./catalog.json). [Is the download safe?](#is-the-download-safe)",
+        "",
         "## The agents",
         "",
         f"**Full** ({n_full}{extra[True]}): Daintree knows when the agent is ready and resumes your last session. "
         f"**Core** ({n_core}{extra[False]}): launch and register, with Daintree's generic readiness check. "
         "A version link is the plugin archive this catalog installs.",
         "",
-        "| | Agent | Command | Install the CLI | Integration |",
+        # the spaces keep the icon column from collapsing to nothing on a phone, where GitHub squeezes the table
+        "| " + "&nbsp;" * 9 + " | Agent | Command | Install the CLI | Integration |",
         "|:-:|---|---|---|---|",
     ]
     for a in order:
@@ -559,26 +527,13 @@ def build_readme(order):
     L += ["", "## FAQ"]
     for question, answer in FAQ:
         L += ["", f"### {question}", "", answer.replace("{page}", page).replace("{bt}", BT)]
-    L += [
-        "",
-        "## What you get",
-        "",
-        "- **One catalog.** Add one URL and install any plugin it lists."
-        f" No per-repo installs, no sideloading {BT}.dntr{BT} files by hand.",
-        "- **A pane, not a wrapper.** The plugin registers the binary and how to launch it, then hands the"
-        " terminal straight to the agent.",
-        "- **State-aware where it counts.** Full agents ship per-agent detection (boot-complete and prompt"
-        " patterns) plus session resume.",
-        "- **Verifiable installs.** Every archive in the catalog is a versioned release asset in the plugin's own repo,"
-        f" sha256-pinned in [{BT}catalog.json{BT}](./catalog.json).",
-    ]
     return "\n".join(L) + "\n"
 
 
 def generate():
     """{path in the repo: content} of every generated file."""
     order = fleet_order(load_agents())
-    return {"README.md": build_readme(order), "art/hero.svg": hero_svg(order), "art/flow.svg": flow_svg(),
+    return {"README.md": build_readme(order), "art/flow.svg": flow_svg(),
             **{f"agents/{a['domain']}.svg": tile_svg(a) for a in order}}
 
 
