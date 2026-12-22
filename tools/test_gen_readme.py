@@ -26,12 +26,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 PAGE = "https://digital-frontier-lda.github.io/daintree-harness-catalog/"
 PAGE_SHOT = "art/catalog-page.png"   # a screenshot: committed, not generated
+PREVIEW = "art/social-preview.png"   # made by gen_social_preview.py, which has its own test
 
 
 def outputs(root):
-    """{path: bytes} of README.md and every generated file directly in art/ and agents/."""
+    """{path: bytes} of README.md and every file directly in art/ and agents/ that gen_readme.py makes."""
     paths = [root / "README.md", *(p for d in ("art", "agents") for p in (root / d).iterdir()
-                                   if p.is_file() and p != root / PAGE_SHOT)]
+                                   if p.is_file() and p not in (root / PAGE_SHOT, root / PREVIEW))]
     return {p.relative_to(root).as_posix(): p.read_bytes() for p in paths}
 
 
@@ -47,6 +48,7 @@ class GeneratedFiles(unittest.TestCase):
         shutil.copytree(ROOT / "agents" / "src", root / "agents" / "src")
         (root / "art").mkdir()
         (root / PAGE_SHOT).write_bytes(b"screenshot")
+        (root / PREVIEW).write_bytes(b"preview")
         cls.root = root
         run = subprocess.run([sys.executable, "-I", str(root / "tools" / "gen_readme.py")], cwd=root,
                              env={**os.environ, "HOME": str(root)}, capture_output=True, text=True)
@@ -77,6 +79,9 @@ class GeneratedFiles(unittest.TestCase):
         self.assertEqual(int.from_bytes(blob[16:20], "big"), 1400)
         self.assertLess(len(blob), 300_000)
         self.assertEqual((self.root / PAGE_SHOT).read_bytes(), b"screenshot")
+
+    def test_social_preview_survives_a_run(self):
+        self.assertEqual((self.root / PREVIEW).read_bytes(), b"preview")
 
     def test_vendored_files_match_the_manifest(self):
         src = ROOT / "agents" / "src"

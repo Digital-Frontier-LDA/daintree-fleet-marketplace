@@ -9,7 +9,8 @@ Output:
   - README.md                    plain markdown (no <picture>, no HTML tables)
   - art/hero.svg, art/flow.svg   the launch picker holding every agent; the install steps
   - agents/<agent>.svg           one 64px tile per agent, for the table
-Not generated: art/catalog-page.png, the screenshot of the catalog page at the top of the README.
+Not generated here: art/catalog-page.png, the screenshot of the catalog page at the top of the README,
+and art/social-preview.png, which tools/gen_social_preview.py makes.
 
 Generating needs only the standard library (Python 3.11+) and no network. It stops if a vendored
 file does not match its sha256, or comes from another archive than the one catalog.json pins.
@@ -479,6 +480,7 @@ FAQ = [
 # ---------------------------------------------------------------- README
 GH = "https://github.com/Digital-Frontier-LDA"
 PAGE_SHOT = "art/catalog-page.png"   # committed by hand; MAINTAINERS.md says how to retake it
+PREVIEW = "art/social-preview.png"   # made by tools/gen_social_preview.py
 BT = "\x60"
 
 
@@ -587,7 +589,7 @@ def main():
     for d in ("art", "agents"):
         (REPO_ROOT / d).mkdir(exist_ok=True)
         for p in (REPO_ROOT / d).glob("*.*"):
-            if f"{d}/{p.name}" not in {*files, PAGE_SHOT}:   # e.g. the tile of an agent that left the catalog
+            if f"{d}/{p.name}" not in {*files, PAGE_SHOT, PREVIEW}:   # e.g. the tile of an agent that left the catalog
                 p.unlink()
     for path, content in files.items():
         (REPO_ROOT / path).write_bytes(content.encode("utf-8"))
