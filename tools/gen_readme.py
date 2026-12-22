@@ -41,13 +41,7 @@ ENTRIES = {e["id"].split(".", 1)[1]: e for e in CATALOG["entries"]}
 
 # Agents the README lists before their plugin has a release: their files are pinned to a commit.
 # Once catalog.json has the agent, its entry is used instead.
-UNRELEASED = {
-    "flynn": {
-        "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code",
-        "commit": "9e3fadb3480104702f5a0b97cd8fa53369d5085d",
-        "iconSha256": "c2097f6b70f887f633f3e1dfdd592fa82f3fb3fcdee3958c642b0669d0df4fb4",
-    },
-}
+UNRELEASED = {}
 # curated install line per agent
 INSTALL = {
     "auggie": "`npm i -g @augmentcode/auggie`",

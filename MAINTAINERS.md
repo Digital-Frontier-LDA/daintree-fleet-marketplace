@@ -8,7 +8,7 @@ Archives follow Daintree's spec: PKZIP, `plugin.json` as entry 0, lexicographic 
 
 ## Flynn Code
 
-**Flynn Code** is the reference integration: Digital Frontier's own branded Pi fork, whose default inference backend is Digital Frontier's own model gateway. It is the template for routing any agent here through that gateway. Until its plugin has a release, it is listed in the README but not in `catalog.json`.
+**Flynn Code** is the reference integration: Digital Frontier's own branded Pi fork, whose default inference backend is Digital Frontier's own model gateway. It is the template for routing any agent here through that gateway. Its entry comes first in `catalog.json`, and it leads the README.
 
 ## Regenerate the README
 
@@ -19,7 +19,7 @@ python3 tools/gen_readme.py            # generate, from the files in this repo
 python3 tools/gen_readme.py --vendor   # refresh agents/src/ first; needed whenever catalog.json changes
 ```
 
-It needs Python 3.11 or later and nothing else. `agents/src/` holds each plugin's released `plugin.json` and icon, unmodified. `agents/src/sources.json` records the archive each came from and its sha256. Flynn Code has no release yet, so its files are pinned to a commit in `UNRELEASED`, in `tools/gen_readme.py`.
+It needs Python 3.11 or later and nothing else. `agents/src/` holds each plugin's released `plugin.json` and icon, unmodified. `agents/src/sources.json` records the archive each came from and its sha256. An agent that has no release yet can be listed from a pinned commit, in `UNRELEASED` in `tools/gen_readme.py`; there is none now.
 
 This file is written by hand, and the README does not link to it.
 

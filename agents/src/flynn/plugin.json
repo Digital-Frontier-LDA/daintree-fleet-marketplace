@@ -30,7 +30,7 @@
 				},
 				"resume": {
 					"kind": "session-id",
-					"args": ["--session", "{sessionId}"],
+					"args": ["--session-id", "{sessionId}"],
 					"assignSessionIdArgs": ["--session-id", "{sessionId}"],
 					"resumeLatestArgs": ["--continue"]
 				},

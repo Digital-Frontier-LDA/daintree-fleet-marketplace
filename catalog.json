@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "id": "digitalfrontier.flynn",
+      "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code",
+      "version": "0.2.0",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code/releases/download/v0.2.0/digitalfrontier.flynn-0.2.0.dntr",
+      "sha256": "97abe346a248550b5c639930e2e9a5d2f4d21e15668984a15859e6a802c792de",
+      "capabilities": [
+        "agent:register"
+      ]
+    },
+    {
       "id": "digitalfrontier.auggie",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-auggie",
       "version": "0.6.2",
@@ -151,6 +161,6 @@
       ]
     }
   ],
-  "count": 15,
+  "count": 16,
   "baseUrl": "https://digital-frontier-lda.github.io/daintree-harness-catalog"
 }

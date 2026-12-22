@@ -56,12 +56,12 @@
     }
   },
   "flynn": {
-    "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code",
-    "commit": "9e3fadb3480104702f5a0b97cd8fa53369d5085d",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-flynn-code/releases/download/v0.2.0/digitalfrontier.flynn-0.2.0.dntr",
+    "archiveSha256": "97abe346a248550b5c639930e2e9a5d2f4d21e15668984a15859e6a802c792de",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "7f7fca8742e69b25b018cc7f77c569656ae2c2be840d438dd29ceeb75353b9fc"
+        "sha256": "8a0c82b464a862bd8dbb845cc768ea20ab8e2f802b5d81b26c2e25adcc5113a6"
       },
       "icon.svg": {
         "path": "icons/flynn.svg",
