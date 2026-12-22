@@ -25,7 +25,8 @@ from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
-PAGE = "https://digital-frontier-lda.github.io/daintree-harness-catalog/"
+PAGE = "https://digital-frontier-lda.github.io/daintree-plugin-catalog/"
+OLD_NAME = "daintree-" + "harness-catalog"   # split: this file is searched for it too
 PAGE_SHOT = "art/catalog-page.png"   # a screenshot: committed, not generated
 PREVIEW = "art/social-preview.png"   # made by gen_social_preview.py, which has its own test
 
@@ -190,6 +191,38 @@ class GeneratedFiles(unittest.TestCase):
                 self.assertTrue(path.endswith(".svg"), path)
                 for word in ("<image", "href=", "data:", "<script"):
                     self.assertNotIn(word, text, path)
+
+
+class Address(unittest.TestCase):
+    """The repo's name is in its Pages address, so a rename moves catalog.json too."""
+
+    def test_the_old_name_is_only_in_the_sentence_that_says_it_keeps_working(self):
+        listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        paths = [p for p in listed.split("\0") if p]
+        self.assertIn("catalog.json", paths)
+        self.assertEqual([p for p in paths if OLD_NAME in p.lower()], [])
+        found = [f"{p}: {line.decode('utf-8', 'replace').strip()}" for p in paths
+                 for line in (ROOT / p).read_bytes().splitlines() if OLD_NAME.encode() in line.lower()]
+        self.assertEqual(found, [
+            f"MAINTAINERS.md: The old address, `https://digital-frontier-lda.github.io/{OLD_NAME}/catalog.json`, keeps"
+            " working: a small repo with the old name serves a copy of `catalog.json`."])
+
+    def test_every_address_is_the_new_one(self):
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["baseUrl"] + "/", PAGE)
+        repo = "https://github.com/Digital-Frontier-LDA/daintree-plugin-catalog"
+        self.assertIn(f'<a href="{repo}" rel="noopener">Repository</a>',
+                      (ROOT / "index.html").read_text(encoding="utf-8"))
+        maintainers = (ROOT / "MAINTAINERS.md").read_text(encoding="utf-8")
+        self.assertIn(f"]({PAGE})", maintainers)
+        self.assertIn(f"]({repo}/settings)", maintainers)
+        self.assertIn(f"\n{PAGE}catalog.json\n", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_the_page_has_the_title_of_the_readme(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        titles = re.findall(r"<(title|h1)>(.*?)</\1>", page)
+        self.assertEqual([(tag, re.sub(r"<[^>]+>", "", text)) for tag, text in titles],
+                         [("title", "Daintree plugin catalog"), ("h1", "Daintree plugin catalog")])
 
 
 class Downloads(unittest.TestCase):
