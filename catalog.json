@@ -43,9 +43,9 @@
     {
       "id": "digitalfrontier.hermes",
       "repo": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes",
-      "version": "0.4.0",
-      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes/releases/download/v0.4.0/digitalfrontier.hermes-0.4.0.dntr",
-      "sha256": "5a1534827dc0a7927361af3d5a888cae76de008cd5e47258788545106ca0c8ad",
+      "version": "0.4.1",
+      "url": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes/releases/download/v0.4.1/digitalfrontier.hermes-0.4.1.dntr",
+      "sha256": "67624506b4fe9472333c0c925166ff78cee0db9eecf04965070516be24d29134",
       "capabilities": [
         "agent:register"
       ]

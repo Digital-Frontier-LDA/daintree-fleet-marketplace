@@ -1,19 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.hermes",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "displayName": "Hermes",
-  "description": "Registers Nous Research's Hermes Agent CLI (hermes) as one named, launchable agent in Daintree. It launches the classic prompt_toolkit REPL (hermes chat --cli; the Node/React TUI behind --tui is not launched), declares its boot/busy/idle detection patterns, session-id resume, and the interactive and headless prompt forms. Install the CLI first: pip install hermes-agent (PyPI, Python >=3.11,<3.15) or keep the official ~/.local/bin/hermes launcher; the plugin ships no executable code, it only registers and discovers the external binary.",
-  "tagline": "Run the Nous Research Hermes agent CLI (hermes) as a Daintree agent.",
+  "description": "Registers the Nous Research Hermes Agent CLI (hermes, PyPI hermes-agent) as a first-class Daintree agent: named launch in the classic REPL (forced with --cli), source-grounded state detection, explicit session-id resume, first-prompt forms, and off-PATH discovery. Normal prompts and confirmations are preserved \u2014 no permission-bypass flags.",
+  "tagline": "Run the Nous Research Hermes Agent as a first-class Daintree agent.",
   "category": "ai",
   "authors": [
     {
-      "name": "Jonathan Borduas",
-      "email": "10748104+jobordu@users.noreply.github.com"
+      "name": "Digital Frontier"
     }
   ],
   "engines": {
-    "daintree": ">=0.50.0"
+    "daintree": ">=0.54.0"
   },
   "capabilities": [
     "agent:register"
@@ -30,6 +29,7 @@
         ],
         "color": "#FFD700",
         "iconId": "./icons/hermes.svg",
+        "supportsContextInjection": false,
         "packages": {
           "pypi": "hermes-agent"
         },
@@ -48,7 +48,7 @@
             "/help for commands"
           ],
           "promptPatterns": [
-            "^\\s*\u276f\\s*$"
+            "^\\s*\u276f[ \\t]*$"
           ],
           "primaryConfidence": 0.95,
           "promptConfidence": 0.7,
@@ -57,28 +57,22 @@
         "resume": {
           "kind": "session-id",
           "args": [
-            "chat",
-            "--cli",
             "--no-restore-cwd",
             "--resume",
             "{sessionId}"
           ],
-          "sessionIdPattern": "^(\\d{8}_\\d{6}_[0-9a-f]{6})$",
+          "sessionIdPattern": "(?:^|\\n)[ \\t]*hermes --resume (\\d{8}_\\d{6}_[0-9a-f]{6})(?=[ \\t]*\\r?(?:\\n|$))",
           "quitCommand": "/exit"
         },
         "initialPromptForm": {
           "interactive": {
             "args": [
-              "chat",
-              "--cli",
               "-q",
               "{prompt}"
             ]
           },
           "headless": {
             "args": [
-              "chat",
-              "--cli",
               "-Q",
               "-q",
               "{prompt}"
@@ -96,11 +90,11 @@
         "triggers": [
           "hermes",
           "hermes agent",
-          "hermes chat",
-          "hermes-agent",
-          "operating hermes"
+          "nous research hermes",
+          "run hermes"
         ]
       }
-    ]
+    ],
+    "recipes": []
   }
 }

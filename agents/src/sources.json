@@ -70,12 +70,12 @@
     }
   },
   "hermes": {
-    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes/releases/download/v0.4.0/digitalfrontier.hermes-0.4.0.dntr",
-    "archiveSha256": "5a1534827dc0a7927361af3d5a888cae76de008cd5e47258788545106ca0c8ad",
+    "archive": "https://github.com/Digital-Frontier-LDA/daintree-plugin-hermes/releases/download/v0.4.1/digitalfrontier.hermes-0.4.1.dntr",
+    "archiveSha256": "67624506b4fe9472333c0c925166ff78cee0db9eecf04965070516be24d29134",
     "files": {
       "plugin.json": {
         "path": "plugin.json",
-        "sha256": "8f89bc28cdd630b2608141ff429130be4624d937fb6efc5df39f2e066749cc01"
+        "sha256": "cd272a649e2043cbeb207e508dc7af3a922934ab5cdb7269ac48c735f9e30dfa"
       },
       "icon.svg": {
         "path": "icons/hermes.svg",
