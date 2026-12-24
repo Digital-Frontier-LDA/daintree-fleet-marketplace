@@ -224,6 +224,23 @@ class Address(unittest.TestCase):
         self.assertEqual([(tag, re.sub(r"<[^>]+>", "", text)) for tag, text in titles],
                          [("title", "Daintree plugin catalog"), ("h1", "Daintree plugin catalog")])
 
+    def test_the_page_names_the_maker_of_every_agent(self):
+        """The page says that we make every plugin, and who makes the agent: a new plugin needs its maker."""
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        makers = json.loads((ROOT / "page" / "makers.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(makers), sorted(e["id"] for e in catalog["entries"]))
+        for i, maker in makers.items():
+            self.assertRegex(maker, r"^\S.{0,58}\S$", i)
+        self.assertEqual([i for i, maker in makers.items() if maker == "Digital Frontier"], ["digitalfrontier.flynn"])
+
+    def test_every_file_the_page_loads_is_here(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        local = re.findall(r'(?:src|href)="(?!https://)([^"]+)"', page)
+        self.assertIn("page/df-wordmark.png", local)
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        icons = ["agents/" + e["id"].split(".", 1)[1] + ".svg" for e in catalog["entries"]]
+        self.assertEqual([p for p in [*local, *icons, "page/makers.json"] if not (ROOT / p).is_file()], [])
+
 
 class Downloads(unittest.TestCase):
     """--vendor downloads over https from GitHub only. No network: https is faked, sockets are blocked."""

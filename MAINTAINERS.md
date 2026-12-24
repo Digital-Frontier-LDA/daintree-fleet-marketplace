@@ -33,6 +33,10 @@ It needs Python 3.11 or later and nothing else. `agents/src/` holds each plugin'
 
 This file is written by hand, and the README does not link to it.
 
+## Catalog page
+
+`index.html`, `style.css` and `app.js` are the [catalog page](https://digital-frontier-lda.github.io/daintree-plugin-catalog/). It lists what `catalog.json` has. `page/makers.json` says who makes each agent: add the maker whenever a plugin is added. Digital Frontier makes every plugin here; the label "Agent and plugin by us" is only for an agent whose maker is `Digital Frontier` too.
+
 ## Social preview
 
 `art/social-preview.png` is the image GitHub shows when the repo is shared. Regenerate it whenever `catalog.json` or `agents/src/` changes, after the README:
