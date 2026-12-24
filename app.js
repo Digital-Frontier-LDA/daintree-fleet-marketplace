@@ -1,10 +1,12 @@
 // Renders catalog.json (the file Daintree reads) in the browser, so this page cannot drift from it.
-// Names, descriptions and icons come from each plugin's plugin.json at its release tag.
+// Names and descriptions come from each plugin's plugin.json at its release tag, icons from agents/, and who
+// makes each agent from page/makers.json.
 "use strict";
 (function () {
   var ORG = "https://github.com/Digital-Frontier-LDA/";
   var RAW = "https://raw.githubusercontent.com/Digital-Frontier-LDA/";
   var PINNED = "digitalfrontier.flynn"; // listed first when the catalog has it
+  var US = "Digital Frontier"; // the maker of every plugin here; of an agent only where makers.json says so
   var grid = document.getElementById("grid");
   var statusEl = document.getElementById("status");
   var countEl = document.getElementById("count");
@@ -35,22 +37,6 @@
       /^[0-9]+\.[0-9]+\.[0-9]+$/.test(e.version) &&
       typeof e.repo === "string" && /^https:\/\/github\.com\/Digital-Frontier-LDA\/[A-Za-z0-9._-]+$/.test(e.repo) && validUrl(e);
   }
-  function safePath(p) { p = String(p || "").replace(/^\.\//, ""); return /^[A-Za-z0-9._\/-]+$/.test(p) && p.indexOf("..") < 0 ? p : null; }
-
-  // Accepts only a self-contained SVG document. It is used as a CSS mask image, where an SVG runs no
-  // script and loads nothing; this check also refuses files that try.
-  function validSvg(text) {
-    if (typeof text !== "string" || text.length > 200000) return false;
-    var doc = new DOMParser().parseFromString(text, "image/svg+xml"), root = doc.documentElement;
-    if (!root || root.localName !== "svg" || root.namespaceURI !== "http://www.w3.org/2000/svg" || doc.querySelector("parsererror")) return false;
-    return Array.prototype.every.call(doc.querySelectorAll("*"), function (n) {
-      return !/^(script|foreignObject|iframe|image)$/i.test(n.localName) && Array.prototype.every.call(n.attributes, function (a) {
-        return !/^on/i.test(a.localName) && !(a.localName === "href" && a.value.charAt(0) !== "#");
-      });
-    });
-  }
-  // The manifest's agent colour, when it is a plain #rgb or #rrggbb.
-  function hexColor(c) { return typeof c === "string" && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : null; }
   function chevron() {
     var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
     s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "chev"); s.setAttribute("aria-hidden", "true");
@@ -64,10 +50,16 @@
     return "Daintree " + range.replace(/>=\s*/g, "≥ ");
   }
 
-  function card(e) {
+  // makers: the maker of each agent by plugin id, or null when the file could not be read.
+  function makerOf(makers, id) {
+    var m = makers && Object.prototype.hasOwnProperty.call(makers, id) ? makers[id] : null;
+    return typeof m === "string" && m.length > 0 && m.length <= 60 ? m : null;
+  }
+
+  function card(e, maker) {
     var short = e.id.replace(/^digitalfrontier\./, "");
     var li = el("li", "row");
-    li.dataset.search = e.id;
+    li.dataset.search = [e.id, maker].join(" ").toLowerCase();
 
     var line = el("div", "line");
     var heading = el("h3");
@@ -75,19 +67,27 @@
     toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "details-" + short);
     var icon = el("span", "icon"); icon.setAttribute("aria-hidden", "true");
     var name = el("span", "name", short);
-    toggle.appendChild(chevron()); toggle.appendChild(icon); toggle.appendChild(name);
+    var img = el("img"); img.alt = ""; img.width = img.height = 28;
+    img.addEventListener("error", function () { icon.textContent = name.textContent.charAt(0).toUpperCase(); });
+    img.src = "agents/" + short + ".svg";
+    icon.appendChild(img);
+    var who = el("span", "who"); who.appendChild(name);
+    if (maker) who.appendChild(maker === US ? el("span", "ours", "Agent and plugin by us") : el("span", "maker", "by " + maker));
+    toggle.appendChild(chevron()); toggle.appendChild(icon); toggle.appendChild(who);
     heading.appendChild(toggle);
     var deep = "daintree://plugin/install?url=" + encodeURIComponent(e.url) + "&sha256=" + e.sha256;
     var end = el("div", "end");
-    end.appendChild(el("span", "tag kind", "Plugin"));
-    var install = link(deep, "Install in Daintree", "install");
+    end.appendChild(el("span", "tag", "v" + e.version));
+    var install = link(deep, "Install", "install");
+    install.appendChild(el("span", "where", " in Daintree")); // left out on a narrow phone, the label below stays whole
     install.setAttribute("aria-label", "Install in Daintree: " + short);
     end.appendChild(install);
-    line.appendChild(heading); line.appendChild(el("span", "tag", "v" + e.version)); line.appendChild(end);
+    line.appendChild(heading); line.appendChild(end);
 
     var details = el("div", "details"); details.id = "details-" + short; details.hidden = true;
     var desc = el("p", "desc", "");
     var meta = el("div", "meta");
+    meta.appendChild(el("span", null, "v" + e.version));
     meta.appendChild(el("span", null, e.id));
     if (Array.isArray(e.capabilities) && e.capabilities.length) meta.appendChild(el("span", null, e.capabilities.join(", ")));
     var sha = el("span", null, "sha256 " + e.sha256.slice(0, 12) + "…");
@@ -109,11 +109,11 @@
     });
 
     li.appendChild(line); li.appendChild(details);
-    enrich(e, { li: li, name: name, desc: desc, meta: meta, icon: icon, install: install });
+    enrich(e, maker, { li: li, name: name, desc: desc, meta: meta, install: install });
     return li;
   }
 
-  function enrich(e, ui) {
+  function enrich(e, maker, ui) {
     var repo = e.repo.slice(ORG.length);
     var base = RAW + repo + "/v" + e.version + "/";
     fetch(base + "plugin.json", { credentials: "omit", referrerPolicy: "no-referrer" })
@@ -129,25 +129,10 @@
         var min = minDaintree(pj.engines && pj.engines.daintree);
         if (min) ui.meta.insertBefore(el("span", null, min), ui.meta.firstChild);
         if (typeof agent.id === "string") ui.meta.insertBefore(el("span", null, "agent id " + agent.id), ui.meta.firstChild);
-        ui.li.dataset.search = [e.id, pj.displayName, pj.description, agent.id].join(" ").toLowerCase();
+        ui.li.dataset.search = [e.id, maker, pj.displayName, pj.description, agent.id].join(" ").toLowerCase();
         if (q.value) filter();
-        var path = safePath(agent.iconId);
-        if (!path || !/\.svg$/.test(path)) throw new Error("no icon");
-        return fetch(base + path, { credentials: "omit", referrerPolicy: "no-referrer" })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-          .then(function (svg) {
-            if (!validSvg(svg)) throw new Error("invalid icon");
-            // Shown as Daintree's picker shows it: a silhouette of the mark in the manifest's colour.
-            var s = el("span", "silhouette"), color = hexColor(agent.color);
-            s.style.webkitMaskImage = s.style.maskImage = "url(" + URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })) + ")";
-            if (color) s.style.backgroundColor = color;
-            ui.icon.appendChild(s);
-          });
       })
-      .catch(function () {
-        // The row still works from catalog.json alone; show an initial instead of the icon.
-        ui.icon.textContent = ui.name.textContent.charAt(0).toUpperCase();
-      });
+      .catch(function () {}); // the row still works from catalog.json alone
   }
 
   var loaded = false, skipped = 0; // skipped: catalog entries that failed valid()
@@ -168,9 +153,15 @@
   });
   q.addEventListener("input", filter);
 
-  fetch("catalog.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (cat) {
+  function json(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+  // The list never waits long for the makers: without them the rows show no maker.
+  var makersFile = Promise.race([
+    fetch("page/makers.json", { cache: "no-cache" }).then(json).catch(function () { return null; }),
+    new Promise(function (done) { setTimeout(done, 3000, null); })
+  ]);
+  Promise.all([fetch("catalog.json", { cache: "no-cache" }).then(json), makersFile])
+    .then(function (got) {
+      var cat = got[0], makers = got[1];
       var all = cat && Array.isArray(cat.entries) ? cat.entries : [];
       var entries = all.filter(valid);
       skipped = all.length - entries.length;
@@ -178,7 +169,9 @@
       entries.sort(function (a, b) {
         return (b.id === PINNED) - (a.id === PINNED) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
       });
-      entries.forEach(function (e) { grid.appendChild(card(e)); });
+      entries.forEach(function (e) { grid.appendChild(card(e, makerOf(makers, e.id))); });
+      // Said only when it is true of every row.
+      document.getElementById("who").hidden = !entries.length || !entries.every(function (e) { return makerOf(makers, e.id); });
       loaded = true;
       filter();
     })
