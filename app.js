@@ -78,7 +78,8 @@
     var deep = "daintree://plugin/install?url=" + encodeURIComponent(e.url) + "&sha256=" + e.sha256;
     var end = el("div", "end");
     end.appendChild(el("span", "tag", "v" + e.version));
-    var install = link(deep, "Install in Daintree", "install");
+    var install = link(deep, "Install", "install");
+    install.appendChild(el("span", "where", " in Daintree")); // left out on a narrow phone, the label below stays whole
     install.setAttribute("aria-label", "Install in Daintree: " + short);
     end.appendChild(install);
     line.appendChild(heading); line.appendChild(end);
@@ -153,7 +154,11 @@
   q.addEventListener("input", filter);
 
   function json(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
-  var makersFile = fetch("page/makers.json", { cache: "no-cache" }).then(json).catch(function () { return null; });
+  // The list never waits long for the makers: without them the rows show no maker.
+  var makersFile = Promise.race([
+    fetch("page/makers.json", { cache: "no-cache" }).then(json).catch(function () { return null; }),
+    new Promise(function (done) { setTimeout(done, 3000, null); })
+  ]);
   Promise.all([fetch("catalog.json", { cache: "no-cache" }).then(json), makersFile])
     .then(function (got) {
       var cat = got[0], makers = got[1];
